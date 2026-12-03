@@ -9,6 +9,7 @@ import subprocess
 import shutil
 import time
 from pathlib import Path
+from uuid import uuid4
 
 import httpx
 
@@ -194,7 +195,7 @@ def crash_probe():
 
 
 def oom_probe():
-    name = "p8-limit-" + str(int(time.time()))
+    name = "p8-limit-" + uuid4().hex[:12]
     pod = {
         "apiVersion": "v1",
         "kind": "Pod",
@@ -229,15 +230,29 @@ def oom_probe():
             if "terminated" in container["state"]:
                 return container["state"]["terminated"]
 
-    outcome = eventually(done)
-    if outcome.get("reason") != "OOMKilled":
-        raise RuntimeError("Expected a bounded cgroup OOM")
-    return {"pod": name, "limit": "24Mi", "reason": outcome["reason"], "exit_code": outcome["exitCode"]}
+    try:
+        outcome = eventually(done)
+        if outcome.get("reason") != "OOMKilled":
+            raise RuntimeError("Expected a bounded cgroup OOM")
+        return {"pod": name, "limit": "24Mi", "reason": outcome["reason"], "exit_code": outcome["exitCode"]}
+    finally:
+        kube("delete", "pod", name, "--ignore-not-found")
 
 
 def run(output):
     if cmd("kubectl", "--kubeconfig", KUBECONFIG, "config", "current-context") != "kind-p8":
         raise SystemExit("Expected kind-p8")
+    if kube("get", "hpa", "p8-worker", "--ignore-not-found", "-o", "name"):
+        raise SystemExit("Disable the worker HPA before the fixed-replica comparison")
+    original = kube("get", "deploy/p8-worker", "-o", "jsonpath={.spec.replicas}")
+    try:
+        exercise(output)
+    finally:
+        kube("scale", "deployment/p8-worker", f"--replicas={int(original)}")
+        kube("rollout", "status", "deployment/p8-worker", "--timeout=150s")
+
+
+def exercise(output):
     report = {"cluster": json.loads(kube("version", "-o", "json"))["serverVersion"]["gitVersion"]}
     report["worker_image_id"] = probes()[0]["status"]["containerStatuses"][0]["imageID"]
 
@@ -322,12 +337,15 @@ def run(output):
                     return None
 
             report["database_outage_readiness"] = eventually(unready, 60)
+            eventually(lambda: kube("get", "deploy/p8-worker", "-o", "jsonpath={.status.readyReplicas}") in {"", "0"})
+            report["workers_unready_during_database_outage"] = True
             if http.get("/live").status_code != 200:
                 raise RuntimeError("Unexpected liveness failure")
         finally:
             kube("scale", "statefulset/p8-db", "--replicas=1")
             kube("rollout", "status", "statefulset/p8-db", "--timeout=150s")
         eventually(lambda: http.get("/ready").status_code == 200)
+        kube("rollout", "status", "deployment/p8-worker", "--timeout=150s")
         result = http.get("/api/tasks/" + tid + "/export")
         result.raise_for_status()
         if result.headers["etag"] != etag:
