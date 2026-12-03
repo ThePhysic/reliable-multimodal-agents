@@ -21,7 +21,7 @@ Use the [local Kubernetes guide](docs/operations.md) to build the React applicat
 | Single- versus multi-agent Qwen | Both configurations verified 10/10 submitted tasks across five distinct cases and two attempts. Coordination used 22 model calls and 2,680 input tokens; the single-agent configuration used 12 calls and 1,292 tokens. [Matched architecture study](reports/evaluation.md) |
 | Query and scheduling performance | On 60,000 synthetic task headers the ready-work index reduced median dispatch lookup from 19.380 ms to 0.078 ms. Running independent tools concurrently preserved the reference outcome on all five timed trials. [Execution and query plans](reports/runtime.md) |
 | Embodied generalization | The Qwen single- and multi-agent configurations agreed on all 19 inspection outcomes across ten frozen cases. Fourteen inspections yielded independently verified evidence; the remaining objectives lacked usable observations or reachable destinations. [Scenario evidence](benchmarks/embodied/qwen-results.json) |
-| Open-weight inference under load | On the six-case local benchmark, increasing concurrency from two to four exhausted the bounded retry budget on three decisions. The server, gateway and complete workflow timings have distinct measurement boundaries. [Inference study](reports/inference.md) |
+| Open-weight inference under load | On the six-case local benchmark, raising concurrency from two to four increased admission rejections from 8 to 18 and gateway p95 latency from 867 to 2,644 ms. All 54 measured requests received decisions. [Inference study](reports/inference.md) |
 
 ### Repository guide
 

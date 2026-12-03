@@ -4,6 +4,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import json
+import math
 from pathlib import Path
 import random
 import statistics
@@ -45,21 +46,60 @@ def decision(case):
     return Decision(objective=objective, choices=[{"key":k,"description":v} for k,v in shuffled])
 
 
+class TimedBody(httpx.SyncByteStream):
+    """Forward real response chunks and retain a bounded copy for the server timer."""
+
+    def __init__(self, stream, attempt, started):
+        self.stream, self.attempt, self.started = stream, attempt, started
+
+    def __iter__(self):
+        body = bytearray() if self.attempt["status"] == 200 else None
+        for chunk in self.stream:
+            if body is not None:
+                if len(body) + len(chunk) <= 65536:
+                    body.extend(chunk)
+                else:
+                    body = None
+            yield chunk
+        if body is not None:
+            try:
+                duration = json.loads(body)["latency_ms"]
+                if type(duration) in (int, float) and math.isfinite(duration) and duration >= 0:
+                    self.attempt["server_ms"] = round(duration, 3)
+            except (KeyError, TypeError, ValueError, RecursionError, OverflowError):
+                pass
+
+    def close(self):
+        try:
+            self.stream.close()
+        finally:
+            self.attempt["http_ms"] = round((time.perf_counter() - self.started) * 1000, 3)
+
+
 def run(args):
     gateway = Gateway("transformers",args.endpoint,MODEL,timeout=20)
     with httpx.Client(trust_env=False) as client:
         ready = client.get(args.endpoint+"/ready",timeout=5).raise_for_status().json()
     if ready["model"] != MODEL:
         raise ValueError("unexpected model identity")
+    if args.gpu and ready.get("device") != "cuda":
+        raise ValueError("GPU measurements require a CUDA model deployment")
     local = threading.local()
-    original_post = httpx.Client.post
-    def traced_post(client, *args, **kwargs):
+    original_request = httpx.HTTPTransport.handle_request
+    def traced_request(transport, request):
+        attempts = getattr(local, "attempts", None)
+        if attempts is None or request.method != "POST" or str(request.url) != args.endpoint + "/choose":
+            return original_request(transport, request)
         started = time.perf_counter()
-        response = original_post(client,*args,**kwargs)
-        attempt = {"status":response.status_code,"http_ms":round((time.perf_counter()-started)*1000,3)}
-        if response.status_code == 200:
-            attempt["server_ms"] = round(response.json()["latency_ms"],3)
-        local.attempts.append(attempt)
+        attempt = {"status": None}
+        attempts.append(attempt)
+        try:
+            response = original_request(transport, request)
+        except httpx.TransportError as exc:
+            attempt.update(error=type(exc).__name__, http_ms=round((time.perf_counter()-started)*1000, 3))
+            raise
+        attempt["status"] = response.status_code
+        response.stream = TimedBody(response.stream, attempt, started)
         return response
 
     def query(case):
@@ -72,6 +112,9 @@ def run(args):
                       "output_tokens":output.output_tokens}
         except InferenceUnavailable as error:
             result = {"error":str(error)}
+        if not local.attempts or any("http_ms" not in a or (a["status"] == 200 and "server_ms" not in a)
+                                    for a in local.attempts):
+            raise RuntimeError("Incomplete HTTP measurement for " + case[0])
         return {"case":case[0],"expected":case[2],"options":[c.key for c in request.choices],
                 "correct":result.get("choice")==case[2],"gateway_ms":round((time.perf_counter()-start)*1000,3),
                 "attempts":local.attempts, **result}
@@ -93,7 +136,7 @@ def run(args):
         thread.start()
     try:
         rng = random.Random(SEED)
-        with patch.object(httpx.Client,"post",traced_post):
+        with patch.object(httpx.HTTPTransport,"handle_request",traced_request):
             warmup = [query(c) for c in CASES[:2]]
             for repeat in range(args.repeats):
                 widths = [1,2,4]
@@ -111,6 +154,8 @@ def run(args):
             sampler.terminate()
             sampler.wait(timeout=5)
             thread.join(timeout=2)
+    if args.gpu and not gpu_samples:
+        raise RuntimeError("GPU sampler returned no observations")
     summary = {}
     for width in (1,2,4):
         groups = [record for record in records if record["concurrency"]==width]

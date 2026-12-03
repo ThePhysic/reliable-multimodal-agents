@@ -1,5 +1,5 @@
 {
-  "date_utc": "2026-12-03T04:37:36.631905+00:00",
+  "date_utc": "2026-12-03T05:25:22.861501+00:00",
   "seed": 182407,
   "ready": {
     "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
@@ -14,12 +14,12 @@
         "observe"
       ],
       "correct": false,
-      "gateway_ms": 736.574,
+      "gateway_ms": 489.088,
       "attempts": [
         {
           "status": 200,
-          "http_ms": 258.68,
-          "server_ms": 235.734
+          "server_ms": 203.055,
+          "http_ms": 218.865
         }
       ],
       "choice": "drive",
@@ -34,12 +34,12 @@
         "lookup"
       ],
       "correct": false,
-      "gateway_ms": 545.353,
+      "gateway_ms": 485.188,
       "attempts": [
         {
           "status": 200,
-          "http_ms": 122.644,
-          "server_ms": 95.334
+          "server_ms": 180.833,
+          "http_ms": 187.811
         }
       ],
       "choice": "repeat",
@@ -57,52 +57,52 @@
       "tokens": 1641,
       "tokens_per_correct": 136.75,
       "model_calls_per_correct": 1.5,
-      "requests_per_second": 1.901,
+      "requests_per_second": 2.308,
       "gateway": {
-        "p50_ms": 518.553,
-        "p95_ms": 570.575
+        "p50_ms": 428.418,
+        "p95_ms": 473.755
       },
       "server": {
-        "p50_ms": 84.656,
-        "p95_ms": 100.202
+        "p50_ms": 83.344,
+        "p95_ms": 89.754
       }
     },
     "2": {
       "n": 18,
       "verified_correct": 12,
-      "http_attempts": 21,
+      "http_attempts": 26,
       "model_calls": 18,
-      "rate_limits": 3,
+      "rate_limits": 8,
       "tokens": 1641,
       "tokens_per_correct": 136.75,
       "model_calls_per_correct": 1.5,
-      "requests_per_second": 2.76,
+      "requests_per_second": 3.145,
       "gateway": {
-        "p50_ms": 599.65,
-        "p95_ms": 971.12
+        "p50_ms": 454.933,
+        "p95_ms": 867.454
       },
       "server": {
-        "p50_ms": 87.127,
-        "p95_ms": 138.617
+        "p50_ms": 64.701,
+        "p95_ms": 89.612
       }
     },
     "4": {
       "n": 18,
-      "verified_correct": 9,
-      "http_attempts": 39,
-      "model_calls": 15,
-      "rate_limits": 24,
-      "tokens": 1361,
-      "tokens_per_correct": 151.222,
-      "model_calls_per_correct": 1.667,
-      "requests_per_second": 2.11,
+      "verified_correct": 12,
+      "http_attempts": 36,
+      "model_calls": 18,
+      "rate_limits": 18,
+      "tokens": 1641,
+      "tokens_per_correct": 136.75,
+      "model_calls_per_correct": 1.5,
+      "requests_per_second": 2.252,
       "gateway": {
-        "p50_ms": 821.015,
-        "p95_ms": 2867.191
+        "p50_ms": 686.575,
+        "p95_ms": 2643.704
       },
       "server": {
-        "p50_ms": 89.834,
-        "p95_ms": 127.399
+        "p50_ms": 73.619,
+        "p95_ms": 88.342
       }
     }
   },
@@ -110,7 +110,7 @@
     {
       "repeat": 0,
       "concurrency": 2,
-      "wall_s": 2.175873,
+      "wall_s": 1.628424,
       "requests": [
         {
           "case": "power",
@@ -120,16 +120,12 @@
             "retrieve"
           ],
           "correct": true,
-          "gateway_ms": 1054.233,
+          "gateway_ms": 391.021,
           "attempts": [
             {
-              "status": 429,
-              "http_ms": 46.626
-            },
-            {
               "status": 200,
-              "http_ms": 146.236,
-              "server_ms": 132.575
+              "server_ms": 52.027,
+              "http_ms": 56.739
             }
           ],
           "choice": "statistics",
@@ -144,12 +140,16 @@
             "supported"
           ],
           "correct": true,
-          "gateway_ms": 729.827,
+          "gateway_ms": 762.052,
           "attempts": [
             {
+              "status": 429,
+              "http_ms": 21.59
+            },
+            {
               "status": 200,
-              "http_ms": 182.96,
-              "server_ms": 172.852
+              "server_ms": 94.508,
+              "http_ms": 100.943
             }
           ],
           "choice": "uncertain",
@@ -164,12 +164,16 @@
             "concept"
           ],
           "correct": true,
-          "gateway_ms": 607.144,
+          "gateway_ms": 661.125,
           "attempts": [
             {
+              "status": 429,
+              "http_ms": 5.75
+            },
+            {
               "status": 200,
-              "http_ms": 101.893,
-              "server_ms": 95.725
+              "server_ms": 49.872,
+              "http_ms": 55.551
             }
           ],
           "choice": "keyword",
@@ -184,12 +188,12 @@
             "observe"
           ],
           "correct": false,
-          "gateway_ms": 547.475,
+          "gateway_ms": 427.689,
           "attempts": [
             {
               "status": 200,
-              "http_ms": 90.897,
-              "server_ms": 84.993
+              "server_ms": 66.179,
+              "http_ms": 71.933
             }
           ],
           "choice": "drive",
@@ -204,12 +208,12 @@
             "lookup"
           ],
           "correct": false,
-          "gateway_ms": 565.964,
+          "gateway_ms": 441.922,
           "attempts": [
             {
               "status": 200,
-              "http_ms": 110.278,
-              "server_ms": 88.071
+              "server_ms": 63.222,
+              "http_ms": 68.912
             }
           ],
           "choice": "repeat",
@@ -224,12 +228,12 @@
             "frame"
           ],
           "correct": true,
-          "gateway_ms": 572.926,
+          "gateway_ms": 436.996,
           "attempts": [
             {
               "status": 200,
-              "http_ms": 124.653,
-              "server_ms": 96.134
+              "server_ms": 44.798,
+              "http_ms": 70.945
             }
           ],
           "choice": "frame",
@@ -241,7 +245,7 @@
     {
       "repeat": 0,
       "concurrency": 4,
-      "wall_s": 2.754121,
+      "wall_s": 2.630023,
       "requests": [
         {
           "case": "power",
@@ -251,12 +255,16 @@
             "retrieve"
           ],
           "correct": true,
-          "gateway_ms": 632.906,
+          "gateway_ms": 775.818,
           "attempts": [
             {
+              "status": 429,
+              "http_ms": 11.241
+            },
+            {
               "status": 200,
-              "http_ms": 100.661,
-              "server_ms": 94.143
+              "server_ms": 49.583,
+              "http_ms": 54.55
             }
           ],
           "choice": "statistics",
@@ -270,27 +278,18 @@
             "uncertain",
             "supported"
           ],
-          "correct": false,
-          "gateway_ms": 2677.006,
+          "correct": true,
+          "gateway_ms": 484.819,
           "attempts": [
             {
-              "status": 429,
-              "http_ms": 13.679
-            },
-            {
-              "status": 429,
-              "http_ms": 5.211
-            },
-            {
-              "status": 429,
-              "http_ms": 5.837
-            },
-            {
-              "status": 429,
-              "http_ms": 5.432
+              "status": 200,
+              "server_ms": 70.422,
+              "http_ms": 75.588
             }
           ],
-          "error": "Model service returned HTTP 429"
+          "choice": "uncertain",
+          "input_tokens": 90,
+          "output_tokens": 1
         },
         {
           "case": "citation",
@@ -300,16 +299,24 @@
             "concept"
           ],
           "correct": true,
-          "gateway_ms": 934.316,
+          "gateway_ms": 2627.897,
           "attempts": [
             {
               "status": 429,
-              "http_ms": 7.332
+              "http_ms": 6.763
+            },
+            {
+              "status": 429,
+              "http_ms": 6.976
+            },
+            {
+              "status": 429,
+              "http_ms": 6.141
             },
             {
               "status": 200,
-              "http_ms": 91.787,
-              "server_ms": 86.56
+              "server_ms": 81.521,
+              "http_ms": 86.969
             }
           ],
           "choice": "keyword",
@@ -324,24 +331,20 @@
             "observe"
           ],
           "correct": false,
-          "gateway_ms": 2750.851,
+          "gateway_ms": 1421.136,
           "attempts": [
             {
               "status": 429,
-              "http_ms": 12.912
+              "http_ms": 6.586
             },
             {
               "status": 429,
-              "http_ms": 5.772
-            },
-            {
-              "status": 429,
-              "http_ms": 5.436
+              "http_ms": 6.529
             },
             {
               "status": 200,
-              "http_ms": 87.15,
-              "server_ms": 82.017
+              "server_ms": 81.104,
+              "http_ms": 87.876
             }
           ],
           "choice": "drive",
@@ -356,12 +359,12 @@
             "lookup"
           ],
           "correct": false,
-          "gateway_ms": 595.501,
+          "gateway_ms": 358.058,
           "attempts": [
             {
               "status": 200,
-              "http_ms": 106.321,
-              "server_ms": 81.855
+              "server_ms": 46.985,
+              "http_ms": 53.441
             }
           ],
           "choice": "repeat",
@@ -376,12 +379,12 @@
             "frame"
           ],
           "correct": true,
-          "gateway_ms": 563.573,
+          "gateway_ms": 433.04,
           "attempts": [
             {
               "status": 200,
-              "http_ms": 98.457,
-              "server_ms": 91.739
+              "server_ms": 82.037,
+              "http_ms": 106.496
             }
           ],
           "choice": "frame",
@@ -393,7 +396,7 @@
     {
       "repeat": 0,
       "concurrency": 1,
-      "wall_s": 3.195995,
+      "wall_s": 2.466465,
       "requests": [
         {
           "case": "power",
@@ -403,12 +406,12 @@
             "retrieve"
           ],
           "correct": true,
-          "gateway_ms": 566.162,
+          "gateway_ms": 418.154,
           "attempts": [
             {
               "status": 200,
-              "http_ms": 101.091,
-              "server_ms": 93.995
+              "server_ms": 96.893,
+              "http_ms": 102.735
             }
           ],
           "choice": "statistics",
@@ -423,12 +426,12 @@
             "supported"
           ],
           "correct": true,
-          "gateway_ms": 526.837,
+          "gateway_ms": 395.66,
           "attempts": [
             {
               "status": 200,
-              "http_ms": 84.409,
-              "server_ms": 77.582
+              "server_ms": 84.861,
+              "http_ms": 90.304
             }
           ],
           "choice": "uncertain",
@@ -443,12 +446,12 @@
             "concept"
           ],
           "correct": true,
-          "gateway_ms": 562.914,
+          "gateway_ms": 393.415,
           "attempts": [
             {
               "status": 200,
-              "http_ms": 106.18,
-              "server_ms": 99.413
+              "server_ms": 86.665,
+              "http_ms": 92.597
             }
           ],
           "choice": "keyword",
@@ -463,12 +466,12 @@
             "observe"
           ],
           "correct": false,
-          "gateway_ms": 516.226,
+          "gateway_ms": 420.588,
           "attempts": [
             {
               "status": 200,
-              "http_ms": 89.749,
-              "server_ms": 84.26
+              "server_ms": 87.73,
+              "http_ms": 94.289
             }
           ],
           "choice": "drive",
@@ -483,12 +486,12 @@
             "lookup"
           ],
           "correct": false,
-          "gateway_ms": 496.997,
+          "gateway_ms": 406.881,
           "attempts": [
             {
               "status": 200,
-              "http_ms": 87.104,
-              "server_ms": 80.506
+              "server_ms": 83.318,
+              "http_ms": 89.913
             }
           ],
           "choice": "repeat",
@@ -503,12 +506,12 @@
             "frame"
           ],
           "correct": true,
-          "gateway_ms": 525.404,
+          "gateway_ms": 430.525,
           "attempts": [
             {
               "status": 200,
-              "http_ms": 96.237,
-              "server_ms": 89.745
+              "server_ms": 81.899,
+              "http_ms": 98.939
             }
           ],
           "choice": "frame",
@@ -520,7 +523,7 @@
     {
       "repeat": 1,
       "concurrency": 4,
-      "wall_s": 2.859883,
+      "wall_s": 2.62738,
       "requests": [
         {
           "case": "artifact",
@@ -530,24 +533,12 @@
             "frame"
           ],
           "correct": true,
-          "gateway_ms": 2858.735,
+          "gateway_ms": 506.79,
           "attempts": [
             {
-              "status": 429,
-              "http_ms": 30.404
-            },
-            {
-              "status": 429,
-              "http_ms": 6.78
-            },
-            {
-              "status": 429,
-              "http_ms": 6.056
-            },
-            {
               "status": 200,
-              "http_ms": 102.05,
-              "server_ms": 94.456
+              "server_ms": 87.18,
+              "http_ms": 94.696
             }
           ],
           "choice": "frame",
@@ -562,16 +553,16 @@
             "retrieve"
           ],
           "correct": true,
-          "gateway_ms": 1011.785,
+          "gateway_ms": 820.593,
           "attempts": [
             {
               "status": 429,
-              "http_ms": 6.578
+              "http_ms": 4.697
             },
             {
               "status": 200,
-              "http_ms": 83.747,
-              "server_ms": 78.977
+              "server_ms": 91.236,
+              "http_ms": 96.75
             }
           ],
           "choice": "statistics",
@@ -586,12 +577,20 @@
             "supported"
           ],
           "correct": true,
-          "gateway_ms": 707.715,
+          "gateway_ms": 1392.862,
           "attempts": [
             {
+              "status": 429,
+              "http_ms": 5.392
+            },
+            {
+              "status": 429,
+              "http_ms": 20.821
+            },
+            {
               "status": 200,
-              "http_ms": 91.568,
-              "server_ms": 85.912
+              "server_ms": 44.772,
+              "http_ms": 50.464
             }
           ],
           "choice": "uncertain",
@@ -605,27 +604,30 @@
             "keyword",
             "concept"
           ],
-          "correct": false,
-          "gateway_ms": 2746.975,
+          "correct": true,
+          "gateway_ms": 2624.82,
           "attempts": [
             {
               "status": 429,
-              "http_ms": 10.836
+              "http_ms": 7.022
             },
             {
               "status": 429,
-              "http_ms": 5.107
+              "http_ms": 22.611
             },
             {
               "status": 429,
-              "http_ms": 6.616
+              "http_ms": 5.24
             },
             {
-              "status": 429,
-              "http_ms": 8.578
+              "status": 200,
+              "server_ms": 60.626,
+              "http_ms": 76.517
             }
           ],
-          "error": "Model service returned HTTP 429"
+          "choice": "keyword",
+          "input_tokens": 97,
+          "output_tokens": 1
         },
         {
           "case": "receipt",
@@ -635,12 +637,12 @@
             "lookup"
           ],
           "correct": false,
-          "gateway_ms": 543.732,
+          "gateway_ms": 431.802,
           "attempts": [
             {
               "status": 200,
-              "http_ms": 105.321,
-              "server_ms": 86.332
+              "server_ms": 84.648,
+              "http_ms": 104.364
             }
           ],
           "choice": "repeat",
@@ -655,12 +657,12 @@
             "observe"
           ],
           "correct": false,
-          "gateway_ms": 544.407,
+          "gateway_ms": 359.887,
           "attempts": [
             {
               "status": 200,
-              "http_ms": 95.261,
-              "server_ms": 89.834
+              "server_ms": 54.94,
+              "http_ms": 59.8
             }
           ],
           "choice": "drive",
@@ -672,7 +674,7 @@
     {
       "repeat": 1,
       "concurrency": 2,
-      "wall_s": 2.113105,
+      "wall_s": 1.599086,
       "requests": [
         {
           "case": "artifact",
@@ -682,12 +684,16 @@
             "frame"
           ],
           "correct": true,
-          "gateway_ms": 606.334,
+          "gateway_ms": 785.395,
           "attempts": [
             {
+              "status": 429,
+              "http_ms": 25.27
+            },
+            {
               "status": 200,
-              "http_ms": 92.272,
-              "server_ms": 86.184
+              "server_ms": 70.799,
+              "http_ms": 75.821
             }
           ],
           "choice": "frame",
@@ -702,16 +708,12 @@
             "retrieve"
           ],
           "correct": true,
-          "gateway_ms": 936.271,
+          "gateway_ms": 463.384,
           "attempts": [
             {
-              "status": 429,
-              "http_ms": 28.755
-            },
-            {
               "status": 200,
-              "http_ms": 87.079,
-              "server_ms": 81.956
+              "server_ms": 54.399,
+              "http_ms": 82.851
             }
           ],
           "choice": "statistics",
@@ -726,12 +728,12 @@
             "supported"
           ],
           "correct": true,
-          "gateway_ms": 529.305,
+          "gateway_ms": 379.111,
           "attempts": [
             {
               "status": 200,
-              "http_ms": 101.338,
-              "server_ms": 82.347
+              "server_ms": 54.206,
+              "http_ms": 59.457
             }
           ],
           "choice": "uncertain",
@@ -746,12 +748,12 @@
             "concept"
           ],
           "correct": true,
-          "gateway_ms": 592.966,
+          "gateway_ms": 425.87,
           "attempts": [
             {
               "status": 200,
-              "http_ms": 88.608,
-              "server_ms": 81.905
+              "server_ms": 51.215,
+              "http_ms": 57.869
             }
           ],
           "choice": "keyword",
@@ -766,12 +768,12 @@
             "lookup"
           ],
           "correct": false,
-          "gateway_ms": 581.864,
+          "gateway_ms": 454.335,
           "attempts": [
             {
               "status": 200,
-              "http_ms": 92.071,
-              "server_ms": 85.943
+              "server_ms": 55.71,
+              "http_ms": 78.336
             }
           ],
           "choice": "repeat",
@@ -786,12 +788,12 @@
             "observe"
           ],
           "correct": false,
-          "gateway_ms": 580.419,
+          "gateway_ms": 386.867,
           "attempts": [
             {
               "status": 200,
-              "http_ms": 91.09,
-              "server_ms": 84.542
+              "server_ms": 61.252,
+              "http_ms": 81.829
             }
           ],
           "choice": "drive",
@@ -803,7 +805,7 @@
     {
       "repeat": 1,
       "concurrency": 1,
-      "wall_s": 3.163301,
+      "wall_s": 2.654856,
       "requests": [
         {
           "case": "artifact",
@@ -813,12 +815,12 @@
             "frame"
           ],
           "correct": true,
-          "gateway_ms": 553.558,
+          "gateway_ms": 406.207,
           "attempts": [
             {
               "status": 200,
-              "http_ms": 100.005,
-              "server_ms": 94.297
+              "server_ms": 48.85,
+              "http_ms": 67.964
             }
           ],
           "choice": "frame",
@@ -833,12 +835,12 @@
             "retrieve"
           ],
           "correct": true,
-          "gateway_ms": 505.663,
+          "gateway_ms": 440.614,
           "attempts": [
             {
               "status": 200,
-              "http_ms": 105.562,
-              "server_ms": 81.376
+              "server_ms": 83.564,
+              "http_ms": 109.013
             }
           ],
           "choice": "statistics",
@@ -853,12 +855,12 @@
             "supported"
           ],
           "correct": true,
-          "gateway_ms": 552.324,
+          "gateway_ms": 441.223,
           "attempts": [
             {
               "status": 200,
-              "http_ms": 97.229,
-              "server_ms": 91.249
+              "server_ms": 82.907,
+              "http_ms": 88.423
             }
           ],
           "choice": "uncertain",
@@ -873,12 +875,12 @@
             "concept"
           ],
           "correct": true,
-          "gateway_ms": 531.726,
+          "gateway_ms": 457.775,
           "attempts": [
             {
               "status": 200,
-              "http_ms": 105.027,
-              "server_ms": 75.887
+              "server_ms": 88.494,
+              "http_ms": 109.176
             }
           ],
           "choice": "keyword",
@@ -893,12 +895,12 @@
             "lookup"
           ],
           "correct": false,
-          "gateway_ms": 520.881,
+          "gateway_ms": 452.698,
           "attempts": [
             {
               "status": 200,
-              "http_ms": 84.414,
-              "server_ms": 78.255
+              "server_ms": 82.005,
+              "http_ms": 96.408
             }
           ],
           "choice": "repeat",
@@ -913,12 +915,12 @@
             "observe"
           ],
           "correct": false,
-          "gateway_ms": 497.859,
+          "gateway_ms": 455.046,
           "attempts": [
             {
               "status": 200,
-              "http_ms": 92.839,
-              "server_ms": 87.172
+              "server_ms": 84.149,
+              "http_ms": 89.002
             }
           ],
           "choice": "drive",
@@ -930,7 +932,7 @@
     {
       "repeat": 2,
       "concurrency": 4,
-      "wall_s": 2.91743,
+      "wall_s": 2.736073,
       "requests": [
         {
           "case": "receipt",
@@ -940,16 +942,16 @@
             "lookup"
           ],
           "correct": false,
-          "gateway_ms": 1021.889,
+          "gateway_ms": 923.107,
           "attempts": [
             {
               "status": 429,
-              "http_ms": 24.947
+              "http_ms": 16.1
             },
             {
               "status": 200,
-              "http_ms": 101.571,
-              "server_ms": 96.079
+              "server_ms": 87.831,
+              "http_ms": 94.411
             }
           ],
           "choice": "repeat",
@@ -964,24 +966,20 @@
             "concept"
           ],
           "correct": true,
-          "gateway_ms": 2915.109,
+          "gateway_ms": 1504.507,
           "attempts": [
             {
               "status": 429,
-              "http_ms": 12.64
+              "http_ms": 4.51
             },
             {
               "status": 429,
-              "http_ms": 6.744
-            },
-            {
-              "status": 429,
-              "http_ms": 7.422
+              "http_ms": 15.988
             },
             {
               "status": 200,
-              "http_ms": 179.725,
-              "server_ms": 173.127
+              "server_ms": 61.006,
+              "http_ms": 65.694
             }
           ],
           "choice": "keyword",
@@ -995,27 +993,18 @@
             "uncertain",
             "supported"
           ],
-          "correct": false,
-          "gateway_ms": 2742.122,
+          "correct": true,
+          "gateway_ms": 597.333,
           "attempts": [
             {
-              "status": 429,
-              "http_ms": 13.731
-            },
-            {
-              "status": 429,
-              "http_ms": 6.262
-            },
-            {
-              "status": 429,
-              "http_ms": 6.234
-            },
-            {
-              "status": 429,
-              "http_ms": 8.072
+              "status": 200,
+              "server_ms": 86.585,
+              "http_ms": 91.483
             }
           ],
-          "error": "Model service returned HTTP 429"
+          "choice": "uncertain",
+          "input_tokens": 90,
+          "output_tokens": 1
         },
         {
           "case": "artifact",
@@ -1025,12 +1014,24 @@
             "frame"
           ],
           "correct": true,
-          "gateway_ms": 693.853,
+          "gateway_ms": 2733.277,
           "attempts": [
             {
+              "status": 429,
+              "http_ms": 29.02
+            },
+            {
+              "status": 429,
+              "http_ms": 10.451
+            },
+            {
+              "status": 429,
+              "http_ms": 6.799
+            },
+            {
               "status": 200,
-              "http_ms": 102.847,
-              "server_ms": 96.52
+              "server_ms": 64.671,
+              "http_ms": 71.184
             }
           ],
           "choice": "frame",
@@ -1045,12 +1046,12 @@
             "observe"
           ],
           "correct": false,
-          "gateway_ms": 577.837,
+          "gateway_ms": 447.736,
           "attempts": [
             {
               "status": 200,
-              "http_ms": 114.989,
-              "server_ms": 107.801
+              "server_ms": 76.816,
+              "http_ms": 83.0
             }
           ],
           "choice": "drive",
@@ -1065,12 +1066,12 @@
             "retrieve"
           ],
           "correct": true,
-          "gateway_ms": 530.629,
+          "gateway_ms": 415.34,
           "attempts": [
             {
               "status": 200,
-              "http_ms": 87.768,
-              "server_ms": 82.439
+              "server_ms": 50.39,
+              "http_ms": 77.655
             }
           ],
           "choice": "statistics",
@@ -1082,7 +1083,7 @@
     {
       "repeat": 2,
       "concurrency": 2,
-      "wall_s": 2.233137,
+      "wall_s": 2.495093,
       "requests": [
         {
           "case": "receipt",
@@ -1092,12 +1093,16 @@
             "lookup"
           ],
           "correct": false,
-          "gateway_ms": 612.061,
+          "gateway_ms": 772.48,
           "attempts": [
             {
+              "status": 429,
+              "http_ms": 19.597
+            },
+            {
               "status": 200,
-              "http_ms": 99.299,
-              "server_ms": 93.055
+              "server_ms": 79.127,
+              "http_ms": 85.827
             }
           ],
           "choice": "repeat",
@@ -1112,16 +1117,12 @@
             "concept"
           ],
           "correct": true,
-          "gateway_ms": 956.453,
+          "gateway_ms": 455.532,
           "attempts": [
             {
-              "status": 429,
-              "http_ms": 15.213
-            },
-            {
               "status": 200,
-              "http_ms": 127.284,
-              "server_ms": 121.834
+              "server_ms": 82.033,
+              "http_ms": 87.738
             }
           ],
           "choice": "keyword",
@@ -1136,12 +1137,16 @@
             "supported"
           ],
           "correct": true,
-          "gateway_ms": 579.155,
+          "gateway_ms": 705.184,
           "attempts": [
             {
+              "status": 429,
+              "http_ms": 5.0
+            },
+            {
               "status": 200,
-              "http_ms": 90.674,
-              "server_ms": 84.489
+              "server_ms": 88.748,
+              "http_ms": 95.122
             }
           ],
           "choice": "uncertain",
@@ -1156,12 +1161,16 @@
             "frame"
           ],
           "correct": true,
-          "gateway_ms": 714.878,
+          "gateway_ms": 719.781,
           "attempts": [
             {
+              "status": 429,
+              "http_ms": 5.93
+            },
+            {
               "status": 200,
-              "http_ms": 159.058,
-              "server_ms": 132.503
+              "server_ms": 84.639,
+              "http_ms": 113.088
             }
           ],
           "choice": "frame",
@@ -1176,12 +1185,20 @@
             "observe"
           ],
           "correct": false,
-          "gateway_ms": 752.545,
+          "gateway_ms": 1332.453,
           "attempts": [
             {
+              "status": 429,
+              "http_ms": 4.239
+            },
+            {
+              "status": 429,
+              "http_ms": 5.312
+            },
+            {
               "status": 200,
-              "http_ms": 145.815,
-              "server_ms": 126.741
+              "server_ms": 81.171,
+              "http_ms": 91.025
             }
           ],
           "choice": "drive",
@@ -1196,12 +1213,12 @@
             "retrieve"
           ],
           "correct": true,
-          "gateway_ms": 559.668,
+          "gateway_ms": 374.86,
           "attempts": [
             {
               "status": 200,
-              "http_ms": 89.729,
-              "server_ms": 83.269
+              "server_ms": 81.296,
+              "http_ms": 86.367
             }
           ],
           "choice": "statistics",
@@ -1213,7 +1230,7 @@
     {
       "repeat": 2,
       "concurrency": 1,
-      "wall_s": 3.108197,
+      "wall_s": 2.676942,
       "requests": [
         {
           "case": "receipt",
@@ -1223,12 +1240,12 @@
             "lookup"
           ],
           "correct": false,
-          "gateway_ms": 595.583,
+          "gateway_ms": 454.25,
           "attempts": [
             {
               "status": 200,
-              "http_ms": 137.87,
-              "server_ms": 104.676
+              "server_ms": 87.088,
+              "http_ms": 94.595
             }
           ],
           "choice": "repeat",
@@ -1243,12 +1260,12 @@
             "concept"
           ],
           "correct": true,
-          "gateway_ms": 514.054,
+          "gateway_ms": 426.312,
           "attempts": [
             {
               "status": 200,
-              "http_ms": 108.753,
-              "server_ms": 88.334
+              "server_ms": 83.012,
+              "http_ms": 89.582
             }
           ],
           "choice": "keyword",
@@ -1263,12 +1280,12 @@
             "supported"
           ],
           "correct": true,
-          "gateway_ms": 515.422,
+          "gateway_ms": 410.346,
           "attempts": [
             {
               "status": 200,
-              "http_ms": 98.184,
-              "server_ms": 73.439
+              "server_ms": 82.342,
+              "http_ms": 88.746
             }
           ],
           "choice": "uncertain",
@@ -1283,12 +1300,12 @@
             "frame"
           ],
           "correct": true,
-          "gateway_ms": 508.137,
+          "gateway_ms": 422.921,
           "attempts": [
             {
               "status": 200,
-              "http_ms": 112.02,
-              "server_ms": 85.051
+              "server_ms": 78.669,
+              "http_ms": 83.412
             }
           ],
           "choice": "frame",
@@ -1303,12 +1320,12 @@
             "observe"
           ],
           "correct": false,
-          "gateway_ms": 488.319,
+          "gateway_ms": 490.844,
           "attempts": [
             {
               "status": 200,
-              "http_ms": 89.153,
-              "server_ms": 83.267
+              "server_ms": 83.371,
+              "http_ms": 110.344
             }
           ],
           "choice": "drive",
@@ -1323,12 +1340,12 @@
             "retrieve"
           ],
           "correct": true,
-          "gateway_ms": 485.502,
+          "gateway_ms": 470.739,
           "attempts": [
             {
               "status": 200,
-              "http_ms": 97.505,
-              "server_ms": 81.131
+              "server_ms": 80.177,
+              "http_ms": 86.26
             }
           ],
           "choice": "statistics",
@@ -1340,310 +1357,268 @@
   ],
   "gpu_samples": [
     {
-      "time_unix": 1796272630.8642058,
+      "time_unix": 1796275500.3889396,
       "device": 0,
-      "used_mib": 1542,
-      "util_pct": 12
-    },
-    {
-      "time_unix": 1796272631.3749344,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 30
-    },
-    {
-      "time_unix": 1796272631.8876677,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 6
-    },
-    {
-      "time_unix": 1796272632.4028096,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 9
-    },
-    {
-      "time_unix": 1796272632.911924,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 68
-    },
-    {
-      "time_unix": 1796272633.416737,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 9
-    },
-    {
-      "time_unix": 1796272633.9253364,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 9
-    },
-    {
-      "time_unix": 1796272634.436094,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 40
-    },
-    {
-      "time_unix": 1796272634.9456728,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 18
-    },
-    {
-      "time_unix": 1796272635.4471512,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 6
-    },
-    {
-      "time_unix": 1796272635.9590826,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 36
-    },
-    {
-      "time_unix": 1796272636.4737256,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 9
-    },
-    {
-      "time_unix": 1796272636.987803,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 9
-    },
-    {
-      "time_unix": 1796272637.5025194,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 9
-    },
-    {
-      "time_unix": 1796272638.0176573,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 9
-    },
-    {
-      "time_unix": 1796272638.5194192,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 7
-    },
-    {
-      "time_unix": 1796272639.0338788,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 9
-    },
-    {
-      "time_unix": 1796272639.5491254,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 6
-    },
-    {
-      "time_unix": 1796272640.0626397,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 6
-    },
-    {
-      "time_unix": 1796272640.5644655,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 6
-    },
-    {
-      "time_unix": 1796272641.0760143,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 8
-    },
-    {
-      "time_unix": 1796272641.5870733,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 11
-    },
-    {
-      "time_unix": 1796272642.1000338,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 52
-    },
-    {
-      "time_unix": 1796272642.612496,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 3
-    },
-    {
-      "time_unix": 1796272643.1228187,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 9
-    },
-    {
-      "time_unix": 1796272643.6290133,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 27
-    },
-    {
-      "time_unix": 1796272644.1392398,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 10
-    },
-    {
-      "time_unix": 1796272644.6520312,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 76
-    },
-    {
-      "time_unix": 1796272645.1636841,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 16
-    },
-    {
-      "time_unix": 1796272645.6748817,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 9
-    },
-    {
-      "time_unix": 1796272646.185919,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 7
-    },
-    {
-      "time_unix": 1796272646.7007358,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 9
-    },
-    {
-      "time_unix": 1796272647.2142906,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 9
-    },
-    {
-      "time_unix": 1796272647.7261686,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 9
-    },
-    {
-      "time_unix": 1796272648.2374494,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 9
-    },
-    {
-      "time_unix": 1796272648.7506623,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 10
-    },
-    {
-      "time_unix": 1796272649.2644079,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 32
-    },
-    {
-      "time_unix": 1796272649.7746582,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 75
-    },
-    {
-      "time_unix": 1796272650.2903864,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 6
-    },
-    {
-      "time_unix": 1796272650.8054724,
-      "device": 0,
-      "used_mib": 1542,
-      "util_pct": 7
-    },
-    {
-      "time_unix": 1796272651.3059118,
-      "device": 0,
-      "used_mib": 1550,
-      "util_pct": 10
-    },
-    {
-      "time_unix": 1796272651.8193712,
-      "device": 0,
-      "used_mib": 1550,
-      "util_pct": 6
-    },
-    {
-      "time_unix": 1796272652.331712,
-      "device": 0,
-      "used_mib": 1550,
+      "used_mib": 1565,
       "util_pct": 17
     },
     {
-      "time_unix": 1796272652.8472927,
+      "time_unix": 1796275500.902334,
       "device": 0,
-      "used_mib": 1550,
+      "used_mib": 1565,
+      "util_pct": 66
+    },
+    {
+      "time_unix": 1796275501.416932,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 60
+    },
+    {
+      "time_unix": 1796275501.9302454,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 3
+    },
+    {
+      "time_unix": 1796275502.440286,
+      "device": 0,
+      "used_mib": 1565,
       "util_pct": 9
     },
     {
-      "time_unix": 1796272653.350773,
+      "time_unix": 1796275502.9558554,
       "device": 0,
-      "used_mib": 1550,
-      "util_pct": 13
+      "used_mib": 1565,
+      "util_pct": 12
     },
     {
-      "time_unix": 1796272653.8587885,
+      "time_unix": 1796275503.471118,
       "device": 0,
-      "used_mib": 1550,
+      "used_mib": 1565,
+      "util_pct": 3
+    },
+    {
+      "time_unix": 1796275503.9868214,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 20
+    },
+    {
+      "time_unix": 1796275504.5027392,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 71
+    },
+    {
+      "time_unix": 1796275505.0171943,
+      "device": 0,
+      "used_mib": 1565,
       "util_pct": 6
     },
     {
-      "time_unix": 1796272654.3708787,
+      "time_unix": 1796275505.5260305,
       "device": 0,
-      "used_mib": 1550,
-      "util_pct": 79
+      "used_mib": 1565,
+      "util_pct": 9
     },
     {
-      "time_unix": 1796272654.8729227,
+      "time_unix": 1796275506.037216,
       "device": 0,
-      "used_mib": 1550,
+      "used_mib": 1565,
+      "util_pct": 7
+    },
+    {
+      "time_unix": 1796275506.5384686,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 47
+    },
+    {
+      "time_unix": 1796275507.0486436,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 27
+    },
+    {
+      "time_unix": 1796275507.5613024,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 9
+    },
+    {
+      "time_unix": 1796275508.0761797,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 9
+    },
+    {
+      "time_unix": 1796275508.5909538,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 9
+    },
+    {
+      "time_unix": 1796275509.1024845,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 80
+    },
+    {
+      "time_unix": 1796275509.6135426,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 3
+    },
+    {
+      "time_unix": 1796275510.12149,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 4
+    },
+    {
+      "time_unix": 1796275510.6327453,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 4
+    },
+    {
+      "time_unix": 1796275511.1467323,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 4
+    },
+    {
+      "time_unix": 1796275511.656578,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 50
+    },
+    {
+      "time_unix": 1796275512.1682749,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 12
+    },
+    {
+      "time_unix": 1796275512.681712,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 6
+    },
+    {
+      "time_unix": 1796275513.1970556,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 27
+    },
+    {
+      "time_unix": 1796275513.7102551,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 78
+    },
+    {
+      "time_unix": 1796275514.2232294,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 55
+    },
+    {
+      "time_unix": 1796275514.7346258,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 16
+    },
+    {
+      "time_unix": 1796275515.2438185,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 8
+    },
+    {
+      "time_unix": 1796275515.7570634,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 63
+    },
+    {
+      "time_unix": 1796275516.2668862,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 15
+    },
+    {
+      "time_unix": 1796275516.7772906,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 3
+    },
+    {
+      "time_unix": 1796275517.2924292,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 3
+    },
+    {
+      "time_unix": 1796275517.8040643,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 3
+    },
+    {
+      "time_unix": 1796275518.3172593,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 27
+    },
+    {
+      "time_unix": 1796275518.8264034,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 7
+    },
+    {
+      "time_unix": 1796275519.326779,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 9
+    },
+    {
+      "time_unix": 1796275519.8401823,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 64
+    },
+    {
+      "time_unix": 1796275520.3508413,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 6
+    },
+    {
+      "time_unix": 1796275520.8512335,
+      "device": 0,
+      "used_mib": 1565,
+      "util_pct": 31
+    },
+    {
+      "time_unix": 1796275521.364977,
+      "device": 0,
+      "used_mib": 1565,
       "util_pct": 77
     },
     {
-      "time_unix": 1796272655.3845325,
+      "time_unix": 1796275521.8784175,
       "device": 0,
-      "used_mib": 1550,
-      "util_pct": 18
+      "used_mib": 1565,
+      "util_pct": 64
     },
     {
-      "time_unix": 1796272655.8959131,
+      "time_unix": 1796275522.3936067,
       "device": 0,
-      "used_mib": 1550,
-      "util_pct": 6
-    },
-    {
-      "time_unix": 1796272656.4099228,
-      "device": 0,
-      "used_mib": 1550,
-      "util_pct": 6
+      "used_mib": 1565,
+      "util_pct": 73
     }
   ]
 }
