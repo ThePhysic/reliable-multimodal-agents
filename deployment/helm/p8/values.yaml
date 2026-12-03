@@ -1,0 +1,19 @@
+image: p8-platform:0.1.0
+pullPolicy: IfNotPresent
+secretName: p8-credentials
+databaseImage: postgres:17-alpine
+replicas: 2
+model:
+  backend: lexical
+  url: ""
+  id: ""
+resources:
+  requests: {cpu: 100m, memory: 160Mi}
+  limits: {cpu: "2", memory: 768Mi}
+autoscaling:
+  enabled: false
+  maximum: 4
+networkPolicy: true
+recoveryProbe: false
+monitoring:
+  enabled: false

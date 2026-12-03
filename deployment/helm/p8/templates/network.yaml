@@ -1,0 +1,32 @@
+{{ if .Values.networkPolicy }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: p8-db-access}
+spec:
+  podSelector: {matchLabels: {app: p8-db}}
+  policyTypes: [Ingress]
+  ingress:
+  - from: [{podSelector: {matchLabels: {part-of: p8}}}]
+    ports: [{protocol: TCP, port: 5432}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: p8-workers}
+spec:
+  podSelector: {matchLabels: {app: p8-worker}}
+  policyTypes: [Ingress]
+  ingress: []
+{{ end }}
+{{ if .Values.autoscaling.enabled }}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: {name: p8-worker}
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: p8-worker}
+  minReplicas: 1
+  maxReplicas: {{ .Values.autoscaling.maximum }}
+  metrics:
+  - type: Resource
+    resource: {name: cpu, target: {type: Utilization, averageUtilization: 65}}
+{{ end }}

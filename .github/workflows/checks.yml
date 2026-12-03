@@ -1,0 +1,46 @@
+name: Platform checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  exercise:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: ci-local-only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 3s
+          --health-timeout 2s --health-retries 15
+    env:
+      P8_TEST_DSN: postgresql://postgres:ci-local-only@127.0.0.1:5432/postgres
+      P8_DSN: postgresql://postgres:ci-local-only@127.0.0.1:5432/postgres
+      P8_TEST_DATABASE_URL: postgresql://postgres:ci-local-only@127.0.0.1:5432/postgres
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with: {python-version: '3.12'}
+    - run: python -m pip install -r deployment/requirements.txt pytest
+    - run: python -m pytest -q
+    - uses: actions/setup-node@v4
+      with: {node-version: '24', cache: npm, cache-dependency-path: frontend/package-lock.json}
+    - run: npm ci && npm run build
+      working-directory: frontend
+    - run: helm lint deployment/helm/p8
+    - run: docker build --provenance=false -t p8-platform:ci .
+    - name: Package versioned release artifacts
+      if: startsWith(github.ref, 'refs/tags/v')
+      run: |
+        mkdir -p release
+        python -m pip wheel --no-deps --wheel-dir release .
+        helm package deployment/helm/p8 --destination release
+        tar -czf release/workspace-dist.tar.gz -C frontend/dist .
+        cd release
+        sha256sum *.whl *.tgz workspace-dist.tar.gz > SHA256SUMS
+    - uses: actions/upload-artifact@v4
+      if: startsWith(github.ref, 'refs/tags/v')
+      with:
+        name: p8-release
+        path: release/

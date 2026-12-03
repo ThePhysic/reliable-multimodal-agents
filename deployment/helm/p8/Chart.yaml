@@ -1,0 +1,6 @@
+apiVersion: v2
+name: p8
+description: Durable scientific and embodied workflows for a single local cluster
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

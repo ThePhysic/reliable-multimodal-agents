@@ -1,0 +1,56 @@
+apiVersion: v1
+kind: Service
+metadata: {name: p8-db}
+spec:
+  selector: {app: p8-db}
+  ports: [{port: 5432}]
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: p8-db-init}
+data:
+  10-role.sh: |
+    #!/bin/sh
+    set -eu
+    psql --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" -v ON_ERROR_STOP=1 -v app_password="$APP_PASSWORD" <<'SQL'
+    CREATE ROLE p8_app LOGIN PASSWORD :'app_password';
+    GRANT USAGE, CREATE ON SCHEMA public TO p8_app;
+    SQL
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: p8-db}
+spec:
+  serviceName: p8-db
+  replicas: 1
+  selector: {matchLabels: {app: p8-db}}
+  template:
+    metadata: {labels: {app: p8-db}}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - name: postgres
+        image: {{ .Values.databaseImage }}
+        env:
+        - {name: POSTGRES_DB, value: p8}
+        - {name: PGDATA, value: /var/lib/postgresql/data/db}
+        - name: POSTGRES_PASSWORD
+          valueFrom: {secretKeyRef: {name: {{ .Values.secretName }}, key: POSTGRES_PASSWORD}}
+        - name: APP_PASSWORD
+          valueFrom: {secretKeyRef: {name: {{ .Values.secretName }}, key: APP_PASSWORD}}
+        readinessProbe: {exec: {command: [pg_isready, -d, p8]}, periodSeconds: 3}
+        startupProbe: {exec: {command: [pg_isready, -d, p8]}, periodSeconds: 3, failureThreshold: 40}
+        livenessProbe: {exec: {command: [pg_isready, -d, p8]}, periodSeconds: 15, failureThreshold: 5}
+        ports: [{containerPort: 5432}]
+        resources: {requests: {cpu: 100m, memory: 96Mi}, limits: {cpu: "1", memory: 512Mi}}
+        volumeMounts:
+        - {name: database, mountPath: /var/lib/postgresql/data}
+        - {name: init, mountPath: /docker-entrypoint-initdb.d, readOnly: true}
+      volumes:
+      - name: init
+        configMap: {name: p8-db-init, defaultMode: 0555}
+  volumeClaimTemplates:
+  - metadata: {name: database}
+    spec:
+      accessModes: [ReadWriteOnce]
+      resources: {requests: {storage: 1Gi}}

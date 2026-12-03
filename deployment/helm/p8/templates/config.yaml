@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: p8}
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: p8-settings}
+data:
+  P8_MODEL_BACKEND: {{ .Values.model.backend | quote }}
+  P8_MODEL_URL: {{ .Values.model.url | quote }}
+  P8_MODEL_ID: {{ .Values.model.id | quote }}
+  P8_ARTIFACTS: /artifacts
+  OPENBLAS_NUM_THREADS: "1"
+  P8_RECOVERY_PROBE: {{ if .Values.recoveryProbe }}"1"{{ else }}"0"{{ end }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: p8-artifacts}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 1Gi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: p8-api}
+spec:
+  selector: {app: p8-api}
+  ports: [{name: http, port: 8080, targetPort: 8080}]

@@ -1,0 +1,249 @@
+{
+  "cluster": "v1.33.1",
+  "live_model": {
+    "task_id": "b40b7871-e9fd-4175-8ed4-99575f54fc79",
+    "status": "completed",
+    "etag": "\"c61fc3a160b57908f121e9151f15cbe224b17790d7e6bebf98064eb0069cbd09\"",
+    "calls": [
+      {
+        "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+        "choice": "hybrid",
+        "backend": "transformers",
+        "latency_ms": 347.015428000077,
+        "input_tokens": 100,
+        "output_tokens": 1
+      }
+    ]
+  },
+  "scaling": [
+    {
+      "replicas": 1,
+      "tasks": 10,
+      "elapsed_seconds": 3.056693200021982,
+      "throughput_per_second": 3.2715092243893125,
+      "statuses": {
+        "10b7f038-d095-4379-b732-8262f85258bb": "completed",
+        "f09939cf-3d07-4044-80cd-428019122cd2": "completed",
+        "be6c72d3-edce-424f-875f-9638ec53b959": "completed",
+        "bb6f28d2-9622-4b8b-92c6-6d74fd835ea8": "completed",
+        "ed5886c6-0b86-49e7-ad35-231f2b0fda93": "completed",
+        "c7fdb17e-28d8-4597-a5c9-a1b103ee9624": "completed",
+        "514b79a9-ae39-4e41-b201-1c429b62ac9c": "completed",
+        "a7b64ca6-4a67-439c-9b97-0a26e146eb7d": "completed",
+        "1c2967a4-8076-4589-aebd-c6719766987f": "completed",
+        "34c430a9-d4e0-468c-8254-299057d3b853": "completed"
+      },
+      "worker_resources": [
+        {
+          "pod": "p8-worker-7558ff8444-7c5hx",
+          "cgroups": {
+            "memory.current": "90398720",
+            "cpu.stat": "usage_usec 4218620\nuser_usec 3429939\nsystem_usec 788680\nnice_usec 0\nnr_periods 413\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0"
+          }
+        }
+      ]
+    },
+    {
+      "replicas": 2,
+      "tasks": 10,
+      "elapsed_seconds": 2.865760500077158,
+      "throughput_per_second": 3.489475132248755,
+      "statuses": {
+        "92a66a9b-ee4c-4260-8332-5bb0464ab59a": "completed",
+        "828c8ae9-1b53-424f-9187-9012514d9309": "completed",
+        "3bfca07c-a063-4711-8553-4844cc63355c": "completed",
+        "c0040667-63c4-4ba8-8b9e-fd4dba2dfb25": "completed",
+        "58375e88-36a2-443c-8102-75d355b6b7f5": "completed",
+        "1584930e-d8ef-41e8-b4fc-39e57958af27": "completed",
+        "01248bae-60bf-4961-9277-09f466d74968": "completed",
+        "fd0f6c14-9854-464e-8a94-39dbc9fb77bf": "completed",
+        "3076059c-6840-4fe2-a2ea-54f168a8ea8c": "completed",
+        "3d4ca1ea-1600-4a4a-85e6-9ff5d76bdf6e": "completed"
+      },
+      "worker_resources": [
+        {
+          "pod": "p8-worker-7558ff8444-7c5hx",
+          "cgroups": {
+            "memory.current": "90673152",
+            "cpu.stat": "usage_usec 5454133\nuser_usec 4438451\nsystem_usec 1015682\nnice_usec 0\nnr_periods 457\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0"
+          }
+        },
+        {
+          "pod": "p8-worker-7558ff8444-7fmqb",
+          "cgroups": {
+            "memory.current": "90284032",
+            "cpu.stat": "usage_usec 3417855\nuser_usec 3038542\nsystem_usec 379313\nnice_usec 0\nnr_periods 46\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0"
+          }
+        }
+      ]
+    }
+  ],
+  "worker_interruption": {
+    "task_id": "6a70bb43-e4ba-4698-9723-4253013c02f6",
+    "interrupted_pod": "p8-worker-7558ff8444-7c5hx",
+    "before": {
+      "status": "running",
+      "owner": "p8-worker-7558ff8444-7c5hx-b05abd4e-422b-4777-ae18-a1d003ea22af",
+      "deliveries": [
+        1
+      ],
+      "operations": [
+        {
+          "step_id": "deliver",
+          "status": "started",
+          "attempts": 1
+        },
+        {
+          "step_id": "verify",
+          "status": "pending",
+          "attempts": 0
+        }
+      ],
+      "events": [
+        {
+          "kind": "lease_acquired",
+          "data": {
+            "fence": 1,
+            "owner": "p8-worker-7558ff8444-7c5hx-b05abd4e-422b-4777-ae18-a1d003ea22af",
+            "recovered": false
+          }
+        },
+        {
+          "kind": "dispatch_intent",
+          "data": {
+            "step": "deliver",
+            "fence": 1,
+            "operation_id": "b059e229-fba4-510e-aad3-bdb847e48e69"
+          }
+        }
+      ]
+    },
+    "after": {
+      "status": "completed",
+      "owner": null,
+      "deliveries": [
+        1
+      ],
+      "operations": [
+        {
+          "step_id": "deliver",
+          "status": "completed",
+          "attempts": 2
+        },
+        {
+          "step_id": "verify",
+          "status": "completed",
+          "attempts": 1
+        }
+      ],
+      "events": [
+        {
+          "kind": "lease_acquired",
+          "data": {
+            "fence": 1,
+            "owner": "p8-worker-7558ff8444-7c5hx-b05abd4e-422b-4777-ae18-a1d003ea22af",
+            "recovered": false
+          }
+        },
+        {
+          "kind": "dispatch_intent",
+          "data": {
+            "step": "deliver",
+            "fence": 1,
+            "operation_id": "b059e229-fba4-510e-aad3-bdb847e48e69"
+          }
+        },
+        {
+          "kind": "lease_acquired",
+          "data": {
+            "fence": 2,
+            "owner": "p8-worker-7558ff8444-qhkg5-684f8da5-7b69-486d-9e7c-6d25a8083a3e",
+            "recovered": true
+          }
+        },
+        {
+          "kind": "reconciliation_started",
+          "data": {
+            "step": "deliver",
+            "fence": 2,
+            "operation_id": "b059e229-fba4-510e-aad3-bdb847e48e69"
+          }
+        },
+        {
+          "kind": "operation_completed",
+          "data": {
+            "step": "deliver",
+            "actor": "agent",
+            "error": null,
+            "reconciled": true
+          }
+        },
+        {
+          "kind": "batch_finished",
+          "data": {
+            "status": "pending"
+          }
+        },
+        {
+          "kind": "lease_acquired",
+          "data": {
+            "fence": 3,
+            "owner": "p8-worker-7558ff8444-qhkg5-684f8da5-7b69-486d-9e7c-6d25a8083a3e",
+            "recovered": false
+          }
+        },
+        {
+          "kind": "dispatch_intent",
+          "data": {
+            "step": "verify",
+            "fence": 3,
+            "operation_id": "36e1b520-7c98-5ab9-a07f-6d4918c8dbf4"
+          }
+        },
+        {
+          "kind": "operation_completed",
+          "data": {
+            "step": "verify",
+            "actor": "agent",
+            "error": null,
+            "reconciled": false
+          }
+        },
+        {
+          "kind": "verification",
+          "data": {
+            "step": "verify",
+            "verified": true
+          }
+        },
+        {
+          "kind": "batch_finished",
+          "data": {
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    "seconds_until_verified": 17.660234600072727
+  },
+  "memory_limit": {
+    "pod": "p8-limit-1796272421",
+    "limit": "24Mi",
+    "reason": "OOMKilled",
+    "exit_code": 137
+  },
+  "model_outage": {
+    "task": "667cc67c-2d68-450d-845c-43f681610477",
+    "status": "failed",
+    "errors": [
+      "InferenceUnavailable"
+    ]
+  },
+  "failed_rollout": "ErrImagePull",
+  "database_outage_readiness": 503,
+  "rollback_and_storage_recovery": {
+    "revision_restored": "1",
+    "original_task": "b40b7871-e9fd-4175-8ed4-99575f54fc79",
+    "export_digest_preserved": true
+  }
+}

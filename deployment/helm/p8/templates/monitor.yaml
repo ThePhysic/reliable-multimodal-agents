@@ -1,0 +1,50 @@
+{{ if .Values.monitoring.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: p8-monitor-config}
+data:
+  prometheus.yml: |
+    global: {scrape_interval: 5s}
+    scrape_configs:
+    - job_name: p8
+      authorization: {type: Bearer, credentials_file: /auth/token}
+      static_configs:
+      - targets: ['p8-api:8080']
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: p8-monitor}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: p8-monitor}}
+  template:
+    metadata: {labels: {app: p8-monitor}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 65534, fsGroup: 65534}
+      containers:
+      - name: prometheus
+        image: prom/prometheus:v3.5.0
+        args: [--config.file=/config/prometheus.yml, --storage.tsdb.path=/data, --storage.tsdb.retention.time=24h]
+        readinessProbe: {httpGet: {path: /-/ready, port: 9090}}
+        securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+        resources: {requests: {memory: 64Mi, cpu: 50m}, limits: {memory: 256Mi, cpu: 500m}}
+        volumeMounts:
+        - {name: config, mountPath: /config, readOnly: true}
+        - {name: auth, mountPath: /auth, readOnly: true}
+        - {name: data, mountPath: /data}
+      volumes:
+      - {name: config, configMap: {name: p8-monitor-config}}
+      - name: auth
+        secret:
+          secretName: p8-monitor-auth
+          items: [{key: token, path: token}]
+      - {name: data, emptyDir: {sizeLimit: 256Mi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: p8-monitor}
+spec:
+  selector: {app: p8-monitor}
+  ports: [{port: 9090}]
+{{ end }}

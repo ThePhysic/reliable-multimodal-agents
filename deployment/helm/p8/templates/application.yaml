@@ -1,0 +1,64 @@
+{{ range $component := list "api" "worker" }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: p8-{{ $component }}}
+spec:
+  replicas: {{ if eq $component "worker" }}{{ $.Values.replicas }}{{ else }}1{{ end }}
+  selector: {matchLabels: {app: p8-{{ $component }}}}
+  revisionHistoryLimit: 4
+  template:
+    metadata:
+      labels: {app: p8-{{ $component }}, part-of: p8}
+      annotations:
+        settings-checksum: {{ list $.Values.model $.Values.recoveryProbe | toJson | sha256sum }}
+    spec:
+      serviceAccountName: p8
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 40
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+      - name: {{ $component }}
+        image: {{ $.Values.image | quote }}
+        imagePullPolicy: {{ $.Values.pullPolicy }}
+        securityContext:
+          readOnlyRootFilesystem: true
+          allowPrivilegeEscalation: false
+          capabilities: {drop: [ALL]}
+        envFrom: [{configMapRef: {name: p8-settings}}]
+        env:
+        - name: P8_DSN
+          valueFrom: {secretKeyRef: {name: {{ $.Values.secretName }}, key: P8_DSN}}
+        {{ if eq $component "api" }}
+        - name: P8_IDENTITIES
+          valueFrom: {secretKeyRef: {name: {{ $.Values.secretName }}, key: P8_IDENTITIES}}
+        {{ if $.Values.monitoring.enabled }}
+        - name: P8_METRICS_DIGEST
+          valueFrom: {secretKeyRef: {name: p8-monitor-auth, key: digest}}
+        {{ end }}
+        ports: [{containerPort: 8080}]
+        startupProbe: {httpGet: {path: /ready, port: 8080}, periodSeconds: 3, failureThreshold: 60}
+        readinessProbe: {httpGet: {path: /ready, port: 8080}, periodSeconds: 3}
+        livenessProbe: {httpGet: {path: /live, port: 8080}, periodSeconds: 15}
+        {{ else }}
+        - {name: P8_WORKER_READY_FILE, value: /tmp/p8-worker-ready}
+        command: ["python", "-m", "p8.service.worker"]
+        readinessProbe: {exec: {command: [test, -f, /tmp/p8-worker-ready]}, periodSeconds: 5}
+        {{ end }}
+        resources: {{ $.Values.resources | toJson }}
+        volumeMounts:
+        - {name: tmp, mountPath: /tmp}
+        {{ if eq $component "api" }}
+        - {name: artifacts, mountPath: /artifacts}
+        {{ end }}
+      volumes:
+      - {name: tmp, emptyDir: {sizeLimit: 128Mi}}
+      {{ if eq $component "api" }}
+      - {name: artifacts, persistentVolumeClaim: {claimName: p8-artifacts}}
+      {{ end }}
+{{ end }}
