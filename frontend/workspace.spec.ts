@@ -101,6 +101,16 @@ test("researcher inspects a passage, annotates it, exports and disconnects", asy
   await page.getByLabel("Review note").fill("Comparison label corrected");
   await page.getByRole("button", { name: "Save review" }).click();
   await expect(page.getByText("Latest human decision · correct")).toBeVisible();
+  await expect(
+    page.getByRole("button", {
+      name: /Corrected estimate.*Human-revised wording/,
+    }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "History", exact: true }).click();
+  await page.getByRole("button", { name: row.objective, exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Study comparison" }),
+  ).toBeVisible();
   const downloaded = page.waitForEvent("download");
   await page.getByRole("button", { name: "Export artifact" }).click();
   expect((await downloaded).suggestedFilename()).toBe("research-task1.json");
@@ -127,6 +137,85 @@ test("mobile simulation form requires explicit assumptions and switches outcome 
     () => document.documentElement.scrollWidth > window.innerWidth,
   );
   expect(overflow).toBe(false);
+});
+
+test("project memory preference is limited to supported research workflows", async ({
+  page,
+}) => {
+  let payload;
+  await page.route("**/api/projects", (route) =>
+    route.fulfill({
+      json: {
+        projects: [{ project_id: "two", name: "Recent" }],
+        next_before: "two",
+      },
+    }),
+  );
+  await page.route("**/api/projects?before=two", (route) =>
+    route.fulfill({
+      json: {
+        projects: [{ project_id: "one", name: "Example" }],
+        next_before: null,
+      },
+    }),
+  );
+  const firstNote = {
+    id: "b",
+    text: "Current note",
+    source_task_id: "abc",
+    expires_at: "2029-01-01",
+  };
+  await page.route("**/api/projects/one/memory", (route) =>
+    route.fulfill({ json: { records: [firstNote], next_before: "b" } }),
+  );
+  await page.route("**/api/projects/one/memory?before=b", (route) =>
+    route.fulfill({
+      json: {
+        records: [{ ...firstNote, id: "a", text: "Earlier note" }],
+        next_before: null,
+      },
+    }),
+  );
+  await page.route("**/api/tasks**", (route) => {
+    if (route.request().method() === "POST") {
+      payload = route.request().postDataJSON();
+      return route.fulfill({ status: 202, json: { task_id: "simulation" } });
+    }
+    return route.fulfill({
+      json: route.request().url().endsWith("/simulation")
+        ? {
+            task_id: "simulation",
+            kind: "simulation",
+            status: "completed",
+            objective: "Simulation",
+            operations: [],
+            events: [],
+          }
+        : { tasks: [] },
+    });
+  });
+  await page.goto("/");
+  await page.getByLabel("Workspace access token").fill("local");
+  await page.getByRole("button", { name: "Connect", exact: true }).click();
+  await page.getByRole("button", { name: "Load older projects" }).click();
+  await page.getByLabel("Project", { exact: true }).selectOption("one");
+  await page.getByText("Project notes (1+)", { exact: true }).click();
+  await page.getByRole("button", { name: "Load older notes" }).click();
+  await expect(page.getByText("Earlier note", { exact: true })).toBeVisible();
+  await page.getByLabel("Use project notes for planning").check();
+  await page.getByLabel("Execution mode").selectOption("deterministic");
+  await expect(page.getByLabel("Use project notes for planning")).toHaveCount(
+    0,
+  );
+  await page.getByRole("button", { name: "Trial simulation" }).click();
+  await page.getByRole("button", { name: "Run simulation" }).click();
+  await expect
+    .poll(() => payload)
+    .toMatchObject({
+      kind: "simulation",
+      project_id: "one",
+      use_project_memory: false,
+    });
 });
 
 test("live scientific workflow completes with study and evidence panes", async ({

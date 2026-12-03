@@ -97,6 +97,9 @@ function Shell() {
 function StudyForm({
   submit,
   busy,
+  project,
+  useMemory,
+  setUseMemory,
 }: {
   submit: (
     kind: Kind,
@@ -105,6 +108,9 @@ function StudyForm({
     mode: string,
   ) => void;
   busy: boolean;
+  project: string;
+  useMemory: boolean;
+  setUseMemory: (value: boolean) => void;
 }) {
   const [kind, setKind] = useState<Kind>("research"),
     [question, setQuestion] = useState(objective),
@@ -382,6 +388,16 @@ function StudyForm({
             </div>
           </>
         )}
+        {project && kind === "research" && mode !== "deterministic" && (
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={useMemory}
+              onChange={(e) => setUseMemory(e.target.checked)}
+            />
+            Use project notes for planning
+          </label>
+        )}
         <div className="form-foot">
           <label>
             Execution mode
@@ -422,10 +438,13 @@ function Workspace({
   const [project, setProject] = useState(""),
     [useMemory, setUseMemory] = useState(false);
   const [older, setOlder] = useState<Summary[]>([]),
+    [historyPage, setHistoryPage] = useState<Summary[] | null>(null),
     [endOfHistory, setEndOfHistory] = useState(false),
     [paging, setPaging] = useState(false);
   const historyRows = [
-    ...new Map([...summaries, ...older].map((s) => [s.task_id, s])).values(),
+    ...new Map(
+      [...(historyPage ?? summaries), ...older].map((s) => [s.task_id, s]),
+    ).values(),
   ];
   const projectRef = useRef(project);
   projectRef.current = project;
@@ -439,6 +458,7 @@ function Workspace({
       if (project) params.set("project_id", project);
       const next = await api<{ tasks: Summary[] }>(token, "tasks?" + params);
       if (projectRef.current === project) {
+        setHistoryPage((current) => current ?? summaries);
         setOlder((rows) => [...rows, ...next.tasks]);
         setEndOfHistory(next.tasks.length < 50);
       }
@@ -451,9 +471,9 @@ function Workspace({
   const activeSelection = useRef("");
   const pendingRequest = useRef<{ key: string; id: string } | null>(null);
   function choose(id: string) {
+    if (id !== activeSelection.current) setTask(null);
     activeSelection.current = id;
     setSelected(id);
-    setTask(null);
     setError("");
     setView("workspace");
   }
@@ -522,10 +542,13 @@ function Workspace({
   ) {
     setError("");
     setBusy(true);
+    const includeMemory = Boolean(
+      project && useMemory && kind === "research" && mode !== "deterministic",
+    );
     try {
       const key = JSON.stringify([
         project,
-        useMemory,
+        includeMemory,
         kind,
         question,
         parameters,
@@ -541,7 +564,7 @@ function Workspace({
           parameters,
           mode,
           ...(project
-            ? { project_id: project, use_project_memory: useMemory }
+            ? { project_id: project, use_project_memory: includeMemory }
             : {}),
           request_id: pendingRequest.current.id,
         }),
@@ -583,7 +606,14 @@ function Workspace({
           </button>
           <button
             aria-current={view === "history" ? "page" : undefined}
-            onClick={() => setView("history")}
+            onClick={() => {
+              if (view !== "history") {
+                setHistoryPage(null);
+                setOlder([]);
+                setEndOfHistory(false);
+              }
+              setView("history");
+            }}
           >
             History
           </button>
@@ -597,13 +627,12 @@ function Workspace({
           <ProjectPanel
             token={token}
             project={project}
-            remember={useMemory}
-            setRemember={setUseMemory}
             task={task}
             onProject={(id) => {
               setProject(id);
               setUseMemory(false);
               setSummaries([]);
+              setHistoryPage(null);
               setOlder([]);
               setEndOfHistory(false);
               choose("");
@@ -666,8 +695,8 @@ function Workspace({
                     ))}
                   </tbody>
                 </table>
-                {!summaries.length && <p>No analyses yet.</p>}
-                {summaries.length >= 50 && !endOfHistory && (
+                {!historyRows.length && <p>No analyses yet.</p>}
+                {(historyPage ?? summaries).length >= 50 && !endOfHistory && (
                   <button
                     className="secondary"
                     disabled={paging}
@@ -682,7 +711,13 @@ function Workspace({
             <>
               <div className="eyebrow">Research workspace</div>
               <h1>New analysis</h1>
-              <StudyForm submit={submit} busy={busy} />
+              <StudyForm
+                submit={submit}
+                busy={busy}
+                project={project}
+                useMemory={useMemory}
+                setUseMemory={setUseMemory}
+              />
             </>
           ) : !task ? (
             <p role="status">Loading execution…</p>
@@ -730,6 +765,16 @@ function Workspace({
               {task.artifact && "inspections" in task.artifact && (
                 <InspectionResult key={task.task_id} data={task.artifact} />
               )}
+              {task.diagnostic_artifact &&
+                "inspections" in task.diagnostic_artifact && (
+                  <>
+                    <h2>Incomplete inspection · verification failed</h2>
+                    <InspectionResult
+                      key={task.task_id}
+                      data={task.diagnostic_artifact}
+                    />
+                  </>
+                )}
               {task.artifact?.type === "research" && (
                 <ResearchResult
                   key={task.task_id}

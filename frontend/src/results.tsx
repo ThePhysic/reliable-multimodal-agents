@@ -34,6 +34,13 @@ export function ResearchResult({
     doc = data.documents.find((d) => d.id === claim?.document_id);
   const history = data.reviews.filter((a) => a.claim_id === selected);
   const authority = history.at(-1);
+  const claimReviews = data.reviews.filter((a) => !a.field);
+  const wording = new Map(
+    claimReviews
+      .filter((a) => a.decision === "correct")
+      .map((a) => [a.claim_id, a.replacement]),
+  );
+  const decisions = new Map(claimReviews.map((a) => [a.claim_id, a.decision]));
   async function save(e: React.FormEvent) {
     e.preventDefault();
     if (!claim) return;
@@ -79,6 +86,12 @@ export function ResearchResult({
           <h3>Study comparison</h3>
           <span className="count">{data.studies.length} records</span>
         </header>
+        {data.finding === "partial_evidence" && (
+          <p className="annotation">
+            This collection only partially covers the question. Inspect the
+            coverage notes and evidence limits.
+          </p>
+        )}
         {!!data.uncovered_question_terms?.length && (
           <p className="annotation">
             The retrieved evidence does not establish coverage for these
@@ -159,6 +172,7 @@ export function ResearchResult({
                 <button
                   className={selected === c.id ? "claim selected" : "claim"}
                   key={c.id}
+                  disabled={saving}
                   aria-pressed={selected === c.id}
                   onClick={() => {
                     setSelected(c.id);
@@ -166,16 +180,27 @@ export function ResearchResult({
                     setNote("");
                     setReplacement("");
                     setDecision("accept");
+                    setField("");
                   }}
                 >
                   <small>{c.document_id}</small>
-                  {c.text}
+                  {wording.get(c.id) ?? c.text}
+                  {wording.has(c.id) && <small>Human-revised wording</small>}
+                  {decisions.get(c.id) === "reject" && (
+                    <small>Rejected in human review</small>
+                  )}
                 </button>
               ))}
             </div>
             <article className="passage">
               <span className="label">Source passage</span>
               <blockquote>{claim.passage}</blockquote>
+              {wording.has(claim.id) && (
+                <details>
+                  <summary>Original extracted wording</summary>
+                  <p>{claim.text}</p>
+                </details>
+              )}
               <a href={doc.url} target="_blank" rel="noreferrer">
                 {doc.title} ↗
               </a>
@@ -209,6 +234,7 @@ export function ResearchResult({
                   Review decision
                   <select
                     value={decision}
+                    disabled={saving}
                     onChange={(e) => setDecision(e.target.value)}
                   >
                     <option value="accept">Accept</option>
@@ -221,6 +247,7 @@ export function ResearchResult({
                     Correction target
                     <select
                       value={field}
+                      disabled={saving}
                       onChange={(e) => {
                         setField(e.target.value);
                         setReplacement("");
@@ -248,6 +275,7 @@ export function ResearchResult({
                     {field ? "Corrected field value" : "Corrected claim"}
                     <textarea
                       required
+                      disabled={saving}
                       maxLength={2000}
                       value={replacement}
                       onChange={(e) => setReplacement(e.target.value)}
@@ -258,6 +286,7 @@ export function ResearchResult({
                   Review note
                   <textarea
                     required
+                    disabled={saving}
                     maxLength={2000}
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
@@ -282,6 +311,9 @@ export function ResearchResult({
                       </b>
                       <br />
                       {h.note}
+                      {!h.field && h.replacement && (
+                        <small>Revised wording · {h.replacement}</small>
+                      )}
                       {h.field && (
                         <small>
                           {h.field}: {String(h.previous ?? "Missing")} →{" "}
@@ -378,6 +410,10 @@ export function SimulationResult({ data }: { data: Simulation }) {
             <small>Estimated power</small>
             <b>{pc(m.estimated_power)}</b>
             <span>95% MC interval {m.mc_interval_95.map(pc).join(" – ")}</span>
+            <span>
+              {m.rejections} rejections · {m.indeterminate} indeterminate
+              replicates
+            </span>
           </div>
           <div>
             <small>Evaluable participants</small>
@@ -406,10 +442,13 @@ export function SimulationResult({ data }: { data: Simulation }) {
                 </dd>
               </>
             )}
-            {a.sample_size_per_arm_normal_approximation && (
+            {a.sample_size_status && (
               <>
                 <dt>Approximate required sample per arm</dt>
-                <dd>{a.sample_size_per_arm_normal_approximation}</dd>
+                <dd>
+                  {a.sample_size_per_arm_normal_approximation ??
+                    a.sample_size_status}
+                </dd>
               </>
             )}
             {a.survival_at_horizon && (

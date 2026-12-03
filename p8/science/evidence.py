@@ -75,7 +75,7 @@ def concepts(text):
 
 def searchable(doc):
     content = " ".join(
-        str(doc.get(k, ""))
+        str(doc[k])
         for k in (
             "id",
             "study",
@@ -89,6 +89,7 @@ def searchable(doc):
             "intervention",
             "comparator",
         )
+        if doc.get(k) is not None
     )
     return content + (" registry enrollment" if doc["kind"] == "registration" else "")
 
@@ -112,7 +113,7 @@ def retrieve(question, strategy="hybrid", limit=5, snapshot=None):
     keyword, semantic = [], []
     for idx, (vec, n, text) in enumerate(zip(vectors, lengths, texts)):
         bm25 = 0.0
-        for term in q.intersection(vec):
+        for term in sorted(q.intersection(vec)):
             df = sum(term in v for v in vectors)
             idf = math.log(1 + (len(docs) - df + 0.5) / (df + 0.5))
             tf = vec[term]
@@ -182,12 +183,24 @@ def make_claim(doc):
     }
 
 
-def verify_claim(claim, documents):
+def verify_claim(claim, documents, *, schema=2):
     source = next((d for d in documents if d["id"] == claim.get("document_id")), None)
     if source is None:
         return {"verified": False, "errors": ["Document missing from retrieved sources"]}
     expected = make_claim(source)
-    errors = [f"Mismatch in {k}" for k in expected if claim.get(k) != expected[k]]
+    if schema == 1 and source.get("origin") == "discovery":
+        quantity = expected["quantities"]
+        if quantity["measure"] == "registered enrollment":
+            expected["text"] = f"The registry enrollment field reports {quantity['value']} participants."
+        elif quantity["value"] is not None:
+            from .discovery import EFFECT
+
+            value = EFFECT.search(expected["passage"])[2]
+            suffix = f" {quantity['unit']}" if quantity.get("unit") else ""
+            expected["text"] = f"The abstract reports {quantity['measure']} {value}{suffix}."
+    errors = [f"Mismatch in {k}" for k in expected if digest(claim.get(k)) != digest(expected[k])]
+    if set(claim) != set(expected):
+        errors.append("Unexpected or missing claim fields")
     return {"verified": not errors, "errors": errors}
 
 
@@ -343,6 +356,8 @@ def uncovered_terms(question, documents):
 
 def synthesize(retrieved, claims, focus="population"):
     documents = retrieved["documents"]
+    gaps = uncovered_terms(retrieved["question"], documents)
+    source_errors = (retrieved.get("snapshot") or {}).get("source_errors", {})
     rows = [
         {
             k: doc.get(k)
@@ -364,7 +379,7 @@ def synthesize(retrieved, claims, focus="population"):
     ]
     return {
         "type": "research",
-        "schema": 1,
+        "schema": 2,
         "question": retrieved["question"],
         "corpus_version": retrieved["version"],
         "source_retrieved_at": retrieved["retrieved_at"],
@@ -375,8 +390,11 @@ def synthesize(retrieved, claims, focus="population"):
         "claims": claims,
         "studies": rows,
         "comparison": comparisons(documents, focus),
-        "finding": "source_evidence" if claims else "insufficient_evidence",
-        "uncovered_question_terms": uncovered_terms(retrieved["question"], documents),
+        "finding": (
+            "insufficient_evidence" if not claims else
+            "partial_evidence" if gaps or source_errors else "source_evidence"
+        ),
+        "uncovered_question_terms": gaps,
         "limitations": [
             "This frozen collection covers three published analyses from two trial registrations.",
             "Curated study characteristics and abstract excerpts cannot establish comprehensive evidence coverage.",
@@ -388,8 +406,8 @@ def synthesize(retrieved, claims, focus="population"):
                 "limitations": [
                     "Discovery includes bounded first-page public results and explicitly reusable abstracts.",
                     *[
-                        f"{source} unavailable during retrieval ({reason})."
-                        for source, reason in retrieved["snapshot"].get("source_errors", {}).items()
+                        f"{source} retrieval incomplete ({reason})."
+                        for source, reason in source_errors.items()
                     ],
                     "Unreported or unparsed characteristics remain missing. Registry outcomes describe intended measurements.",
                 ],
@@ -400,7 +418,14 @@ def synthesize(retrieved, claims, focus="population"):
     }
 
 
-def verify_artifact(artifact, reference=None):
+def verify_artifact(artifact, reference=None, expected_request=None):
+    try:
+        return _verify_artifact(artifact, reference, expected_request)
+    except (AttributeError, IndexError, KeyError, StopIteration, TypeError, ValueError) as error:
+        return {"verified": False, "errors": [f"Invalid research artifact: {error}"], "artifact": artifact}
+
+
+def _verify_artifact(artifact, reference, expected_request):
     if artifact.get("source_snapshot") != reference:
         return {
             "verified": False,
@@ -411,6 +436,19 @@ def verify_artifact(artifact, reference=None):
     source_map = {d["id"]: d for d in snapshot["documents"]}
     docs = artifact["documents"]
     errors = []
+    schema = artifact["schema"]
+    if type(schema) is not int or schema not in {1, 2}:
+        errors.append("Unsupported research artifact version")
+    if expected_request is not None:
+        if schema != 2:
+            errors.append("Unexpected research artifact version for this workflow")
+        for key in ("question", "limit", "strategy", "focus"):
+            if artifact.get(key) != expected_request[key]:
+                errors.append(f"Artifact {key} differs from the requested workflow")
+        if ("simulation" in artifact) != (expected_request["simulation"] is not None):
+            errors.append("Dossier differs from the requested simulation design")
+        if artifact.get("reviews") or "reviewed_studies" in artifact:
+            errors.append("An unreviewed workflow output contains human annotations")
     if artifact["corpus_version"] != snapshot["version"] or any(
         source_map.get(d["id"]) != d for d in docs
     ):
@@ -425,7 +463,7 @@ def verify_artifact(artifact, reference=None):
         )
     if not errors:
         for claim in artifact["claims"]:
-            errors.extend(verify_claim(claim, docs)["errors"])
+            errors.extend(verify_claim(claim, docs, schema=schema)["errors"])
         expected = synthesize(
             {
                 "question": artifact["question"],
@@ -439,7 +477,19 @@ def verify_artifact(artifact, reference=None):
             artifact["claims"],
             artifact["focus"],
         )
+        if schema == 1:
+            expected["schema"] = 1
+            expected["finding"] = "source_evidence" if artifact["claims"] else "insufficient_evidence"
+            if reference:
+                expected["limitations"] = [
+                    line.replace(" retrieval incomplete (", " unavailable during retrieval (")
+                    for line in expected["limitations"]
+                ]
+        if set(artifact) - set(expected) - {"simulation", "reviewed_studies"}:
+            errors.append("Unrecognized research artifact fields")
         for key in (
+            "type",
+            "schema",
             "studies",
             "comparison",
             "finding",
@@ -449,10 +499,24 @@ def verify_artifact(artifact, reference=None):
         ):
             if artifact.get(key) != expected[key]:
                 errors.append(f"Derived {key} differs from source-backed reconstruction")
+        for entry in artifact["reviews"]:
+            stamp = datetime.fromisoformat(entry["at"])
+            if stamp.utcoffset() is None:
+                errors.append("Review timestamp must include its timezone")
+            _record_review(
+                expected, entry["claim_id"], entry["note"], entry["decision"], entry["reviewer"],
+                entry.get("replacement"), entry.get("field"), entry["at"],
+            )
+        if (
+            artifact["reviews"] != expected["reviews"]
+            or artifact.get("reviewed_studies") != expected.get("reviewed_studies")
+        ):
+            errors.append("Review history and corrected fields are inconsistent")
     if "simulation" in artifact:
         from .statistics import verify_simulation
 
-        errors.extend(verify_simulation(artifact["simulation"])["errors"])
+        design = expected_request["simulation"] if expected_request else None
+        errors.extend(verify_simulation(artifact["simulation"], design)["errors"])
     return {"verified": not errors, "errors": errors, "artifact": artifact}
 
 
@@ -462,7 +526,13 @@ def research(question, strategy="hybrid", limit=5):
 
 
 def review(artifact, claim_id, note, decision, reviewer, replacement=None, field=None):
-    if artifact.get("type") != "research" or claim_id not in {c["id"] for c in artifact["claims"]}:
+    result = deepcopy(artifact)
+    _record_review(result, claim_id, note, decision, reviewer, replacement, field, datetime.now(UTC).isoformat())
+    return result
+
+
+def _record_review(result, claim_id, note, decision, reviewer, replacement, field, timestamp):
+    if result.get("type") != "research" or claim_id not in {c["id"] for c in result["claims"]}:
         raise ValueError("Unknown research claim")
     if (
         decision not in {"accept", "reject", "correct"}
@@ -477,7 +547,6 @@ def review(artifact, claim_id, note, decision, reviewer, replacement=None, field
         raise ValueError("A correction requires 1–2000 characters of replacement text")
     if decision != "correct" and replacement is not None:
         raise ValueError("Replacement applies to corrections only")
-    result = deepcopy(artifact)
     entry = {
         "revision": len(result["reviews"]) + 1,
         "claim_id": claim_id,
@@ -485,8 +554,8 @@ def review(artifact, claim_id, note, decision, reviewer, replacement=None, field
         "decision": decision,
         "note": note.strip(),
         "replacement": replacement.strip() if replacement else None,
-        "at": datetime.now(UTC).isoformat(),
-        "source_claim_sha256": digest(next(c for c in artifact["claims"] if c["id"] == claim_id)),
+        "at": timestamp,
+        "source_claim_sha256": digest(next(c for c in result["claims"] if c["id"] == claim_id)),
     }
     if field is not None:
         if decision != "correct" or field not in {
@@ -501,15 +570,15 @@ def review(artifact, claim_id, note, decision, reviewer, replacement=None, field
             raise ValueError("A study-field edit requires a correction and a supported field")
         value = replacement.strip()
         if field == "sample":
-            if not re.fullmatch(r"[1-9][0-9]{0,8}", value):
+            if not re.fullmatch(r"0|[1-9][0-9]{0,8}", value):
                 raise ValueError(
-                    "Corrected enrollment must be a positive integer of up to nine digits"
+                    "Corrected enrollment must be a nonnegative integer of up to nine digits"
                 )
             value = int(value)
-        document_id = next(c["document_id"] for c in artifact["claims"] if c["id"] == claim_id)
-        rows = result.setdefault("reviewed_studies", deepcopy(result["studies"]))
-        row = next(r for r in rows if r["id"] == document_id)
+        document_id = next(c["document_id"] for c in result["claims"] if c["id"] == claim_id)
+        if "reviewed_studies" not in result:
+            result["reviewed_studies"] = deepcopy(result["studies"])
+        row = next(r for r in result["reviewed_studies"] if r["id"] == document_id)
         entry.update(field=field, document_id=document_id, previous=row.get(field), corrected=value)
         row[field] = value
     result["reviews"].append(entry)
-    return result

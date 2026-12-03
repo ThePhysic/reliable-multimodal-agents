@@ -131,6 +131,41 @@ def test_missing_unbounded_or_unknown_design_rejected():
             simulate(config)
 
 
+def test_verification_checks_requested_analyses_and_human_revision_provenance():
+    dossier = research("SPRINT")
+    design = {"config": NORMAL, "focus": "precision"}
+    request = {
+        "question": "SPRINT", "strategy": "hybrid", "limit": 5, "focus": "population",
+        "simulation": design,
+    }
+    assert not verify_artifact(dossier, expected_request=request)["verified"]
+    dossier["simulation"] = simulate(NORMAL)
+    assert verify_artifact(dossier, expected_request=request)["verified"]
+    assert not verify_artifact(dossier, expected_request={**request, "question": "ACCORD"})["verified"]
+    wrong_seed = {"config": {**NORMAL, "seed": 24}, "focus": "precision"}
+    assert not verify_simulation(dossier["simulation"], wrong_seed)["verified"]
+    assert not verify_simulation({"analysis": {}}, design)["verified"]
+    assert not verify_artifact({"type": "research"})["verified"]
+    ident = dossier["claims"][0]["id"]
+    updated = review(dossier, ident, "No participants enrolled", "correct", "reviewer", "0", "sample")
+    assert verify_artifact(updated)["verified"]
+    assert not verify_artifact(updated, expected_request=request)["verified"]
+    updated["reviewed_studies"][0]["sample"] = 240
+    assert not verify_artifact(updated)["verified"]
+
+
+def test_extreme_mean_difference_still_requires_two_observed_participants_per_arm():
+    assert simulate({**NORMAL, "difference": 1000, "dropout": 0})["analysis"]["sample_size_per_arm_normal_approximation"] == 2
+
+
+def test_historical_dossiers_and_reference_simulations_can_be_rechecked():
+    dossier = research("Long-term dementia outcomes for SPRINT")
+    dossier.update(schema=1, finding="source_evidence")
+    dossier["simulation"] = simulate(NORMAL)
+    dossier["simulation"]["tool_versions"]["protocol"] = "1"
+    assert verify_artifact(dossier)["verified"]
+
+
 @pytest.mark.parametrize(
     "kind,parameters",
     [
@@ -154,7 +189,8 @@ def test_plan_calls_typed_tools_and_requires_a_verified_output(kind, parameters,
         }
 
     registry.register(Tool("model.choose", Decision, Selection, choose, "model.choose"))
-    plan = build_plan(kind, "Compare SPRINT and ACCORD outcomes", parameters, mode)
+    question = "Exercise hypertension" if "discovery" in parameters else "Compare SPRINT and ACCORD outcomes"
+    plan = build_plan(kind, question, parameters, mode)
     registry.validate(plan, registry.tools.keys())
     outputs = {}
     for step in plan.steps:
@@ -163,4 +199,7 @@ def test_plan_calls_typed_tools_and_requires_a_verified_output(kind, parameters,
         result = tool.function(None, args)
         outputs[step.id] = validate_model(tool.output_model, result).model_dump(mode="json")
     assert outputs["verify"]["verified"]
+    if "discovery" in parameters:
+        assert any(c["document_id"].startswith("PMID:") for c in outputs["extract"]["claims"])
+        assert "outcome unavailable" in outputs["extract"]["context"]
     assert (any(step.tool == "model.choose" for step in plan.steps)) == (mode != "deterministic")

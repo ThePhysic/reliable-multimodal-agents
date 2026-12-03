@@ -83,12 +83,14 @@ export type Simulation = {
     p?: number;
     interval?: number[];
     sample_size_per_arm_normal_approximation?: number;
+    sample_size_status?: string;
     survival_at_horizon?: Record<string, number>;
   };
   diagnostic: { measure: string; value: number };
   monte_carlo: {
     replicates: number;
     rejections: number;
+    indeterminate: number;
     estimated_power: number;
     mc_interval_95: number[];
   };
@@ -121,6 +123,7 @@ export type Inspection = {
 };
 export type Task = Summary & {
   artifact: Research | Simulation | Inspection | null;
+  diagnostic_artifact?: Research | Simulation | Inspection | null;
   revision: number;
   operations: Record<string, unknown>[];
   events: Record<string, unknown>[];

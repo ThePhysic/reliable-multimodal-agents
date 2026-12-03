@@ -3,6 +3,7 @@ from copy import deepcopy
 import pytest
 
 from p8.science.discovery import (
+    discover,
     new_claim,
     normalize_article,
     normalize_registry,
@@ -54,6 +55,7 @@ def test_mixed_measures_license_and_publication_status():
         "unit": "mm Hg",
     }
     assert normalize_article({**item, "license": "cc by-nc"}) is None
+    assert normalize_article({**item, "pubTypeList": {"pubType": ["Retracted Publication"]}}) is None
     assert (
         normalize_article(
             {**item, "commentCorrectionList": {"commentCorrection": [{"type": "Retraction in"}]}}
@@ -90,3 +92,36 @@ def test_empty_valid_registry_search_abstains():
 def test_invalid_clinical_queries_fail_before_egress(source, kwargs):
     with pytest.raises(ValueError):
         snapshot(source, **kwargs)
+
+
+@pytest.mark.parametrize(
+    "estimate, expected, unit",
+    [
+        ("1,234 kg", 1234.0, "kg"), ("−1.4e-3", -0.0014, None), (".3%", 0.3, "%"),
+        ("1,2 kg", None, None), ("2 × 10³", None, None), ("2–5", None, None),
+        ("1e500", None, None),
+    ],
+)
+def test_named_estimate_does_not_turn_partial_tokens_into_point_estimates(estimate, expected, unit):
+    passage = f"The design assumed a mean difference of {estimate}."
+    doc = normalize_article({"pmid": "1", "title": "Example", "license": "cc by", "abstractText": passage})
+    claim = new_claim(doc)
+    assert claim["quantities"]["value"] == expected
+    assert claim["quantities"].get("unit") == unit
+    assert passage in claim["text"] and doc["section"] == "Abstract"
+
+
+def test_partial_failure_can_retain_other_sources_and_preserves_unknown_fields(monkeypatch):
+    valid = {"pmid": "1", "title": "Exercise", "license": "cc by", "abstractText": "The results were inconclusive."}
+    malformed = {key: value for key, value in valid.items() if key != "title"}
+    replies = iter([({"unexpected": []}, None), ({"resultList": {"result": [malformed, valid]}}, None)])
+    monkeypatch.setattr("p8.science.discovery.bounded_search", lambda url: next(replies))
+    pinned = discover("exercise_hypertension")
+    assert set(pinned["source_errors"]) == {"Europe PMC", "ClinicalTrials.gov"}
+    assert [doc["id"] for doc in pinned["documents"]] == ["PMID:1"]
+    assert pinned["documents"][0]["section"] == "Abstract"
+    matches = retrieve("Exercise dementia", snapshot=pinned)
+    result = synthesize(matches, [make_claim(d) for d in matches["documents"]])
+    assert result["finding"] == "partial_evidence"
+    assert verify_artifact(result, pinned)["verified"]
+    assert retrieve("None", snapshot=pinned)["documents"] == []

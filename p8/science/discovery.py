@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import time
 from datetime import UTC, datetime
+from http.client import HTTPException
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
@@ -19,15 +21,16 @@ TOPICS = {
     "sleep_activity": ("insomnia", "exercise", "exercise"),
     "fall_prevention": ("falls", "exercise", "exercise"),
 }
-NUMBER = r"[−-]?\d+(?:\.\d+)?"
+NUMBER = r"[+−-]?(?:\d{1,3}(?:,\d{3})+|\d+|(?=\.\d))(?:\.\d+)?(?:[eE][+−-]?\d+)?"
 EFFECT = re.compile(
     r"\b(hazard ratio|odds ratio|risk ratio|mean difference)\s*"
-    rf"(?:was\s+|of\s+|[=:]\s*)?({NUMBER})(?:\s*(mm\s*Hg|kg|minutes))?\b",
+    rf"(?:was\s+|of\s+|[=:]\s*)?({NUMBER})(?![\w]|[.,]\d|\s*(?:[/×]|x\s*10|[-–—]\s*\d|to\s+\d))"
+    r"(?:\s*(mm\s*Hg\b|kg\b|minutes\b|%))?",
     re.IGNORECASE,
 )
 LICENSES = {"cc by", "cc0", "cc by-sa", "cc-by", "cc-by-sa"}
 FIELDS = (
-    "NCTId,BriefTitle,EnrollmentCount,OverallStatus,LastUpdatePostDate,StartDate,Condition,"
+    "NCTId,BriefTitle,EnrollmentCount,EnrollmentType,OverallStatus,LastUpdatePostDate,StartDate,Condition,"
     "StudyType,DesignAllocation,PrimaryOutcomeMeasure"
 )
 
@@ -55,6 +58,11 @@ def normalize_article(item):
     if license_name not in LICENSES or not re.fullmatch(r"\d{1,10}", pmid):
         return None
     if any(
+        re.search(r"retract|expression of concern", kind, re.IGNORECASE)
+        for kind in item.get("pubTypeList", {}).get("pubType", [])
+    ):
+        return None
+    if any(
         re.search(r"retract|concern", c.get("type", ""), re.IGNORECASE)
         for c in item.get("commentCorrectionList", {}).get("commentCorrection", [])
     ):
@@ -63,8 +71,14 @@ def normalize_article(item):
     if not abstract:
         return None
     # Restrict the snippet to the Results section when headings are provided.
-    results = re.search(r"\bResults\b[:.]?\s+(.+?)(?=\s+Conclusions?\b|$)", abstract, re.IGNORECASE)
-    chosen = paragraph(results.group(1) if results else abstract)
+    raw = item.get("abstractText", "")
+    headings = re.search(
+        r"<h[1-6]\b[^>]*>\s*Results\s*[:.]?\s*</h[1-6]>\s*(.*?)(?=<h[1-6]\b|$)",
+        raw, re.IGNORECASE | re.DOTALL,
+    )
+    plain = re.search(r"(?:^|\s)Results:\s+(.+?)(?=\s+Conclusions?:|$)", abstract, re.IGNORECASE)
+    results = visible(headings.group(1)) if headings else plain.group(1) if plain else ""
+    chosen = paragraph(results or abstract)
     notices = [
         {"type": c["type"], "pmid": c.get("id")}
         for c in item.get("commentCorrectionList", {}).get("commentCorrection", [])
@@ -108,8 +122,6 @@ def normalize_registry(item):
     sample = design.get("enrollmentInfo", {}).get("count")
     outcomes = protocol.get("outcomesModule", {}).get("primaryOutcomes", [])
     primary = outcomes[0].get("measure") if outcomes else None
-    if primary:
-        primary = " ".join(primary.split()[:16])
     if sample is None:
         section = "protocolSection.statusModule.overallStatus"
         excerpt = status["overallStatus"]
@@ -128,6 +140,7 @@ def normalize_registry(item):
         "section": section,
         "excerpt": excerpt,
         "sample": sample,
+        "enrollment_type": design.get("enrollmentInfo", {}).get("type"),
         "status": status["overallStatus"],
         "conditions": protocol.get("conditionsModule", {}).get("conditions", []),
         "outcome": primary,
@@ -150,26 +163,21 @@ def new_claim(doc):
                 {"measure": "registration status", "value": None},
             )
         else:
+            count_type = {"ACTUAL": "actual", "ESTIMATED": "estimated"}.get(doc.get("enrollment_type"))
+            label = count_type + " enrollment" if count_type else "enrollment (type unavailable)"
             text, quantity = (
-                f"The registry enrollment field reports {int(passage)} participants.",
+                f"The registry reports {label} of {int(passage)} participants.",
                 {"measure": "registered enrollment", "value": int(passage)},
             )
     else:
         found = EFFECT.search(passage)
+        text = f"The {doc['section'].lower()} includes this passage: “{passage}”"
+        quantity = {"measure": "source excerpt", "value": None}
         if found:
-            value = float(found[2].replace("−", "-"))
+            value = float(found[2].replace("−", "-").replace(",", ""))
             unit = found[3]
-            text = (
-                f"The abstract reports {found[1].lower()} {found[2]}"
-                + (f" {unit}" if unit else "")
-                + "."
-            )
-            quantity = {"measure": found[1].lower(), "value": value, "unit": unit}
-        else:
-            text, quantity = (
-                f"The {doc['section'].lower()} includes this passage: “{passage}”",
-                {"measure": "source excerpt", "value": None},
-            )
+            if math.isfinite(value) and (found[1].lower() == "mean difference" or value >= 0):
+                quantity = {"measure": found[1].lower(), "value": value, "unit": unit}
     return {
         "id": doc["id"] + ":primary",
         "document_id": doc["id"],
@@ -188,13 +196,31 @@ def bounded_search(url):
             return get(url), None
         except HTTPError as exc:
             if exc.code not in {429, 500, 502, 503, 504}:
-                raise
+                return {}, "HTTP " + str(exc.code)
             error = "HTTP " + str(exc.code)
-        except (URLError, TimeoutError):
+        except (HTTPException, URLError, OSError):
             error = "Connection or timeout"
+        except ValueError:
+            return {}, "Invalid or oversized source response"
         if attempt == 0:
             time.sleep(0.5)
     return {}, error
+
+
+def source_records(payload, field, limit, normalize):
+    if not isinstance(payload, dict) or not isinstance(payload.get(field), list):
+        return [], "Source did not return a record list"
+    documents = []
+    skipped = 0
+    for item in payload[field][:limit]:
+        try:
+            doc = normalize(item)
+        except (AttributeError, KeyError, TypeError, ValueError):
+            skipped += 1
+            continue
+        if doc is not None:
+            documents.append(doc)
+    return documents, f"{skipped} malformed source records omitted" if skipped else None
 
 
 def discover(topic, keywords=""):
@@ -210,7 +236,7 @@ def discover(topic, keywords=""):
         terms["query.term"] = keywords.strip()
     registry_url = "https://clinicaltrials.gov/api/v2/studies?" + urlencode(terms)
     reg, reg_error = bounded_search(registry_url)
-    docs = [normalize_registry(r) for r in reg.get("studies", [])]
+    docs, reg_warning = source_records(reg, "studies", 3, normalize_registry)
     q = f"TITLE:{condition} AND TITLE:{concept} AND OPEN_ACCESS:Y AND SRC:MED"
     if keywords.strip():
         q += ' AND TITLE_ABS:"' + keywords.strip() + '"'
@@ -218,13 +244,17 @@ def discover(topic, keywords=""):
         {"query": q, "resultType": "core", "format": "json", "pageSize": 4}
     )
     papers, pub_error = bounded_search(publication_url)
-    errors = {k: v for k, v in (("ClinicalTrials.gov", reg_error), ("Europe PMC", pub_error)) if v}
-    if len(errors) == 2:
+    listed = papers.get("resultList") if isinstance(papers, dict) else None
+    articles, pub_warning = source_records(listed, "result", 4, normalize_article)
+    errors = {
+        k: v for k, v in (
+            ("ClinicalTrials.gov", reg_error or reg_warning),
+            ("Europe PMC", pub_error or pub_warning),
+        ) if v
+    }
+    docs.extend(articles)
+    if len(errors) == 2 and not docs:
         raise ValueError("Both public evidence sources were unavailable")
-    for item in papers.get("resultList", {}).get("result", []):
-        d = normalize_article(item)
-        if d:
-            docs.append(d)
     return {
         "version": digest(docs),
         "documents": docs,

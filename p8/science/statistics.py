@@ -90,7 +90,7 @@ def sample_size(cfg):
     max_evaluable = math.floor((2**53 - 1) * (1 - cfg.dropout))
     if standardized < math.sqrt(2 * factor / max_evaluable):
         return None
-    evaluable = math.ceil(2 * factor / standardized**2)
+    evaluable = max(2, math.ceil(2 * factor / standardized**2))
     return math.ceil(evaluable / (1 - cfg.dropout))
 
 
@@ -251,7 +251,7 @@ def analyze(dataset, focus="precision"):
         "evaluable": {"control": len(a), "intervention": len(b)},
         "sensitivity": sensitivity,
         "focus": focus,
-        "tool_versions": {"numpy": np.__version__, "scipy": scipy.__version__, "protocol": "1"},
+        "tool_versions": {"numpy": np.__version__, "scipy": scipy.__version__, "protocol": "2"},
         "limitations": [
             "Equal allocation, independent observations and missing-completely-at-random dropout.",
             "Synthetic outcomes describe the entered assumptions. Power estimates carry Monte Carlo error.",
@@ -259,7 +259,18 @@ def analyze(dataset, focus="precision"):
     }
 
 
-def verify_simulation(artifact):
+def verify_simulation(artifact, expected_request=None):
+    try:
+        return _verify_simulation(artifact, expected_request)
+    except (AttributeError, IndexError, KeyError, TypeError, ValueError) as error:
+        return {"verified": False, "errors": [f"Invalid simulation artifact: {error}"], "artifact": artifact}
+
+
+def _verify_simulation(artifact, expected_request):
+    if expected_request is not None and any(
+        artifact.get(key) != expected_request[key] for key in ("config", "focus")
+    ):
+        return {"verified": False, "errors": ["Simulation differs from the requested assumptions or diagnostic"], "artifact": artifact}
     original = generate(artifact["config"])
     errors = []
     if (
@@ -268,7 +279,13 @@ def verify_simulation(artifact):
     ):
         errors.append("The seed and assumptions do not reproduce the dataset")
     expected = analyze(original, artifact["focus"])
+    if expected_request is None and artifact.get("tool_versions", {}).get("protocol") == "1":
+        expected["tool_versions"]["protocol"] = "1"
+    if set(artifact) != set(expected):
+        errors.append("Unexpected or missing simulation artifact fields")
     for key in (
+        "type",
+        "schema",
         "analysis",
         "monte_carlo",
         "evaluable",

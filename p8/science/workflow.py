@@ -64,8 +64,23 @@ class Artifact(Payload):
     artifact: dict
 
 
+class ExpectedSimulation(Payload):
+    config: Design
+    focus: Literal["precision", "attrition"]
+
+
+class ExpectedResearch(Search):
+    focus: Literal["population", "outcome", "design", "uncertainty"]
+    simulation: ExpectedSimulation | None = None
+
+
 class VerifyInput(Artifact):
     reference: dict | None = None
+    expected: ExpectedResearch | None = None
+
+
+class VerifySimulationInput(Artifact):
+    expected: ExpectedSimulation | None = None
 
 
 class Dossier(Payload):
@@ -97,8 +112,9 @@ def _claims(ctx, args):
     return Claims(
         claims=[make_claim(doc) for doc in args.documents],
         context="; ".join(
-            d["study"] + " / " + d.get("outcome", "registry enrollment") for d in args.documents
-        )
+            d["study"] + " / " + (d.get("outcome") or "outcome unavailable")
+            for d in args.documents
+        )[:8192]
         or "No retrieved evidence",
     )
 
@@ -124,7 +140,9 @@ def register_tools(registry):
             "verify",
             VerifyInput,
             Verification,
-            lambda ctx, a: verify_artifact(a.artifact, a.reference),
+            lambda ctx, a: verify_artifact(
+                a.artifact, a.reference, a.expected.model_dump() if a.expected else None
+            ),
         ),
         ("generate", Generation, Dataset, lambda ctx, a: generate(a.config.model_dump())),
         (
@@ -133,7 +151,12 @@ def register_tools(registry):
             Artifact,
             lambda ctx, a: {"artifact": analyze(a.dataset.model_dump(), a.focus)},
         ),
-        ("verify_simulation", Artifact, Verification, lambda ctx, a: verify_simulation(a.artifact)),
+        (
+            "verify_simulation",
+            VerifySimulationInput,
+            Verification,
+            lambda ctx, a: verify_simulation(a.artifact, a.expected.model_dump() if a.expected else None),
+        ),
     ]
     for suffix, inputs, outputs, fn in definitions:
         name = "science." + suffix
@@ -167,6 +190,7 @@ def build_plan(kind: str, objective: str, parameters: dict[str, Any], mode="sing
     steps = []
     dynamic = mode != "deterministic"
     reference = None
+    expected_deps = []
     if kind == "research":
         parameters = dict(parameters)
         trial_design = parameters.pop("simulation", None)
@@ -185,6 +209,7 @@ def build_plan(kind: str, objective: str, parameters: dict[str, Any], mode="sing
             args["snapshot"] = reference
         if dynamic:
             source_deps.append("route")
+            expected_deps.append("route")
             steps.append(
                 choice(
                     "route",
@@ -237,6 +262,7 @@ def build_plan(kind: str, objective: str, parameters: dict[str, Any], mode="sing
             )
             focus = ref("priority.choice")
             dependencies.append("priority")
+            expected_deps.append("priority")
         steps.append(
             Step(
                 "synthesis",
@@ -248,10 +274,14 @@ def build_plan(kind: str, objective: str, parameters: dict[str, Any], mode="sing
         )
         verifier = "science.verify"
         dependency = "synthesis"
+        expected = {**search.model_dump(), "strategy": args["strategy"], "focus": focus, "simulation": None}
         if trial_design is not None:
             # The simulation runs independently alongside retrieval. A single verified
             # dossier preserves both the source interpretation and hypothetical analysis.
             numerical_plan = build_plan("simulation", objective, trial_design, mode)
+            expected["simulation"] = numerical_plan.steps[-1].arguments["expected"]
+            if dynamic:
+                expected_deps.append("focus")
             steps.extend(numerical_plan.steps[:-1])
             steps.append(
                 Step(
@@ -295,10 +325,13 @@ def build_plan(kind: str, objective: str, parameters: dict[str, Any], mode="sing
         )
         verifier = "science.verify_simulation"
         dependency = "analysis"
+        expected = {"config": cfg.model_dump(), "focus": focus}
+        if dynamic:
+            expected_deps.append("focus")
     else:
         raise ValueError("Unknown scientific task kind")
-    verification_args = {"artifact": ref(dependency + ".artifact")}
-    verify_deps = [dependency]
+    verification_args = {"artifact": ref(dependency + ".artifact"), "expected": expected}
+    verify_deps = [dependency, *expected_deps]
     if reference is not None:
         verify_deps.append("sources")
         verification_args["reference"] = reference

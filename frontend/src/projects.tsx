@@ -1,40 +1,49 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api, type Task } from "./types";
 
 type Project = { project_id: string; name: string };
+type ProjectPage = { projects: Project[]; next_before?: string | null };
 type Note = {
   id: string;
   text: string;
   source_task_id: string;
   expires_at: string;
 };
+type NotePage = { records: Note[]; next_before?: string | null };
 type Props = {
   token: string;
   project: string;
   onProject: (value: string) => void;
-  remember: boolean;
-  setRemember: (value: boolean) => void;
   task: Task | null;
 };
 export default function ProjectPanel({
   token,
   project,
   onProject,
-  remember,
-  setRemember,
   task,
 }: Props) {
   const [projects, setProjects] = useState<Project[]>([]),
+    [projectCursor, setProjectCursor] = useState(""),
+    [noteCursor, setNoteCursor] = useState(""),
     [records, setRecords] = useState<Note[]>([]),
     [name, setName] = useState(""),
     [text, setText] = useState(""),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
     [reload, setReload] = useState(0);
+  const currentProject = useRef(project);
+  currentProject.current = project;
+  useEffect(() => {
+    setText("");
+  }, [task?.task_id, project]);
   useEffect(() => {
     const ctrl = new AbortController();
-    api<{ projects: Project[] }>(token, "projects", { signal: ctrl.signal })
-      .then((r) => setProjects(r.projects))
+    api<ProjectPage>(token, "projects", { signal: ctrl.signal })
+      .then((r) => {
+        if (ctrl.signal.aborted) return;
+        setProjects(r.projects);
+        setProjectCursor(r.next_before ?? "");
+      })
       .catch((e) => {
         if (!ctrl.signal.aborted) setError(String(e));
       });
@@ -42,19 +51,52 @@ export default function ProjectPanel({
   }, [token]);
   useEffect(() => {
     setRecords([]);
+    setNoteCursor("");
     setError("");
-    setText("");
     if (!project) return;
     const ctrl = new AbortController();
-    api<{ records: Note[] }>(token, "projects/" + project + "/memory", {
+    api<NotePage>(token, "projects/" + project + "/memory", {
       signal: ctrl.signal,
     })
-      .then((r) => setRecords(r.records))
+      .then((r) => {
+        if (ctrl.signal.aborted) return;
+        setRecords(r.records);
+        setNoteCursor(r.next_before ?? "");
+      })
       .catch((e) => {
         if (!ctrl.signal.aborted) setError(String(e));
       });
     return () => ctrl.abort();
   }, [token, project, reload]);
+  async function loadMore(collection: "projects" | "notes") {
+    setBusy(true);
+    setError("");
+    try {
+      if (collection === "projects") {
+        const r = await api<ProjectPage>(
+          token,
+          "projects?before=" + encodeURIComponent(projectCursor),
+        );
+        setProjects((list) => [...list, ...r.projects]);
+        setProjectCursor(r.next_before ?? "");
+      } else {
+        const r = await api<NotePage>(
+          token,
+          "projects/" +
+            project +
+            "/memory?before=" +
+            encodeURIComponent(noteCursor),
+        );
+        if (project !== currentProject.current) return;
+        setRecords((list) => [...list, ...r.records]);
+        setNoteCursor(r.next_before ?? "");
+      }
+    } catch (e) {
+      if (project === currentProject.current) setError(String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
   async function create(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
@@ -64,7 +106,7 @@ export default function ProjectPanel({
         method: "POST",
         body: JSON.stringify({ name: name.trim() }),
       });
-      setProjects((list) => [...list, p]);
+      setProjects((list) => [p, ...list]);
       setName("");
       onProject(p.project_id);
     } catch (e) {
@@ -116,7 +158,11 @@ export default function ProjectPanel({
     <div className="projects">
       <label>
         Project
-        <select value={project} onChange={(e) => onProject(e.target.value)}>
+        <select
+          aria-label="Project"
+          value={project}
+          onChange={(e) => onProject(e.target.value)}
+        >
           <option value="">All workspace tasks</option>
           {projects.map((p) => (
             <option key={p.project_id} value={p.project_id}>
@@ -125,6 +171,15 @@ export default function ProjectPanel({
           ))}
         </select>
       </label>
+      {projectCursor && (
+        <button
+          className="text-button"
+          disabled={busy}
+          onClick={() => loadMore("projects")}
+        >
+          Load older projects
+        </button>
+      )}
       <details>
         <summary>Create project</summary>
         <form onSubmit={create}>
@@ -144,16 +199,11 @@ export default function ProjectPanel({
       </details>
       {project && (
         <>
-          <label className="check">
-            <input
-              type="checkbox"
-              checked={remember}
-              onChange={(e) => setRemember(e.target.checked)}
-            />
-            Use project notes for planning
-          </label>
           <details>
-            <summary>Project notes ({records.length})</summary>
+            <summary>
+              Project notes ({records.length}
+              {noteCursor ? "+" : ""})
+            </summary>
             {records.map((n) => (
               <div key={n.id} className="project-note">
                 <p>{n.text}</p>
@@ -170,6 +220,15 @@ export default function ProjectPanel({
                 </button>
               </div>
             ))}
+            {noteCursor && (
+              <button
+                className="text-button"
+                disabled={busy}
+                onClick={() => loadMore("notes")}
+              >
+                Load older notes
+              </button>
+            )}
             {task?.status === "completed" && (
               <form onSubmit={save}>
                 <label>
