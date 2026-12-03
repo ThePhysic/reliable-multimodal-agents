@@ -5,7 +5,7 @@ import hashlib
 import json
 import time
 from pathlib import Path
-from uuid import uuid4
+from uuid import UUID, uuid4
 import httpx
 
 
@@ -18,10 +18,23 @@ def run(args):
         if http.get("/api/tasks").status_code != 401 or http.get("/metrics").status_code != 401:
             raise AssertionError("Missing credential boundary")
         http.headers["Authorization"] = "Bearer " + args.token_file.read_text().strip()
+        prior_tasks = []
+        if args.prior_receipt:
+            for prior in json.loads(args.prior_receipt.read_bytes())["tasks"]:
+                task = str(UUID(prior["task_id"]))
+                snapshot = http.get("/api/tasks/" + task).raise_for_status().json()
+                exported = http.get("/api/tasks/" + task + "/export").raise_for_status()
+                digest = hashlib.sha256(exported.content).hexdigest()
+                if (snapshot["revision"] != prior["revision"] or digest != prior["artifact_sha256"]
+                        or exported.headers["etag"].strip('"') != digest or exported.json() != snapshot["artifact"]):
+                    raise ValueError("Historical artifact changed for " + task)
+                prior_tasks.append({"task_id": task, "revision": snapshot["revision"], "artifact_sha256": digest})
         res = http.post("/api/projects", json={"name": "Release verification " + str(uuid4())[:12]})
         res.raise_for_status()
         project = res.json()["project_id"]
         output = {"project_id": project, "authenticated": True, "tasks": []}
+        if args.prior_receipt:
+            output["historical_exports"] = prior_tasks
         for kind, objective, params in [
             ("research", "Compare study populations and endpoints in SPRINT and ACCORD.", {}),
             ("inspection", "Inspect the gallery for the red crate.", {"scenario": "detour"}),
@@ -94,5 +107,6 @@ if __name__ == "__main__":
     parser.add_argument("--app", default="http://127.0.0.1:18080")
     parser.add_argument("--prometheus", default="http://127.0.0.1:19090")
     parser.add_argument("--token-file", type=Path, default=Path(".work/token"))
+    parser.add_argument("--prior-receipt", type=Path, help="Compare earlier unchanged task revisions after an upgrade")
     parser.add_argument("--output", type=Path, required=True)
     run(parser.parse_args())

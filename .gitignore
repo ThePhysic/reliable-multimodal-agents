@@ -7,6 +7,7 @@ __pycache__/
 node_modules/
 frontend/dist/
 *.egg-info/
+/build/
 .env
 .env.*
 !.env.example

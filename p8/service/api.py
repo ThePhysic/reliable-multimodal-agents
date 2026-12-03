@@ -16,10 +16,12 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
 from p8.runtime.contracts import Conflict, InvalidPlan, encoded
+from p8.runtime.store import event
 from .artifacts import Artifacts
 from .auth import authenticator, load_principals
 from .bootstrap import initialize, runtime
 from . import projects
+from .legacy_submission import legacy_task_id
 from .metrics import metrics as observer_metrics
 
 
@@ -90,15 +92,19 @@ def api(engine=None, principals=None, storage=None):
             db.execute("SELECT 1 FROM p8_task LIMIT 1")
         return {"ready": True}
 
-    def previous_submission(workspace, request_id, digest):
+    def previous_submission(workspace, body, digest):
         with engine.connect() as db:
             previous = db.execute(
-                "SELECT task_id,application_context,application_context->>'submission_sha256' AS digest,permissions "
-                "FROM p8_task WHERE workspace=%s AND request_id=%s", (workspace, request_id),
+                "SELECT task_id,application_context->>'submission_sha256' AS digest "
+                "FROM p8_task WHERE workspace=%s AND request_id=%s", (workspace, body.request_id),
             ).fetchone()
-        if previous and previous["digest"] is not None and previous["digest"] != digest:
-            raise Conflict("request id reused for a different task")
-        return previous
+            if previous is None:
+                return None
+            if previous["digest"] is None:
+                return legacy_task_id(db, workspace, body)
+            if previous["digest"] != digest:
+                raise Conflict("request id reused for a different task")
+            return previous["task_id"]
 
     @app.post("/api/tasks", status_code=202)
     def submit(body: Submission, user=Depends(auth)):
@@ -108,7 +114,6 @@ def api(engine=None, principals=None, storage=None):
         if len(json.dumps(body.parameters)) > 32768:
             raise HTTPException(422, "Task parameters exceed budget")
         digest = None
-        previous = None
         if body.request_id is not None:
             # Identify the authenticated request independently of mutable project memory.
             payload = body.model_dump(mode="json", exclude={"request_id"})
@@ -116,9 +121,9 @@ def api(engine=None, principals=None, storage=None):
                 digest = hashlib.sha256(encoded(payload).encode()).hexdigest()
             except ValueError:
                 raise HTTPException(422, "Task parameters must be finite JSON values") from None
-            previous = previous_submission(user.workspace, body.request_id, digest)
-            if previous and previous["digest"] is not None:
-                return {"task_id": previous["task_id"]}
+            existing = previous_submission(user.workspace, body, digest)
+            if existing is not None:
+                return {"task_id": existing}
         try:
             plan = module.build_plan(body.kind, body.objective, body.parameters, body.mode)
             context = {}
@@ -133,26 +138,11 @@ def api(engine=None, principals=None, storage=None):
                     projects.project(db, user.workspace, body.project_id)
                     context["project_id"] = str(body.project_id)
                     if body.use_project_memory:
-                        if previous and "note_ids" in previous["application_context"]:
-                            original = db.execute(
-                                "SELECT data->'plan' AS plan FROM p8_event WHERE task_id=%s "
-                                "AND kind='plan_accepted' ORDER BY id LIMIT 1", (previous["task_id"],),
-                            ).fetchone()
-                            if not original:
-                                raise Conflict("Original submission record unavailable")
-                            snapshot = next((s["arguments"].get("context", "") for s in original["plan"]["steps"]
-                                             if s["id"] == "route" and s["tool"] == "model.choose"), "")
-                            plan = projects.with_research_context(plan, snapshot)
-                            context["note_ids"] = previous["application_context"]["note_ids"]
-                        else:
-                            notes = projects.notes(db, body.project_id, 3)
-                            plan = projects.apply_memory(plan, notes)
-                            context["note_ids"] = [str(n["id"]) for n in notes]
+                        notes = projects.notes(db, body.project_id, 3)
+                        plan = projects.apply_memory(plan, notes)
+                        context["note_ids"] = [str(n["id"]) for n in notes]
             permissions = {engine.registry.tools[step.tool].permission for step in plan.steps}
-            if previous:
-                # Pre-receipt tasks retain their original execution fingerprint and scope.
-                permissions = previous["permissions"]
-            elif digest is not None:
+            if digest is not None:
                 context["submission_sha256"] = digest
             task_id = engine.submit(
                 user.workspace,
@@ -166,9 +156,9 @@ def api(engine=None, principals=None, storage=None):
         except Conflict:
             # Concurrent submissions may have captured different notes before either commit.
             if digest is not None:
-                winner = previous_submission(user.workspace, body.request_id, digest)
-                if winner and winner["digest"] is not None:
-                    return {"task_id": winner["task_id"]}
+                winner = previous_submission(user.workspace, body, digest)
+                if winner is not None:
+                    return {"task_id": winner}
             raise
         except (InvalidPlan, ValueError, TypeError) as exc:
             raise HTTPException(422, str(exc)) from None
@@ -210,7 +200,7 @@ def api(engine=None, principals=None, storage=None):
         row = engine.get(workspace, str(task_id))
         status = row["status"]
         verifier = row["plan"]["verifier"]
-        artifact = diagnostic = rev = None
+        artifact = diagnostic = rev = source = None
         if status in {"completed", "failed"}:
             final_id = row["plan"]["steps"][-1]["id"]
             final = next(op for op in row["operations"] if op["step_id"] == final_id)
@@ -218,14 +208,15 @@ def api(engine=None, principals=None, storage=None):
             if final["tool"] == verifier and final["status"] == "completed" and output:
                 if status == "completed" and output.get("verified") is True:
                     artifact = output.get("artifact")
+                    source = final["operation_id"]
                 elif status == "failed" and output.get("verified") is False:
                     diagnostic = output.get("artifact")
             if artifact is not None:
                 with engine.connect() as db:
                     rev = db.execute(
-                        "SELECT revision,artifact FROM p8_review WHERE task_id=%s "
+                        "SELECT revision,artifact FROM p8_review WHERE task_id=%s AND source_operation_id=%s "
                         "ORDER BY revision DESC LIMIT 1",
-                        (str(task_id),),
+                        (str(task_id), source),
                     ).fetchone()
         return {
             "task_id": str(task_id),
@@ -233,6 +224,7 @@ def api(engine=None, principals=None, storage=None):
             "kind": kind_of(verifier),
             "objective": row["objective"],
             "revision": rev["revision"] if rev else 0,
+            "source_operation_id": source,
             "artifact": rev["artifact"] if rev else artifact,
             "diagnostic_artifact": diagnostic,
             "operations": row["operations"],
@@ -317,9 +309,9 @@ def api(engine=None, principals=None, storage=None):
             raise HTTPException(422, str(exc)) from None
         with engine.connect() as db:
             inserted = db.execute(
-                "INSERT INTO p8_review (task_id,revision,subject,artifact) VALUES (%s,%s,%s,%s) "
+                "INSERT INTO p8_review (task_id,source_operation_id,revision,subject,artifact) VALUES (%s,%s,%s,%s,%s) "
                 "ON CONFLICT DO NOTHING RETURNING revision",
-                (str(task_id), body.revision + 1, user.subject, Jsonb(updated)),
+                (str(task_id), current["source_operation_id"], body.revision + 1, user.subject, Jsonb(updated)),
             ).fetchone()
             if inserted is None:
                 raise HTTPException(409, "Research artifact has a newer revision")
@@ -332,12 +324,21 @@ def api(engine=None, principals=None, storage=None):
             raise HTTPException(409, "Artifact unavailable")
         path, digest, size = storage.export(user.workspace, current["artifact"])
         revision = current["revision"]
+        identity = (str(task_id), current["source_operation_id"], revision)
         with engine.connect() as db:
-            db.execute(
-                "INSERT INTO p8_export(task_id,revision,sha256,size_bytes) VALUES (%s,%s,%s,%s) "
-                "ON CONFLICT DO NOTHING",
-                (str(task_id), revision, digest, size),
-            )
+            created = db.execute(
+                "INSERT INTO p8_export(task_id,source_operation_id,revision,sha256,size_bytes) VALUES (%s,%s,%s,%s,%s) "
+                "ON CONFLICT DO NOTHING RETURNING revision", (*identity, digest, size),
+            ).fetchone()
+            if created is None:
+                repaired = db.execute(
+                    "UPDATE p8_export SET sha256=%s,size_bytes=%s WHERE task_id=%s AND source_operation_id=%s "
+                    "AND revision=%s AND (sha256,size_bytes) IS DISTINCT FROM (%s,%s) RETURNING revision",
+                    (digest, size, *identity, digest, size),
+                ).fetchone()
+                if repaired:
+                    event(db, str(task_id), "export_manifest_repaired", revision=revision,
+                          source_operation_id=current["source_operation_id"], sha256=digest, size_bytes=size)
         return FileResponse(
             path,
             media_type="application/json",

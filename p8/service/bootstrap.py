@@ -1,6 +1,7 @@
 import os
 import logging
 import time
+from pathlib import Path
 from psycopg import OperationalError
 from p8.model import register_tools as register_model
 from p8.runtime import Registry, Runtime
@@ -52,4 +53,5 @@ def initialize(engine):
                 revision integer NOT NULL, sha256 text NOT NULL, size_bytes bigint NOT NULL,
                 created_at timestamptz NOT NULL DEFAULT clock_timestamp(), PRIMARY KEY(task_id,revision));
         """
-        migrate(db, "applications", 703871244017, (reviews_schema, projects_schema))
+        lineage_schema = Path(__file__).with_name("artifact_lineage.sql").read_text(encoding="utf-8")
+        migrate(db, "applications", 703871244017, (reviews_schema, projects_schema, lineage_schema))

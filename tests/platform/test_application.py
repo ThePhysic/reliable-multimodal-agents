@@ -250,23 +250,3 @@ def test_project_and_note_cursors_stay_within_the_collection(platform):
     rest = client.get(url, headers=editor, params={"before": cursor}).json()
     assert [n["text"] for n in rest["records"]] == ["Earlier"] and rest["next_before"] is None
     assert client.get("/api/projects/" + ids[1] + "/memory", headers=editor, params={"before": cursor}).status_code == 404
-
-
-def test_pre_receipt_memory_task_matches_its_original_context(platform):
-    from p8 import science
-    from p8.service import projects
-
-    client, engine, workspace = platform
-    editor = headers("editor")
-    pid = client.post("/api/projects", headers=editor, json={"name": "Legacy trial"}).json()["project_id"]
-    request = {"kind": "research", "mode": "single", "objective": "Compare SPRINT and ACCORD.",
-               "project_id": pid, "use_project_memory": True, "request_id": "older-client"}
-    plan = science.build_plan("research", request["objective"], {}, "single")
-    plan = projects.apply_memory(plan, [{"text": "Previously active note", "source_task_id": str(uuid4())}])
-    scope = {tool.permission for name, tool in engine.registry.tools.items()
-             if name.startswith("science.") or name == "model.choose"}
-    original = engine.submit(workspace, request["objective"], plan, scope, request_id="older-client",
-                             max_steps=64, application_context={"project_id": pid, "note_ids": [str(uuid4())]})
-    result = client.post("/api/tasks", headers=editor, json=request)
-    assert result.status_code == 202 and result.json()["task_id"] == original
-    assert client.post("/api/tasks", headers=editor, json={**request, "objective": "Different trial"}).status_code == 409

@@ -61,13 +61,10 @@ def notes(db, pid, limit, before=None):
 def apply_memory(plan, notes):
     if not notes:
         return plan
-    return with_research_context(plan, json.dumps(
+    context = json.dumps(
         [{"source_task": n["source_task_id"], "researcher_annotation": n["text"]} for n in notes],
         ensure_ascii=False,
-    ))
-
-
-def with_research_context(plan, context):
+    )
     # Only the first research planning decision can receive historical annotations.
     # Downstream extraction and verification still read pinned scientific sources.
     steps = list(plan.steps)
