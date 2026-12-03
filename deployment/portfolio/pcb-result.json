@@ -1,0 +1,63 @@
+{
+  "application": "pcb",
+  "observed_at": "2026-12-03T04:33:40.065992+00:00",
+  "fixture": "5810_t_007.jpg",
+  "fixture_sha256": "683c337a42c5c99d4b7c2d3de92343984eb8c2c95bb75743161988d5e4a73214",
+  "verified_model_identity": true,
+  "ready": {
+    "ready": true,
+    "backend": "trained",
+    "simulated": false,
+    "model_version": "pcb-ind-ssdlite-v1"
+  },
+  "prediction": {
+    "schema_version": "1",
+    "provider": "visual-inspection-dl",
+    "backend": "trained",
+    "simulated": false,
+    "model_version": "pcb-ind-ssdlite-v1",
+    "taxonomy_version": "pcb-ind-v4-1",
+    "artifact_digest": "9037234654bcc190f6f5dd8cda07e70a119ba19b139b2b99118f4d9f27d7e05e",
+    "image": {
+      "width": 300,
+      "height": 300
+    },
+    "coordinate_system": "xyxy_pixels_original_image",
+    "confidence_threshold": 0.2,
+    "nms_threshold": 0.55,
+    "invalid_predictions_rejected": 0,
+    "detections": [
+      {
+        "class_id": 2,
+        "label": "missing_copper",
+        "confidence": 0.3434527814388275,
+        "box": {
+          "x_min": 118.28836059570312,
+          "y_min": 157.72909545898438,
+          "x_max": 177.40167236328125,
+          "y_max": 191.3099822998047
+        }
+      },
+      {
+        "class_id": 4,
+        "label": "spurious_copper",
+        "confidence": 0.3285672664642334,
+        "box": {
+          "x_min": 116.92534637451172,
+          "y_min": 108.71612548828125,
+          "x_max": 185.95518493652344,
+          "y_max": 183.04238891601562
+        }
+      }
+    ],
+    "timing_ms": {
+      "decode_preprocess": 2.9098009999870555,
+      "model_inference": 90.51219800016952,
+      "response_postprocess": 1.7112040000029083,
+      "request_total": 95.52992399994764
+    }
+  },
+  "roundtrip_and_check_ms": 103.484,
+  "best_annotated_class_iou": 0.8794629536442067,
+  "fixture_split": "training-set serving fixture"
+}

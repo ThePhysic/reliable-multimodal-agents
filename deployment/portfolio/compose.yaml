@@ -1,0 +1,37 @@
+name: p8-verified-portfolio
+services:
+  video:
+    image: ${P3_IMAGE:-p3-perception:kth-v1}
+    build:
+      context: ${P3_REPO:-../../../multimodal-video-intelligence}
+    command: ["python", "-m", "p3.service", "--device", "cpu", "--backend", "onnx", "--host", "0.0.0.0"]
+    ports: ["127.0.0.1:${P3_PORT:-18781}:8781"]
+    mem_limit: 1536m
+    cpus: 1
+    pids_limit: 96
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      OMP_NUM_THREADS: "1"
+  pcb:
+    image: ${PCB_IMAGE:-p8-portfolio-pcb:local}
+    build:
+      context: ${PCB_REPO:-../../../visual-inspection-dl}
+    ports: ["127.0.0.1:${PCB_PORT:-18782}:8000"]
+    mem_limit: 1280m
+    cpus: 1
+    pids_limit: 96
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      INSPECTION_DL_DEVICE: cpu
+      INSPECTION_DL_THREADS: "1"
+      INSPECTION_DL_BACKEND: trained
+      INSPECTION_DL_BUNDLE: /models/pcb-ind-ssdlite-v1
+    volumes:
+      - type: bind
+        source: ${PCB_REPO:-../../../visual-inspection-dl}/releases/pcb-ind-ssdlite-v1
+        target: /models/pcb-ind-ssdlite-v1
+        read_only: true
+        bind:
+          create_host_path: false

@@ -1,0 +1,44 @@
+{
+  "application": "video",
+  "observed_at": "2026-12-03T04:33:39.267489+00:00",
+  "fixture": "person18_walking_d4_0001_0080.npy",
+  "fixture_sha256": "2dfe70584c4328e49d8a752bc7419a7ef8e100b534803bcd6d65464a60e7d646",
+  "verified_model_identity": true,
+  "ready": {
+    "model_version": "d4e5d6775ade8b26380c3777674c432524b3d3182f1e315920902aa3ae5619d0",
+    "runtime": {
+      "model_version": "d4e5d6775ade8b26380c3777674c432524b3d3182f1e315920902aa3ae5619d0",
+      "backend": "onnx",
+      "precision": "fp32",
+      "device": "cpu",
+      "torch": "2.9.1+cu126",
+      "preprocessing": "RGB sum / 765",
+      "onnxruntime": "1.23.2"
+    },
+    "runtime_id": "9e6e98476725e17bf73806453c5927c32ac9df982a59818b94e8ba3bf09a0156",
+    "processed": 1,
+    "predictions": {
+      "walking": 1
+    },
+    "ready": true,
+    "backend": "onnx",
+    "errors": 0
+  },
+  "prediction": {
+    "model_version": "d4e5d6775ade8b26380c3777674c432524b3d3182f1e315920902aa3ae5619d0",
+    "runtime_id": "9e6e98476725e17bf73806453c5927c32ac9df982a59818b94e8ba3bf09a0156",
+    "backend": "onnx",
+    "precision": "fp32",
+    "label": "walking",
+    "confidence": 0.9996058344841003,
+    "probabilities": [
+      0.00012000279821222648,
+      0.0002741991775110364,
+      0.9996058344841003
+    ],
+    "batch_latency_ms": 1.9547179999790387
+  },
+  "roundtrip_and_check_ms": 9.898,
+  "publisher_label": "walking",
+  "label_match": true
+}
