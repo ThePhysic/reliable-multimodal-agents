@@ -1,0 +1,188 @@
+{
+  "type": "research",
+  "schema": 1,
+  "question": "None",
+  "corpus_version": "36526c2591e06d954d7e054f2d5e815a5e56cbbfd116ac1c2455ae51f783a6d9",
+  "source_retrieved_at": "2026-01-01T00:00:00+00:00",
+  "strategy": "keyword",
+  "limit": 2,
+  "focus": "population",
+  "documents": [
+    {
+      "id": "PMID:1",
+      "kind": "publication",
+      "origin": "discovery",
+      "study": "Extraction regression fixture 1",
+      "title": "Extraction regression fixture 1",
+      "authors": "",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1/",
+      "doi": null,
+      "date": null,
+      "section": "Abstract",
+      "excerpt": "The mean difference was .5 kg.",
+      "abstract_sha256": "fd21d514ef51bf40ca57a5d8d6b35549ec486b888799e62e508bd5bf705712c3",
+      "rights": "cc by",
+      "publication_notices": [],
+      "sample": null,
+      "population": null,
+      "outcome": null,
+      "registry": null,
+      "design": null,
+      "intervention": null,
+      "comparator": null,
+      "follow_up": null
+    },
+    {
+      "id": "PMID:2",
+      "kind": "publication",
+      "origin": "discovery",
+      "study": "Extraction regression fixture 2",
+      "title": "Extraction regression fixture 2",
+      "authors": "",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2/",
+      "doi": null,
+      "date": null,
+      "section": "Abstract",
+      "excerpt": "The mean difference was 1,234 kg.",
+      "abstract_sha256": "0892c40e2f333dd26353f5a9f3cda66c4155b5270a0dda88870087f1acbd5c31",
+      "rights": "cc by",
+      "publication_notices": [],
+      "sample": null,
+      "population": null,
+      "outcome": null,
+      "registry": null,
+      "design": null,
+      "intervention": null,
+      "comparator": null,
+      "follow_up": null
+    }
+  ],
+  "claims": [
+    {
+      "id": "PMID:1:primary",
+      "document_id": "PMID:1",
+      "section": "Abstract",
+      "passage": "The mean difference was .5 kg.",
+      "text": "The abstract includes this passage: “The mean difference was .5 kg.”",
+      "quantities": {
+        "measure": "source excerpt",
+        "value": null
+      },
+      "population": null,
+      "outcome": null
+    },
+    {
+      "id": "PMID:2:primary",
+      "document_id": "PMID:2",
+      "section": "Abstract",
+      "passage": "The mean difference was 1,234 kg.",
+      "text": "The abstract reports mean difference 1.",
+      "quantities": {
+        "measure": "mean difference",
+        "value": 1.0,
+        "unit": null
+      },
+      "population": null,
+      "outcome": null
+    }
+  ],
+  "studies": [
+    {
+      "id": "PMID:1",
+      "study": "Extraction regression fixture 1",
+      "population": null,
+      "sample": null,
+      "intervention": null,
+      "comparator": null,
+      "outcome": null,
+      "follow_up": null,
+      "design": null,
+      "kind": "publication",
+      "section": "Abstract"
+    },
+    {
+      "id": "PMID:2",
+      "study": "Extraction regression fixture 2",
+      "population": null,
+      "sample": null,
+      "intervention": null,
+      "comparator": null,
+      "outcome": null,
+      "follow_up": null,
+      "design": null,
+      "kind": "publication",
+      "section": "Abstract"
+    }
+  ],
+  "comparison": [
+    {
+      "dimension": "uncertainty",
+      "text": "Inspect reported estimates in context. Numeric and narrative evidence have different interpretation limits."
+    }
+  ],
+  "finding": "source_evidence",
+  "uncovered_question_terms": [],
+  "limitations": [
+    "Discovery includes bounded first-page public results and explicitly reusable abstracts.",
+    "ClinicalTrials.gov unavailable during retrieval (Connection or timeout).",
+    "Unreported or unparsed characteristics remain missing. Registry outcomes describe intended measurements."
+  ],
+  "reviews": [],
+  "source_snapshot": {
+    "documents": [
+      {
+        "id": "PMID:1",
+        "kind": "publication",
+        "origin": "discovery",
+        "study": "Extraction regression fixture 1",
+        "title": "Extraction regression fixture 1",
+        "authors": "",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/1/",
+        "doi": null,
+        "date": null,
+        "section": "Abstract",
+        "excerpt": "The mean difference was .5 kg.",
+        "abstract_sha256": "fd21d514ef51bf40ca57a5d8d6b35549ec486b888799e62e508bd5bf705712c3",
+        "rights": "cc by",
+        "publication_notices": [],
+        "sample": null,
+        "population": null,
+        "outcome": null,
+        "registry": null,
+        "design": null,
+        "intervention": null,
+        "comparator": null,
+        "follow_up": null
+      },
+      {
+        "id": "PMID:2",
+        "kind": "publication",
+        "origin": "discovery",
+        "study": "Extraction regression fixture 2",
+        "title": "Extraction regression fixture 2",
+        "authors": "",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/2/",
+        "doi": null,
+        "date": null,
+        "section": "Abstract",
+        "excerpt": "The mean difference was 1,234 kg.",
+        "abstract_sha256": "0892c40e2f333dd26353f5a9f3cda66c4155b5270a0dda88870087f1acbd5c31",
+        "rights": "cc by",
+        "publication_notices": [],
+        "sample": null,
+        "population": null,
+        "outcome": null,
+        "registry": null,
+        "design": null,
+        "intervention": null,
+        "comparator": null,
+        "follow_up": null
+      }
+    ],
+    "version": "36526c2591e06d954d7e054f2d5e815a5e56cbbfd116ac1c2455ae51f783a6d9",
+    "retrieved": "2026-01-01T00:00:00+00:00",
+    "source_errors": {
+      "ClinicalTrials.gov": "Connection or timeout"
+    }
+  }
+}

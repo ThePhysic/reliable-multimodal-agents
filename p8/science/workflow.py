@@ -10,7 +10,7 @@ from p8.runtime import Plan, Step, Tool
 
 from .discovery import snapshot
 from .evidence import make_claim, retrieve, synthesize, verify_artifact
-from .statistics import Design, analyze, design_adapter, generate, verify_simulation
+from .statistics import CURRENT_PROTOCOL, Design, analyze, design_adapter, generate, verify_simulation
 
 
 class Payload(BaseModel):
@@ -37,6 +37,8 @@ class Search(Payload):
 
 class Rank(Search):
     snapshot: dict | None = None
+    # Persisted release-0.1.1 plans omitted these version pins.
+    evidence_schema: Literal[1, 2] = 1
 
 
 class Retrieved(Payload):
@@ -49,6 +51,10 @@ class Retrieved(Payload):
     documents: list[dict] = Field(max_length=10)
 
 
+class Extraction(Retrieved):
+    evidence_schema: Literal[1, 2] = 1
+
+
 class Claims(Payload):
     claims: list[dict] = Field(max_length=10)
     context: str
@@ -58,6 +64,7 @@ class Synthesis(Payload):
     retrieved: Retrieved
     claims: list[dict] = Field(max_length=10)
     focus: Literal["population", "outcome", "design", "uncertainty"]
+    evidence_schema: Literal[1, 2] = 1
 
 
 class Artifact(Payload):
@@ -67,6 +74,7 @@ class Artifact(Payload):
 class ExpectedSimulation(Payload):
     config: Design
     focus: Literal["precision", "attrition"]
+    protocol: Literal["1", "2"] = CURRENT_PROTOCOL
 
 
 class ExpectedResearch(Search):
@@ -106,11 +114,12 @@ class Dataset(Payload):
 class Analysis(Payload):
     dataset: Dataset
     focus: Literal["precision", "attrition"]
+    protocol: Literal["1", "2"] = "1"
 
 
 def _claims(ctx, args):
     return Claims(
-        claims=[make_claim(doc) for doc in args.documents],
+        claims=[make_claim(doc, schema=args.evidence_schema) for doc in args.documents],
         context="; ".join(
             d["study"] + " / " + (d.get("outcome") or "outcome unavailable")
             for d in args.documents
@@ -122,13 +131,20 @@ def _claims(ctx, args):
 def register_tools(registry):
     definitions = [
         ("discover", Discovery, Source, lambda ctx, a: {"snapshot": snapshot(**a.model_dump())}),
-        ("retrieve", Rank, Retrieved, lambda ctx, a: retrieve(**a.model_dump())),
-        ("extract", Retrieved, Claims, _claims),
+        (
+            "retrieve",
+            Rank,
+            Retrieved,
+            lambda ctx, a: retrieve(**a.model_dump(exclude={"evidence_schema"}), schema=a.evidence_schema),
+        ),
+        ("extract", Extraction, Claims, _claims),
         (
             "synthesize",
             Synthesis,
             Artifact,
-            lambda ctx, a: {"artifact": synthesize(a.retrieved.model_dump(), a.claims, a.focus)},
+            lambda ctx, a: {
+                "artifact": synthesize(a.retrieved.model_dump(), a.claims, a.focus, schema=a.evidence_schema)
+            },
         ),
         (
             "assemble",
@@ -149,7 +165,7 @@ def register_tools(registry):
             "analyze",
             Analysis,
             Artifact,
-            lambda ctx, a: {"artifact": analyze(a.dataset.model_dump(), a.focus)},
+            lambda ctx, a: {"artifact": analyze(a.dataset.model_dump(), a.focus, protocol=a.protocol)},
         ),
         (
             "verify_simulation",
@@ -204,7 +220,7 @@ def build_plan(kind: str, objective: str, parameters: dict[str, Any], mode="sing
             source_deps.append("sources")
             reference = ref("sources.snapshot")
         search = Search(question=objective, **parameters)
-        args = search.model_dump()
+        args = {**search.model_dump(), "evidence_schema": 2}
         if reference is not None:
             args["snapshot"] = reference
         if dynamic:
@@ -237,7 +253,7 @@ def build_plan(kind: str, objective: str, parameters: dict[str, Any], mode="sing
             Step(
                 "extract",
                 "science.extract",
-                {k: ref("retrieve." + k) for k in Retrieved.model_fields},
+                {**{k: ref("retrieve." + k) for k in Retrieved.model_fields}, "evidence_schema": 2},
                 ("retrieve",),
                 "extractor" if mode == "multi" else "coordinator",
             )
@@ -267,7 +283,10 @@ def build_plan(kind: str, objective: str, parameters: dict[str, Any], mode="sing
             Step(
                 "synthesis",
                 "science.synthesize",
-                {"retrieved": ref("retrieve"), "claims": ref("extract.claims"), "focus": focus},
+                {
+                    "retrieved": ref("retrieve"), "claims": ref("extract.claims"),
+                    "focus": focus, "evidence_schema": 2,
+                },
                 tuple(dependencies),
                 "synthesist" if mode == "multi" else "coordinator",
             )
@@ -318,14 +337,14 @@ def build_plan(kind: str, objective: str, parameters: dict[str, Any], mode="sing
             Step(
                 "analysis",
                 "science.analyze",
-                {"dataset": ref("cohort"), "focus": focus},
+                {"dataset": ref("cohort"), "focus": focus, "protocol": CURRENT_PROTOCOL},
                 tuple(dependencies),
                 "statistician",
             )
         )
         verifier = "science.verify_simulation"
         dependency = "analysis"
-        expected = {"config": cfg.model_dump(), "focus": focus}
+        expected = {"config": cfg.model_dump(), "focus": focus, "protocol": CURRENT_PROTOCOL}
         if dynamic:
             expected_deps.append("focus")
     else:

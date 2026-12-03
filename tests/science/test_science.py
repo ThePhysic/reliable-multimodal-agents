@@ -1,15 +1,17 @@
 from copy import deepcopy
+import json
+from pathlib import Path
 from statistics import NormalDist
 
 import pytest
 from pydantic import ValidationError
 
 from p8.model.contracts import Decision, Selection
-from p8.runtime import Registry, Tool
+from p8.runtime import Plan, Registry, Tool
 from p8.runtime.contracts import resolve, validate_model
 from p8.science import build_plan, register_tools, research, review, simulate
 from p8.science.evidence import make_claim, verify_artifact, verify_claim
-from p8.science.sources import load_corpus
+from p8.science.sources import digest, load_corpus
 from p8.science.statistics import continuous_power, verify_simulation
 
 COMMON = {"seed": 17, "n_per_arm": 40, "alpha": 0.05, "dropout": 0.1, "replicates": 100}
@@ -159,11 +161,52 @@ def test_extreme_mean_difference_still_requires_two_observed_participants_per_ar
 
 
 def test_historical_dossiers_and_reference_simulations_can_be_rechecked():
-    dossier = research("Long-term dementia outcomes for SPRINT")
-    dossier.update(schema=1, finding="source_evidence")
-    dossier["simulation"] = simulate(NORMAL)
-    dossier["simulation"]["tool_versions"]["protocol"] = "1"
+    # Frozen output of research() and simulate() from release commit 4a775c9.
+    dossier = json.loads(Path(__file__).with_name("protocol1-dossier.json").read_text(encoding="utf8"))
+    old = dossier["simulation"]
+    current = simulate(old["config"])
+    environment = current["tool_versions"]
+    if (environment["numpy"], environment["scipy"]) == ("2.2.5", "1.15.3"):
+        # The installed 0.1.1 Linux release produced byte-identical results under these pins.
+        old["tool_versions"].update(numpy="2.2.5", scipy="1.15.3")
+        assert digest(dossier) == "2f56a768687d27ad780b399f62c944a106b56ca25a8a6ee5d8c95671e16ff94b"
+    else:
+        assert digest(dossier) == "0b1027055c09db3a3e9b6da969bb39df9e0a0df8111938fc5da92b9762f0705c"
+    field = "sample_size_per_arm_normal_approximation"
+    assert old["analysis"][field] == 1
+    assert current["analysis"][field] == 2
+    expected = {"config": old["config"], "focus": old["focus"], "protocol": "2"}
+    assert verify_simulation(current, expected)["verified"]
+    assert not verify_simulation(old, expected)["verified"]
+    if any(environment[k] != old["tool_versions"][k] for k in ("numpy", "scipy")):
+        assert "Recomputed tool_versions differs" in verify_artifact(dossier)["errors"]
+        return
+    assert verify_simulation(old)["verified"]
     assert verify_artifact(dossier)["verified"]
+    old["analysis"][field] = 2
+    assert not verify_artifact(dossier)["verified"]
+
+
+def test_release_011_checkpoint_can_resume_under_its_original_plan():
+    record = json.loads(
+        Path(__file__).with_name("schema1-checkpoint.json").read_text(encoding="utf8")
+    )
+    registry = Registry()
+    register_tools(registry)
+    plan = Plan.from_dict(record["plan"])
+    registry.validate(plan, registry.tools)
+    outputs = {}
+    for step in plan.steps:
+        tool = registry.tools[step.tool]
+        args = validate_model(tool.input_model, resolve(step.arguments, outputs))
+        result = validate_model(tool.output_model, tool.function(None, args)).model_dump(mode="json")
+        if step.id == "extract":
+            assert result == record["extracted"]
+            outputs[step.id] = record["extracted"]
+        else:
+            outputs[step.id] = result
+    assert outputs["verify"]["verified"]
+    assert outputs["verify"]["artifact"]["schema"] == 1
 
 
 @pytest.mark.parametrize(

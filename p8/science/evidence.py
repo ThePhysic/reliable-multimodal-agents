@@ -73,9 +73,9 @@ def concepts(text):
     }
 
 
-def searchable(doc):
+def searchable(doc, *, schema=2):
     content = " ".join(
-        str(doc[k])
+        str(doc.get(k, ""))
         for k in (
             "id",
             "study",
@@ -89,12 +89,12 @@ def searchable(doc):
             "intervention",
             "comparator",
         )
-        if doc.get(k) is not None
+        if schema == 1 or doc.get(k) is not None
     )
     return content + (" registry enrollment" if doc["kind"] == "registration" else "")
 
 
-def retrieve(question, strategy="hybrid", limit=5, snapshot=None):
+def retrieve(question, strategy="hybrid", limit=5, snapshot=None, *, schema=2):
     if not question.strip() or len(question) > 2000 or not 1 <= limit <= 10:
         raise ValueError("Supply a question (1–2000 characters) and a limit from 1 to 10")
     if strategy not in {"keyword", "concept", "hybrid"}:
@@ -104,7 +104,7 @@ def retrieve(question, strategy="hybrid", limit=5, snapshot=None):
     docs = snapshot["documents"]
     if len(docs) > 12 or digest(docs) != snapshot["version"]:
         raise ValueError("Invalid discovery snapshot")
-    texts = [searchable(d) for d in docs]
+    texts = [searchable(d, schema=schema) for d in docs]
     vectors = [Counter(words(t)) for t in texts]
     lengths = [sum(v.values()) for v in vectors]
     mean_len = sum(lengths) / len(docs) if docs else 1
@@ -113,7 +113,8 @@ def retrieve(question, strategy="hybrid", limit=5, snapshot=None):
     keyword, semantic = [], []
     for idx, (vec, n, text) in enumerate(zip(vectors, lengths, texts)):
         bm25 = 0.0
-        for term in sorted(q.intersection(vec)):
+        terms = q.intersection(vec)
+        for term in terms if schema == 1 else sorted(terms):
             df = sum(term in v for v in vectors)
             idf = math.log(1 + (len(docs) - df + 0.5) / (df + 0.5))
             tf = vec[term]
@@ -158,9 +159,9 @@ def extract(doc):
     return {"measure": "hazard ratio", "value": estimate, "lower": lower, "upper": upper}
 
 
-def make_claim(doc):
+def make_claim(doc, *, schema=2):
     if doc.get("origin") == "discovery":
-        return new_claim(doc)
+        return new_claim(doc, schema=schema)
     quantities = extract(doc)
     if doc["kind"] == "registration":
         statement = (
@@ -187,17 +188,7 @@ def verify_claim(claim, documents, *, schema=2):
     source = next((d for d in documents if d["id"] == claim.get("document_id")), None)
     if source is None:
         return {"verified": False, "errors": ["Document missing from retrieved sources"]}
-    expected = make_claim(source)
-    if schema == 1 and source.get("origin") == "discovery":
-        quantity = expected["quantities"]
-        if quantity["measure"] == "registered enrollment":
-            expected["text"] = f"The registry enrollment field reports {quantity['value']} participants."
-        elif quantity["value"] is not None:
-            from .discovery import EFFECT
-
-            value = EFFECT.search(expected["passage"])[2]
-            suffix = f" {quantity['unit']}" if quantity.get("unit") else ""
-            expected["text"] = f"The abstract reports {quantity['measure']} {value}{suffix}."
+    expected = make_claim(source, schema=schema)
     errors = [f"Mismatch in {k}" for k in expected if digest(claim.get(k)) != digest(expected[k])]
     if set(claim) != set(expected):
         errors.append("Unexpected or missing claim fields")
@@ -280,7 +271,7 @@ def comparisons(documents, focus):
     return [{"dimension": k, "text": v} for k, v in notes]
 
 
-def uncovered_terms(question, documents):
+def uncovered_terms(question, documents, *, schema=2):
     # This lexical coverage warning is deliberately conservative. Related records
     # can be valid citations even when the question asks about an absent endpoint.
     ignored = {
@@ -337,7 +328,7 @@ def uncovered_terms(question, documents):
     def norm(term):
         return term.rstrip("s") if len(term) > 4 else term
 
-    document_text = " ".join(searchable(d) for d in documents)
+    document_text = " ".join(searchable(d, schema=schema) for d in documents)
     found = {norm(t) for t in words(document_text)}
     covered_aliases = {
         norm(t) for c in concepts(document_text) for alias in CONCEPTS[c] for t in words(alias)
@@ -354,10 +345,11 @@ def uncovered_terms(question, documents):
     )
 
 
-def synthesize(retrieved, claims, focus="population"):
+def synthesize(retrieved, claims, focus="population", *, schema=2):
     documents = retrieved["documents"]
-    gaps = uncovered_terms(retrieved["question"], documents)
+    gaps = uncovered_terms(retrieved["question"], documents, schema=schema)
     source_errors = (retrieved.get("snapshot") or {}).get("source_errors", {})
+    source_status = "unavailable during retrieval" if schema == 1 else "retrieval incomplete"
     rows = [
         {
             k: doc.get(k)
@@ -379,7 +371,7 @@ def synthesize(retrieved, claims, focus="population"):
     ]
     return {
         "type": "research",
-        "schema": 2,
+        "schema": schema,
         "question": retrieved["question"],
         "corpus_version": retrieved["version"],
         "source_retrieved_at": retrieved["retrieved_at"],
@@ -392,7 +384,7 @@ def synthesize(retrieved, claims, focus="population"):
         "comparison": comparisons(documents, focus),
         "finding": (
             "insufficient_evidence" if not claims else
-            "partial_evidence" if gaps or source_errors else "source_evidence"
+            "partial_evidence" if schema == 2 and (gaps or source_errors) else "source_evidence"
         ),
         "uncovered_question_terms": gaps,
         "limitations": [
@@ -406,7 +398,7 @@ def synthesize(retrieved, claims, focus="population"):
                 "limitations": [
                     "Discovery includes bounded first-page public results and explicitly reusable abstracts.",
                     *[
-                        f"{source} retrieval incomplete ({reason})."
+                        f"{source} {source_status} ({reason})."
                         for source, reason in source_errors.items()
                     ],
                     "Unreported or unparsed characteristics remain missing. Registry outcomes describe intended measurements.",
@@ -456,7 +448,9 @@ def _verify_artifact(artifact, reference, expected_request):
     ids = [d["id"] for d in docs]
     if len(set(ids)) != len(ids) or [c["document_id"] for c in artifact["claims"]] != ids:
         errors.append("Claim coverage does not match retrieved evidence")
-    ranked = retrieve(artifact["question"], artifact["strategy"], artifact["limit"], reference)
+    ranked = retrieve(
+        artifact["question"], artifact["strategy"], artifact["limit"], reference, schema=schema
+    )
     if [d["id"] for d in ranked["documents"]] != ids:
         errors.append(
             "Retrieved records differ from an independent query against the pinned corpus"
@@ -476,15 +470,8 @@ def _verify_artifact(artifact, reference, expected_request):
             },
             artifact["claims"],
             artifact["focus"],
+            schema=schema,
         )
-        if schema == 1:
-            expected["schema"] = 1
-            expected["finding"] = "source_evidence" if artifact["claims"] else "insufficient_evidence"
-            if reference:
-                expected["limitations"] = [
-                    line.replace(" retrieval incomplete (", " unavailable during retrieval (")
-                    for line in expected["limitations"]
-                ]
         if set(artifact) - set(expected) - {"simulation", "reviewed_studies"}:
             errors.append("Unrecognized research artifact fields")
         for key in (

@@ -1,0 +1,186 @@
+{
+  "type": "research",
+  "schema": 1,
+  "question": "NCT01206062",
+  "corpus_version": "abaa50a2c1068be9eb6fdb56bafb12a8dd4e26f96a3fe865df1a48dff79b1a7c",
+  "source_retrieved_at": "2026-12-03T04:19:13.109098+00:00",
+  "strategy": "keyword",
+  "limit": 1,
+  "focus": "population",
+  "documents": [
+    {
+      "id": "NCT01206062",
+      "study": "SPRINT",
+      "kind": "registration",
+      "registry": "NCT01206062",
+      "title": "Systolic Blood Pressure Intervention Trial",
+      "url": "https://clinicaltrials.gov/study/NCT01206062",
+      "date": "2021-01-08",
+      "start_date": "2010-10",
+      "status": "COMPLETED",
+      "conditions": [
+        "Hypertension"
+      ],
+      "sample": 9361,
+      "excerpt": "9361",
+      "section": "protocolSection.designModule.enrollmentInfo.count",
+      "raw_fields_sha256": "1bbdfe1a162d31ca7352112bc3bf29188a5225e96b85de52db2e723fab4f5e80",
+      "rights": "Selected factual registration fields from ClinicalTrials.gov. https://clinicaltrials.gov/terms-conditions"
+    }
+  ],
+  "claims": [
+    {
+      "id": "NCT01206062:primary",
+      "document_id": "NCT01206062",
+      "section": "protocolSection.designModule.enrollmentInfo.count",
+      "passage": "9361",
+      "text": "SPRINT lists 9361 participants in the full registry record.",
+      "quantities": {
+        "measure": "registered enrollment",
+        "value": 9361
+      },
+      "population": null,
+      "outcome": null
+    }
+  ],
+  "studies": [
+    {
+      "id": "NCT01206062",
+      "study": "SPRINT",
+      "population": null,
+      "sample": 9361,
+      "intervention": null,
+      "comparator": null,
+      "outcome": null,
+      "follow_up": null,
+      "design": null,
+      "kind": "registration",
+      "section": "protocolSection.designModule.enrollmentInfo.count"
+    }
+  ],
+  "comparison": [],
+  "finding": "source_evidence",
+  "uncovered_question_terms": [],
+  "limitations": [
+    "This frozen collection covers three published analyses from two trial registrations.",
+    "Curated study characteristics and abstract excerpts cannot establish comprehensive evidence coverage."
+  ],
+  "reviews": [],
+  "simulation": {
+    "type": "simulation",
+    "diagnostic": {
+      "measure": "Monte Carlo interval width",
+      "value": 0.16112515805281924
+    },
+    "schema": 1,
+    "config": {
+      "seed": 17,
+      "n_per_arm": 4,
+      "alpha": 0.05,
+      "dropout": 0.0,
+      "replicates": 20,
+      "outcome": "continuous",
+      "baseline_mean": 0.0,
+      "difference": 1000.0,
+      "standard_deviation": 1.0,
+      "desired_power": 0.8
+    },
+    "rows": [
+      {
+        "participant": 1,
+        "arm": "control",
+        "value": 1.101262453505847
+      },
+      {
+        "participant": 2,
+        "arm": "control",
+        "value": 0.3384312766461778
+      },
+      {
+        "participant": 3,
+        "arm": "control",
+        "value": -0.5399715152535035
+      },
+      {
+        "participant": 4,
+        "arm": "control",
+        "value": -1.2602418568524327
+      },
+      {
+        "participant": 5,
+        "arm": "intervention",
+        "value": 999.1278440400655
+      },
+      {
+        "participant": 6,
+        "arm": "intervention",
+        "value": 999.7780304929161
+      },
+      {
+        "participant": 7,
+        "arm": "intervention",
+        "value": 999.948153971868
+      },
+      {
+        "participant": 8,
+        "arm": "intervention",
+        "value": 997.7232171842242
+      }
+    ],
+    "dataset_sha256": "61a3872caa853b65672cef283694a19647cd5cf5718a6212b972aaaa3d0622ad",
+    "analysis": {
+      "estimable": true,
+      "method": "Two-sided normal test with known common SD",
+      "effect": 999.234441332757,
+      "interval": [
+        997.8485375084073,
+        1000.6203451571067
+      ],
+      "p": 0.0,
+      "control_mean": -0.09012991048847788,
+      "intervention_mean": 999.1443114222685,
+      "standardized_effect": 999.234441332757,
+      "conditional_power": 1.0,
+      "sample_size_per_arm_normal_approximation": 1,
+      "sample_size_status": "estimated"
+    },
+    "monte_carlo": {
+      "replicates": 20,
+      "rejections": 20,
+      "indeterminate": 0,
+      "estimated_power": 1.0,
+      "mc_interval_95": [
+        0.8388748419471808,
+        1.0
+      ]
+    },
+    "evaluable": {
+      "control": 4,
+      "intervention": 4
+    },
+    "sensitivity": [
+      {
+        "difference": 750.0,
+        "power": 1.0
+      },
+      {
+        "difference": 1000.0,
+        "power": 1.0
+      },
+      {
+        "difference": 1250.0,
+        "power": 1.0
+      }
+    ],
+    "focus": "precision",
+    "tool_versions": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "protocol": "1"
+    },
+    "limitations": [
+      "Equal allocation, independent observations and missing-completely-at-random dropout.",
+      "Synthetic outcomes describe the entered assumptions. Power estimates carry Monte Carlo error."
+    ]
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "plan": {
+    "mode": "deterministic",
+    "steps": [
+      {
+        "actor": "retrieval",
+        "arguments": {
+          "keywords": "",
+          "source": "activity",
+          "topic": "exercise_hypertension"
+        },
+        "depends_on": [],
+        "id": "sources",
+        "tool": "science.discover"
+      },
+      {
+        "actor": "coordinator",
+        "arguments": {
+          "limit": 1,
+          "question": "NCT03957746",
+          "snapshot": {
+            "$ref": "sources.snapshot"
+          },
+          "strategy": "keyword"
+        },
+        "depends_on": [
+          "sources"
+        ],
+        "id": "retrieve",
+        "tool": "science.retrieve"
+      },
+      {
+        "actor": "coordinator",
+        "arguments": {
+          "documents": {
+            "$ref": "retrieve.documents"
+          },
+          "limit": {
+            "$ref": "retrieve.limit"
+          },
+          "question": {
+            "$ref": "retrieve.question"
+          },
+          "retrieved_at": {
+            "$ref": "retrieve.retrieved_at"
+          },
+          "snapshot": {
+            "$ref": "retrieve.snapshot"
+          },
+          "strategy": {
+            "$ref": "retrieve.strategy"
+          },
+          "version": {
+            "$ref": "retrieve.version"
+          }
+        },
+        "depends_on": [
+          "retrieve"
+        ],
+        "id": "extract",
+        "tool": "science.extract"
+      },
+      {
+        "actor": "coordinator",
+        "arguments": {
+          "claims": {
+            "$ref": "extract.claims"
+          },
+          "focus": "population",
+          "retrieved": {
+            "$ref": "retrieve"
+          }
+        },
+        "depends_on": [
+          "retrieve",
+          "extract"
+        ],
+        "id": "synthesis",
+        "tool": "science.synthesize"
+      },
+      {
+        "actor": "coordinator",
+        "arguments": {
+          "artifact": {
+            "$ref": "synthesis.artifact"
+          },
+          "reference": {
+            "$ref": "sources.snapshot"
+          }
+        },
+        "depends_on": [
+          "synthesis",
+          "sources"
+        ],
+        "id": "verify",
+        "tool": "science.verify"
+      }
+    ],
+    "verifier": "science.verify"
+  },
+  "extracted": {
+    "claims": [
+      {
+        "document_id": "NCT03957746",
+        "id": "NCT03957746:primary",
+        "outcome": "Blood pressure",
+        "passage": "19",
+        "population": null,
+        "quantities": {
+          "measure": "registered enrollment",
+          "value": 19
+        },
+        "section": "protocolSection.designModule.enrollmentInfo.count",
+        "text": "The registry enrollment field reports 19 participants."
+      }
+    ],
+    "context": "Set Volume of Optimal Resistance Exercise to Generate Hypotension / Blood pressure"
+  }
+}

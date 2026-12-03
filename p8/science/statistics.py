@@ -12,6 +12,8 @@ from scipy import stats
 
 from .sources import digest
 
+CURRENT_PROTOCOL = "2"
+
 
 class Assumptions(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False)
@@ -81,7 +83,7 @@ def continuous_power(delta, sd, na, nb, alpha):
     return float(stats.norm.cdf(-z - nc) + stats.norm.sf(z - nc))
 
 
-def sample_size(cfg):
+def sample_size(cfg, protocol=CURRENT_PROTOCOL):
     if cfg.difference == 0:
         return None
     factor = (stats.norm.isf(cfg.alpha / 2) + stats.norm.ppf(cfg.desired_power)) ** 2
@@ -90,7 +92,9 @@ def sample_size(cfg):
     max_evaluable = math.floor((2**53 - 1) * (1 - cfg.dropout))
     if standardized < math.sqrt(2 * factor / max_evaluable):
         return None
-    evaluable = max(2, math.ceil(2 * factor / standardized**2))
+    evaluable = math.ceil(2 * factor / standardized**2)
+    if protocol == "2":
+        evaluable = max(2, evaluable)
     return math.ceil(evaluable / (1 - cfg.dropout))
 
 
@@ -98,7 +102,7 @@ def values(rows, arm):
     return [r for r in rows if r["arm"] == arm and r["value"] is not None]
 
 
-def two_arm(cfg, a, b):
+def two_arm(cfg, a, b, protocol=CURRENT_PROTOCOL):
     x = np.array([r["value"] for r in a])
     y = np.array([r["value"] for r in b])
     if min(len(x), len(y)) < 2:
@@ -107,7 +111,7 @@ def two_arm(cfg, a, b):
     if isinstance(cfg, Continuous):
         se = float(cfg.standard_deviation * np.sqrt(1 / len(x) + 1 / len(y)))
         width = stats.norm.isf(cfg.alpha / 2) * se
-        enrolled = sample_size(cfg)
+        enrolled = sample_size(cfg, protocol)
         return {
             "estimable": True,
             "method": "Two-sided normal test with known common SD",
@@ -210,12 +214,14 @@ def monte_carlo(cfg):
     }
 
 
-def analyze(dataset, focus="precision"):
+def analyze(dataset, focus="precision", *, protocol=CURRENT_PROTOCOL):
+    if protocol not in {"1", "2"}:
+        raise ValueError("Unsupported statistical protocol")
     cfg = design_adapter.validate_python(dataset["config"])
     if digest(dataset["rows"]) != dataset["dataset_sha256"]:
         raise ValueError("Synthetic rows do not match recorded checksum")
     a, b = (values(dataset["rows"], name) for name in ("control", "intervention"))
-    point = two_arm(cfg, a, b)
+    point = two_arm(cfg, a, b, protocol)
     sensitivity = None
     if isinstance(cfg, Continuous):
         n = max(2, round(cfg.n_per_arm * (1 - cfg.dropout)))
@@ -251,7 +257,7 @@ def analyze(dataset, focus="precision"):
         "evaluable": {"control": len(a), "intervention": len(b)},
         "sensitivity": sensitivity,
         "focus": focus,
-        "tool_versions": {"numpy": np.__version__, "scipy": scipy.__version__, "protocol": "2"},
+        "tool_versions": {"numpy": np.__version__, "scipy": scipy.__version__, "protocol": protocol},
         "limitations": [
             "Equal allocation, independent observations and missing-completely-at-random dropout.",
             "Synthetic outcomes describe the entered assumptions. Power estimates carry Monte Carlo error.",
@@ -267,6 +273,7 @@ def verify_simulation(artifact, expected_request=None):
 
 
 def _verify_simulation(artifact, expected_request):
+    protocol = artifact["tool_versions"]["protocol"]
     if expected_request is not None and any(
         artifact.get(key) != expected_request[key] for key in ("config", "focus")
     ):
@@ -278,9 +285,9 @@ def _verify_simulation(artifact, expected_request):
         or artifact["rows"] != original["rows"]
     ):
         errors.append("The seed and assumptions do not reproduce the dataset")
-    expected = analyze(original, artifact["focus"])
-    if expected_request is None and artifact.get("tool_versions", {}).get("protocol") == "1":
-        expected["tool_versions"]["protocol"] = "1"
+    expected = analyze(original, artifact["focus"], protocol=protocol)
+    if expected_request and expected_request.get("protocol", protocol) != protocol:
+        errors.append("Simulation differs from the requested statistical protocol")
     if set(artifact) != set(expected):
         errors.append("Unexpected or missing simulation artifact fields")
     for key in (

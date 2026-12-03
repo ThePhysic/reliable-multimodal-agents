@@ -28,6 +28,12 @@ EFFECT = re.compile(
     r"(?:\s*(mm\s*Hg\b|kg\b|minutes\b|%))?",
     re.IGNORECASE,
 )
+# Schema 1 stored the interpretation of this narrower grammar in its claim record.
+LEGACY_EFFECT = re.compile(
+    r"\b(hazard ratio|odds ratio|risk ratio|mean difference)\s*"
+    r"(?:was\s+|of\s+|[=:]\s*)?([−-]?\d+(?:\.\d+)?)(?:\s*(mm\s*Hg|kg|minutes))?\b",
+    re.IGNORECASE,
+)
 LICENSES = {"cc by", "cc0", "cc by-sa", "cc-by", "cc-by-sa"}
 FIELDS = (
     "NCTId,BriefTitle,EnrollmentCount,EnrollmentType,OverallStatus,LastUpdatePostDate,StartDate,Condition,"
@@ -154,7 +160,7 @@ def normalize_registry(item):
     }
 
 
-def new_claim(doc):
+def new_claim(doc, *, schema=2):
     passage = doc["excerpt"]
     if doc["kind"] == "registration":
         if doc["sample"] is None:
@@ -165,19 +171,25 @@ def new_claim(doc):
         else:
             count_type = {"ACTUAL": "actual", "ESTIMATED": "estimated"}.get(doc.get("enrollment_type"))
             label = count_type + " enrollment" if count_type else "enrollment (type unavailable)"
-            text, quantity = (
-                f"The registry reports {label} of {int(passage)} participants.",
-                {"measure": "registered enrollment", "value": int(passage)},
+            count = int(passage)
+            text = (
+                f"The registry enrollment field reports {count} participants."
+                if schema == 1 else f"The registry reports {label} of {count} participants."
             )
+            quantity = {"measure": "registered enrollment", "value": count}
     else:
-        found = EFFECT.search(passage)
+        found = (LEGACY_EFFECT if schema == 1 else EFFECT).search(passage)
         text = f"The {doc['section'].lower()} includes this passage: “{passage}”"
         quantity = {"measure": "source excerpt", "value": None}
         if found:
             value = float(found[2].replace("−", "-").replace(",", ""))
             unit = found[3]
-            if math.isfinite(value) and (found[1].lower() == "mean difference" or value >= 0):
-                quantity = {"measure": found[1].lower(), "value": value, "unit": unit}
+            measure = found[1].lower()
+            if schema == 1:
+                suffix = f" {unit}" if unit else ""
+                text = f"The abstract reports {measure} {found[2]}{suffix}."
+            if schema == 1 or (math.isfinite(value) and (measure == "mean difference" or value >= 0)):
+                quantity = {"measure": measure, "value": value, "unit": unit}
     return {
         "id": doc["id"] + ":primary",
         "document_id": doc["id"],

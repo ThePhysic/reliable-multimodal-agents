@@ -1,4 +1,6 @@
 from copy import deepcopy
+import json
+from pathlib import Path
 
 import pytest
 
@@ -125,3 +127,17 @@ def test_partial_failure_can_retain_other_sources_and_preserves_unknown_fields(m
     assert result["finding"] == "partial_evidence"
     assert verify_artifact(result, pinned)["verified"]
     assert retrieve("None", snapshot=pinned)["documents"] == []
+
+
+def test_schema1_pinned_discovery_reproduces_legacy_retrieval_and_extraction():
+    # The reference dossier was produced by the actual 4a775c9 adapters using synthetic passages.
+    dossier = json.loads(
+        Path(__file__).with_name("schema1-discovery.json").read_text(encoding="utf8")
+    )
+    source = dossier["source_snapshot"]
+    assert verify_artifact(dossier, source)["verified"]
+    assert [c["quantities"]["value"] for c in dossier["claims"]] == [None, 1]
+    assert [make_claim(d)["quantities"]["value"] for d in dossier["documents"]] == [0.5, 1234]
+    assert retrieve(dossier["question"], "keyword", snapshot=source)["documents"] == []
+    dossier["claims"][0] = make_claim(dossier["documents"][0])
+    assert not verify_artifact(dossier, source)["verified"]
