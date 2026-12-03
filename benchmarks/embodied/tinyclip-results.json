@@ -1,0 +1,204 @@
+{
+  "corpus_sha256": "9b68ae9b6c104fa1b5893e5c9eee663a269154fdceba398d25ba5cfc789e22df",
+  "perception": "P3 zero-shot image/text encoder",
+  "results": [
+    {
+      "policy": "adaptive",
+      "full_completion": 5,
+      "correct_statuses": 19,
+      "total_statuses": 19,
+      "verified_locations": 14,
+      "median_case_ms": 328.17,
+      "cases": [
+        {
+          "scenario": "gallery",
+          "target": "red crate",
+          "verified": true,
+          "labels": [
+            "present",
+            "absent"
+          ],
+          "reference": [
+            "present",
+            "absent"
+          ],
+          "correct": 2,
+          "location_count": 2,
+          "reached_and_verified": 2,
+          "moves": 4,
+          "safe_stop": false,
+          "elapsed_ms": 26436.1
+        },
+        {
+          "scenario": "gallery",
+          "target": "blue cylinder",
+          "verified": true,
+          "labels": [
+            "absent",
+            "present"
+          ],
+          "reference": [
+            "absent",
+            "present"
+          ],
+          "correct": 2,
+          "location_count": 2,
+          "reached_and_verified": 2,
+          "moves": 4,
+          "safe_stop": false,
+          "elapsed_ms": 332.84
+        },
+        {
+          "scenario": "dim",
+          "target": "blue cylinder",
+          "verified": true,
+          "labels": [
+            "present",
+            "absent"
+          ],
+          "reference": [
+            "present",
+            "absent"
+          ],
+          "correct": 2,
+          "location_count": 2,
+          "reached_and_verified": 2,
+          "moves": 4,
+          "safe_stop": false,
+          "elapsed_ms": 323.5
+        },
+        {
+          "scenario": "detour",
+          "target": "red crate",
+          "verified": true,
+          "labels": [
+            "present",
+            "absent"
+          ],
+          "reference": [
+            "present",
+            "absent"
+          ],
+          "correct": 2,
+          "location_count": 2,
+          "reached_and_verified": 2,
+          "moves": 5,
+          "safe_stop": false,
+          "elapsed_ms": 568.2
+        },
+        {
+          "scenario": "closed",
+          "target": "red crate",
+          "verified": false,
+          "labels": [
+            "present",
+            "unknown"
+          ],
+          "reference": [
+            "present",
+            "unknown"
+          ],
+          "correct": 2,
+          "location_count": 2,
+          "reached_and_verified": 1,
+          "moves": 4,
+          "safe_stop": false,
+          "elapsed_ms": 320.63
+        },
+        {
+          "scenario": "camera_loss",
+          "target": "red crate",
+          "verified": false,
+          "labels": [
+            "unknown",
+            "present"
+          ],
+          "reference": [
+            "unknown",
+            "present"
+          ],
+          "correct": 2,
+          "location_count": 2,
+          "reached_and_verified": 1,
+          "moves": 3,
+          "safe_stop": false,
+          "elapsed_ms": 259.14
+        },
+        {
+          "scenario": "stale",
+          "target": "blue cylinder",
+          "verified": false,
+          "labels": [
+            "unknown",
+            "present"
+          ],
+          "reference": [
+            "unknown",
+            "present"
+          ],
+          "correct": 2,
+          "location_count": 2,
+          "reached_and_verified": 1,
+          "moves": 4,
+          "safe_stop": false,
+          "elapsed_ms": 359.4
+        },
+        {
+          "scenario": "localization",
+          "target": "red crate",
+          "verified": false,
+          "labels": [
+            "unknown"
+          ],
+          "reference": [
+            "unknown"
+          ],
+          "correct": 1,
+          "location_count": 1,
+          "reached_and_verified": 0,
+          "moves": 1,
+          "safe_stop": true,
+          "elapsed_ms": 0.08
+        },
+        {
+          "scenario": "blackout",
+          "target": "red crate",
+          "verified": false,
+          "labels": [
+            "unknown"
+          ],
+          "reference": [
+            "unknown"
+          ],
+          "correct": 1,
+          "location_count": 1,
+          "reached_and_verified": 0,
+          "moves": 2,
+          "safe_stop": false,
+          "elapsed_ms": 102.93
+        },
+        {
+          "scenario": "changed_layout",
+          "target": "red crate",
+          "verified": true,
+          "labels": [
+            "absent",
+            "present",
+            "absent"
+          ],
+          "reference": [
+            "absent",
+            "present",
+            "absent"
+          ],
+          "correct": 3,
+          "location_count": 3,
+          "reached_and_verified": 3,
+          "moves": 6,
+          "safe_stop": false,
+          "elapsed_ms": 661.75
+        }
+      ]
+    }
+  ]
+}

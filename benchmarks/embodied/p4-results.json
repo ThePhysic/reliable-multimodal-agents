@@ -1,0 +1,56 @@
+[
+  {
+    "source": "P4 estimated camera/pose recording",
+    "query_ns": 1625000000,
+    "image": {
+      "relative_path": "images/0000015.ppm",
+      "sha256": "70ce5dd369836dfd18e8f722099df59ba424f37175c56d47258a38ef58f4a0e1",
+      "capture_ns": 1500000000,
+      "delivery_ns": 1520197618,
+      "frame_id": "camera_optical"
+    },
+    "pose": {
+      "capture_ns": "1500000000",
+      "tx": "-8.049210634895687e-09",
+      "ty": "9.577780540887903e-10",
+      "tz": "2.5151697370582895e-08",
+      "qx": "9.75239675280167e-11",
+      "qy": "8.372539552095389e-10",
+      "qz": "-9.834193645249987e-11",
+      "qw": "1.0"
+    },
+    "tracking_state": "tracking",
+    "usable_observation": true
+  },
+  {
+    "source": "P4 estimated camera/pose recording",
+    "query_ns": 2000000000,
+    "image": null,
+    "pose": null,
+    "tracking_state": "lost",
+    "usable_observation": false
+  },
+  {
+    "source": "P4 estimated camera/pose recording",
+    "query_ns": 2435000000,
+    "image": {
+      "relative_path": "images/0000024.ppm",
+      "sha256": "70ce5dd369836dfd18e8f722099df59ba424f37175c56d47258a38ef58f4a0e1",
+      "capture_ns": 2400000000,
+      "delivery_ns": 2426551487,
+      "frame_id": "camera_optical"
+    },
+    "pose": {
+      "capture_ns": "2400000000",
+      "tx": "-8.061067506171755e-09",
+      "ty": "6.447128486018559e-10",
+      "tz": "2.468268860551226e-08",
+      "qx": "7.435042171433902e-11",
+      "qy": "8.344378684753724e-10",
+      "qz": "-8.653596493853674e-11",
+      "qw": "1.0"
+    },
+    "tracking_state": "relocalized",
+    "usable_observation": true
+  }
+]

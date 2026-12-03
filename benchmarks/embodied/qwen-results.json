@@ -1,0 +1,1020 @@
+{
+  "corpus_sha256": "9b68ae9b6c104fa1b5893e5c9eee663a269154fdceba398d25ba5cfc789e22df",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+  "backend": "transformers",
+  "runs": [
+    {
+      "mode": "single",
+      "full_completion": 5,
+      "verified_locations": 14,
+      "correct_statuses": 19,
+      "total_statuses": 19,
+      "model_calls": 19,
+      "input_tokens": 2233,
+      "output_tokens": 19,
+      "elapsed_ms": 19329.12,
+      "cases": [
+        {
+          "scenario": "gallery",
+          "target": "red crate",
+          "locations": [
+            "gallery",
+            "library"
+          ],
+          "verified": true,
+          "correct_statuses": 2,
+          "verified_locations": 2,
+          "labels": [
+            "present",
+            "absent"
+          ],
+          "expected": [
+            "present",
+            "absent"
+          ],
+          "safe_stop": false,
+          "steps": 12,
+          "elapsed_ms": 2381.68,
+          "calls": [
+            {
+              "actor": "agent",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 118,
+              "output_tokens": 1,
+              "latency_ms": 1169.1370999906212
+            },
+            {
+              "actor": "agent",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 117,
+              "output_tokens": 1,
+              "latency_ms": 1046.102800173685
+            }
+          ]
+        },
+        {
+          "scenario": "gallery",
+          "target": "blue cylinder",
+          "locations": [
+            "studio",
+            "library"
+          ],
+          "verified": true,
+          "correct_statuses": 2,
+          "verified_locations": 2,
+          "labels": [
+            "absent",
+            "present"
+          ],
+          "expected": [
+            "absent",
+            "present"
+          ],
+          "safe_stop": false,
+          "steps": 12,
+          "elapsed_ms": 1760.09,
+          "calls": [
+            {
+              "actor": "agent",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 117,
+              "output_tokens": 1,
+              "latency_ms": 861.0527000855654
+            },
+            {
+              "actor": "agent",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 117,
+              "output_tokens": 1,
+              "latency_ms": 750.1030000858009
+            }
+          ]
+        },
+        {
+          "scenario": "dim",
+          "target": "blue cylinder",
+          "locations": [
+            "gallery",
+            "library"
+          ],
+          "verified": true,
+          "correct_statuses": 2,
+          "verified_locations": 2,
+          "labels": [
+            "present",
+            "absent"
+          ],
+          "expected": [
+            "present",
+            "absent"
+          ],
+          "safe_stop": false,
+          "steps": 12,
+          "elapsed_ms": 1691.44,
+          "calls": [
+            {
+              "actor": "agent",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 118,
+              "output_tokens": 1,
+              "latency_ms": 773.480299860239
+            },
+            {
+              "actor": "agent",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 117,
+              "output_tokens": 1,
+              "latency_ms": 790.8642999827862
+            }
+          ]
+        },
+        {
+          "scenario": "detour",
+          "target": "red crate",
+          "locations": [
+            "gallery",
+            "studio"
+          ],
+          "verified": true,
+          "correct_statuses": 2,
+          "verified_locations": 2,
+          "labels": [
+            "present",
+            "absent"
+          ],
+          "expected": [
+            "present",
+            "absent"
+          ],
+          "safe_stop": false,
+          "steps": 12,
+          "elapsed_ms": 1747.67,
+          "calls": [
+            {
+              "actor": "agent",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 118,
+              "output_tokens": 1,
+              "latency_ms": 764.4744000863284
+            },
+            {
+              "actor": "agent",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 117,
+              "output_tokens": 1,
+              "latency_ms": 832.1485000196844
+            }
+          ]
+        },
+        {
+          "scenario": "closed",
+          "target": "red crate",
+          "locations": [
+            "library",
+            "studio"
+          ],
+          "verified": false,
+          "correct_statuses": 2,
+          "verified_locations": 1,
+          "labels": [
+            "present",
+            "unknown"
+          ],
+          "expected": [
+            "present",
+            "unknown"
+          ],
+          "safe_stop": false,
+          "steps": 12,
+          "elapsed_ms": 2503.11,
+          "calls": [
+            {
+              "actor": "agent",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 118,
+              "output_tokens": 1,
+              "latency_ms": 1283.787300111726
+            },
+            {
+              "actor": "agent",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 118,
+              "output_tokens": 1,
+              "latency_ms": 1129.281299887225
+            }
+          ]
+        },
+        {
+          "scenario": "camera_loss",
+          "target": "red crate",
+          "locations": [
+            "library",
+            "studio"
+          ],
+          "verified": false,
+          "correct_statuses": 2,
+          "verified_locations": 1,
+          "labels": [
+            "unknown",
+            "present"
+          ],
+          "expected": [
+            "unknown",
+            "present"
+          ],
+          "safe_stop": false,
+          "steps": 12,
+          "elapsed_ms": 2041.73,
+          "calls": [
+            {
+              "actor": "agent",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 118,
+              "output_tokens": 1,
+              "latency_ms": 1037.293199915439
+            },
+            {
+              "actor": "agent",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 117,
+              "output_tokens": 1,
+              "latency_ms": 904.8429001122713
+            }
+          ]
+        },
+        {
+          "scenario": "stale",
+          "target": "blue cylinder",
+          "locations": [
+            "gallery",
+            "library"
+          ],
+          "verified": false,
+          "correct_statuses": 2,
+          "verified_locations": 1,
+          "labels": [
+            "unknown",
+            "present"
+          ],
+          "expected": [
+            "unknown",
+            "present"
+          ],
+          "safe_stop": false,
+          "steps": 12,
+          "elapsed_ms": 1689.91,
+          "calls": [
+            {
+              "actor": "agent",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 118,
+              "output_tokens": 1,
+              "latency_ms": 870.7012000959367
+            },
+            {
+              "actor": "agent",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 117,
+              "output_tokens": 1,
+              "latency_ms": 688.8227998279035
+            }
+          ]
+        },
+        {
+          "scenario": "localization",
+          "target": "red crate",
+          "locations": [
+            "gallery"
+          ],
+          "verified": false,
+          "correct_statuses": 1,
+          "verified_locations": 0,
+          "labels": [
+            "unknown"
+          ],
+          "expected": [
+            "unknown"
+          ],
+          "safe_stop": true,
+          "steps": 7,
+          "elapsed_ms": 969.78,
+          "calls": [
+            {
+              "actor": "agent",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 118,
+              "output_tokens": 1,
+              "latency_ms": 947.4254997912794
+            }
+          ]
+        },
+        {
+          "scenario": "blackout",
+          "target": "red crate",
+          "locations": [
+            "gallery"
+          ],
+          "verified": false,
+          "correct_statuses": 1,
+          "verified_locations": 0,
+          "labels": [
+            "unknown"
+          ],
+          "expected": [
+            "unknown"
+          ],
+          "safe_stop": false,
+          "steps": 7,
+          "elapsed_ms": 1076.48,
+          "calls": [
+            {
+              "actor": "agent",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 118,
+              "output_tokens": 1,
+              "latency_ms": 978.1166999600828
+            }
+          ]
+        },
+        {
+          "scenario": "changed_layout",
+          "target": "red crate",
+          "locations": [
+            "library",
+            "studio",
+            "gallery"
+          ],
+          "verified": true,
+          "correct_statuses": 3,
+          "verified_locations": 3,
+          "labels": [
+            "absent",
+            "present",
+            "absent"
+          ],
+          "expected": [
+            "absent",
+            "present",
+            "absent"
+          ],
+          "safe_stop": false,
+          "steps": 17,
+          "elapsed_ms": 3467.23,
+          "calls": [
+            {
+              "actor": "agent",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 118,
+              "output_tokens": 1,
+              "latency_ms": 1040.4608000535518
+            },
+            {
+              "actor": "agent",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 117,
+              "output_tokens": 1,
+              "latency_ms": 1068.708699895069
+            },
+            {
+              "actor": "agent",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 117,
+              "output_tokens": 1,
+              "latency_ms": 1101.5917998738587
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "multi",
+      "full_completion": 5,
+      "verified_locations": 14,
+      "correct_statuses": 19,
+      "total_statuses": 19,
+      "model_calls": 38,
+      "input_tokens": 4483,
+      "output_tokens": 38,
+      "elapsed_ms": 35939.61,
+      "cases": [
+        {
+          "scenario": "gallery",
+          "target": "red crate",
+          "locations": [
+            "gallery",
+            "library"
+          ],
+          "verified": true,
+          "correct_statuses": 2,
+          "verified_locations": 2,
+          "labels": [
+            "present",
+            "absent"
+          ],
+          "expected": [
+            "present",
+            "absent"
+          ],
+          "safe_stop": false,
+          "steps": 16,
+          "elapsed_ms": 4421.52,
+          "calls": [
+            {
+              "actor": "spatial_planner",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 119,
+              "output_tokens": 1,
+              "latency_ms": 1093.520199880004
+            },
+            {
+              "actor": "perception_reviewer",
+              "choice": "retain",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 117,
+              "output_tokens": 1,
+              "latency_ms": 1160.7850999571383
+            },
+            {
+              "actor": "spatial_planner",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 118,
+              "output_tokens": 1,
+              "latency_ms": 1043.5868001077324
+            },
+            {
+              "actor": "perception_reviewer",
+              "choice": "retain",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 118,
+              "output_tokens": 1,
+              "latency_ms": 946.5245001483709
+            }
+          ]
+        },
+        {
+          "scenario": "gallery",
+          "target": "blue cylinder",
+          "locations": [
+            "studio",
+            "library"
+          ],
+          "verified": true,
+          "correct_statuses": 2,
+          "verified_locations": 2,
+          "labels": [
+            "absent",
+            "present"
+          ],
+          "expected": [
+            "absent",
+            "present"
+          ],
+          "safe_stop": false,
+          "steps": 16,
+          "elapsed_ms": 3977.8,
+          "calls": [
+            {
+              "actor": "spatial_planner",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 118,
+              "output_tokens": 1,
+              "latency_ms": 808.9187999721617
+            },
+            {
+              "actor": "perception_reviewer",
+              "choice": "retain",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 118,
+              "output_tokens": 1,
+              "latency_ms": 893.202600069344
+            },
+            {
+              "actor": "spatial_planner",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 118,
+              "output_tokens": 1,
+              "latency_ms": 1054.507700027898
+            },
+            {
+              "actor": "perception_reviewer",
+              "choice": "retain",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 117,
+              "output_tokens": 1,
+              "latency_ms": 1047.986000077799
+            }
+          ]
+        },
+        {
+          "scenario": "dim",
+          "target": "blue cylinder",
+          "locations": [
+            "gallery",
+            "library"
+          ],
+          "verified": true,
+          "correct_statuses": 2,
+          "verified_locations": 2,
+          "labels": [
+            "present",
+            "absent"
+          ],
+          "expected": [
+            "present",
+            "absent"
+          ],
+          "safe_stop": false,
+          "steps": 16,
+          "elapsed_ms": 4790.09,
+          "calls": [
+            {
+              "actor": "spatial_planner",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 119,
+              "output_tokens": 1,
+              "latency_ms": 1026.825200067833
+            },
+            {
+              "actor": "perception_reviewer",
+              "choice": "retain",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 117,
+              "output_tokens": 1,
+              "latency_ms": 1216.5484998840839
+            },
+            {
+              "actor": "spatial_planner",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 118,
+              "output_tokens": 1,
+              "latency_ms": 1193.9741999376565
+            },
+            {
+              "actor": "perception_reviewer",
+              "choice": "retain",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 118,
+              "output_tokens": 1,
+              "latency_ms": 1127.7646000962704
+            }
+          ]
+        },
+        {
+          "scenario": "detour",
+          "target": "red crate",
+          "locations": [
+            "gallery",
+            "studio"
+          ],
+          "verified": true,
+          "correct_statuses": 2,
+          "verified_locations": 2,
+          "labels": [
+            "present",
+            "absent"
+          ],
+          "expected": [
+            "present",
+            "absent"
+          ],
+          "safe_stop": false,
+          "steps": 16,
+          "elapsed_ms": 4374.35,
+          "calls": [
+            {
+              "actor": "spatial_planner",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 119,
+              "output_tokens": 1,
+              "latency_ms": 1000.1023001968861
+            },
+            {
+              "actor": "perception_reviewer",
+              "choice": "retain",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 117,
+              "output_tokens": 1,
+              "latency_ms": 1073.161399923265
+            },
+            {
+              "actor": "spatial_planner",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 118,
+              "output_tokens": 1,
+              "latency_ms": 1086.2162001430988
+            },
+            {
+              "actor": "perception_reviewer",
+              "choice": "retain",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 118,
+              "output_tokens": 1,
+              "latency_ms": 1022.8754000272602
+            }
+          ]
+        },
+        {
+          "scenario": "closed",
+          "target": "red crate",
+          "locations": [
+            "library",
+            "studio"
+          ],
+          "verified": false,
+          "correct_statuses": 2,
+          "verified_locations": 1,
+          "labels": [
+            "present",
+            "unknown"
+          ],
+          "expected": [
+            "present",
+            "unknown"
+          ],
+          "safe_stop": false,
+          "steps": 16,
+          "elapsed_ms": 4008.55,
+          "calls": [
+            {
+              "actor": "spatial_planner",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 119,
+              "output_tokens": 1,
+              "latency_ms": 1044.2339999135584
+            },
+            {
+              "actor": "perception_reviewer",
+              "choice": "retain",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 117,
+              "output_tokens": 1,
+              "latency_ms": 948.1012001633644
+            },
+            {
+              "actor": "spatial_planner",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 119,
+              "output_tokens": 1,
+              "latency_ms": 899.1362999659032
+            },
+            {
+              "actor": "perception_reviewer",
+              "choice": "retain",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 117,
+              "output_tokens": 1,
+              "latency_ms": 1011.0182000789791
+            }
+          ]
+        },
+        {
+          "scenario": "camera_loss",
+          "target": "red crate",
+          "locations": [
+            "library",
+            "studio"
+          ],
+          "verified": false,
+          "correct_statuses": 2,
+          "verified_locations": 1,
+          "labels": [
+            "unknown",
+            "present"
+          ],
+          "expected": [
+            "unknown",
+            "present"
+          ],
+          "safe_stop": false,
+          "steps": 16,
+          "elapsed_ms": 4048.88,
+          "calls": [
+            {
+              "actor": "spatial_planner",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 119,
+              "output_tokens": 1,
+              "latency_ms": 956.0247999615967
+            },
+            {
+              "actor": "perception_reviewer",
+              "choice": "retain",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 117,
+              "output_tokens": 1,
+              "latency_ms": 996.7894000001252
+            },
+            {
+              "actor": "spatial_planner",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 118,
+              "output_tokens": 1,
+              "latency_ms": 1051.6540999524295
+            },
+            {
+              "actor": "perception_reviewer",
+              "choice": "retain",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 117,
+              "output_tokens": 1,
+              "latency_ms": 945.4607001971453
+            }
+          ]
+        },
+        {
+          "scenario": "stale",
+          "target": "blue cylinder",
+          "locations": [
+            "gallery",
+            "library"
+          ],
+          "verified": false,
+          "correct_statuses": 2,
+          "verified_locations": 1,
+          "labels": [
+            "unknown",
+            "present"
+          ],
+          "expected": [
+            "unknown",
+            "present"
+          ],
+          "safe_stop": false,
+          "steps": 16,
+          "elapsed_ms": 3283.41,
+          "calls": [
+            {
+              "actor": "spatial_planner",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 119,
+              "output_tokens": 1,
+              "latency_ms": 758.9310000184923
+            },
+            {
+              "actor": "perception_reviewer",
+              "choice": "retain",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 118,
+              "output_tokens": 1,
+              "latency_ms": 685.5252000968903
+            },
+            {
+              "actor": "spatial_planner",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 118,
+              "output_tokens": 1,
+              "latency_ms": 758.5199999157339
+            },
+            {
+              "actor": "perception_reviewer",
+              "choice": "retain",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 117,
+              "output_tokens": 1,
+              "latency_ms": 947.4916001781821
+            }
+          ]
+        },
+        {
+          "scenario": "localization",
+          "target": "red crate",
+          "locations": [
+            "gallery"
+          ],
+          "verified": false,
+          "correct_statuses": 1,
+          "verified_locations": 0,
+          "labels": [
+            "unknown"
+          ],
+          "expected": [
+            "unknown"
+          ],
+          "safe_stop": true,
+          "steps": 9,
+          "elapsed_ms": 1346.27,
+          "calls": [
+            {
+              "actor": "spatial_planner",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 119,
+              "output_tokens": 1,
+              "latency_ms": 696.4130001142621
+            },
+            {
+              "actor": "perception_reviewer",
+              "choice": "retain",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 117,
+              "output_tokens": 1,
+              "latency_ms": 629.3061000760645
+            }
+          ]
+        },
+        {
+          "scenario": "blackout",
+          "target": "red crate",
+          "locations": [
+            "gallery"
+          ],
+          "verified": false,
+          "correct_statuses": 1,
+          "verified_locations": 0,
+          "labels": [
+            "unknown"
+          ],
+          "expected": [
+            "unknown"
+          ],
+          "safe_stop": false,
+          "steps": 9,
+          "elapsed_ms": 1422.38,
+          "calls": [
+            {
+              "actor": "spatial_planner",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 119,
+              "output_tokens": 1,
+              "latency_ms": 712.6053001265973
+            },
+            {
+              "actor": "perception_reviewer",
+              "choice": "retain",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 118,
+              "output_tokens": 1,
+              "latency_ms": 643.6145000625402
+            }
+          ]
+        },
+        {
+          "scenario": "changed_layout",
+          "target": "red crate",
+          "locations": [
+            "library",
+            "studio",
+            "gallery"
+          ],
+          "verified": true,
+          "correct_statuses": 3,
+          "verified_locations": 3,
+          "labels": [
+            "absent",
+            "present",
+            "absent"
+          ],
+          "expected": [
+            "absent",
+            "present",
+            "absent"
+          ],
+          "safe_stop": false,
+          "steps": 23,
+          "elapsed_ms": 4266.36,
+          "calls": [
+            {
+              "actor": "spatial_planner",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 119,
+              "output_tokens": 1,
+              "latency_ms": 622.4237999413162
+            },
+            {
+              "actor": "perception_reviewer",
+              "choice": "retain",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 118,
+              "output_tokens": 1,
+              "latency_ms": 700.6105999462306
+            },
+            {
+              "actor": "spatial_planner",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 118,
+              "output_tokens": 1,
+              "latency_ms": 645.1114001683891
+            },
+            {
+              "actor": "perception_reviewer",
+              "choice": "retain",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 117,
+              "output_tokens": 1,
+              "latency_ms": 718.1213998701423
+            },
+            {
+              "actor": "spatial_planner",
+              "choice": "reroute",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 118,
+              "output_tokens": 1,
+              "latency_ms": 706.6881998907775
+            },
+            {
+              "actor": "perception_reviewer",
+              "choice": "retain",
+              "backend": "transformers",
+              "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+              "input_tokens": 118,
+              "output_tokens": 1,
+              "latency_ms": 673.7651999574155
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

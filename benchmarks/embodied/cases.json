@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "scenario": "gallery",
+      "locations": [
+        "gallery",
+        "library"
+      ],
+      "target": "red crate",
+      "labels": [
+        "present",
+        "absent"
+      ]
+    },
+    {
+      "scenario": "gallery",
+      "locations": [
+        "studio",
+        "library"
+      ],
+      "target": "blue cylinder",
+      "labels": [
+        "absent",
+        "present"
+      ]
+    },
+    {
+      "scenario": "dim",
+      "locations": [
+        "gallery",
+        "library"
+      ],
+      "target": "blue cylinder",
+      "labels": [
+        "present",
+        "absent"
+      ]
+    },
+    {
+      "scenario": "detour",
+      "locations": [
+        "gallery",
+        "studio"
+      ],
+      "target": "red crate",
+      "labels": [
+        "present",
+        "absent"
+      ]
+    },
+    {
+      "scenario": "closed",
+      "locations": [
+        "library",
+        "studio"
+      ],
+      "target": "red crate",
+      "labels": [
+        "present",
+        "unknown"
+      ]
+    },
+    {
+      "scenario": "camera_loss",
+      "locations": [
+        "library",
+        "studio"
+      ],
+      "target": "red crate",
+      "labels": [
+        "unknown",
+        "present"
+      ]
+    },
+    {
+      "scenario": "stale",
+      "locations": [
+        "gallery",
+        "library"
+      ],
+      "target": "blue cylinder",
+      "labels": [
+        "unknown",
+        "present"
+      ]
+    },
+    {
+      "scenario": "localization",
+      "locations": [
+        "gallery"
+      ],
+      "target": "red crate",
+      "labels": [
+        "unknown"
+      ]
+    },
+    {
+      "scenario": "blackout",
+      "locations": [
+        "gallery"
+      ],
+      "target": "red crate",
+      "labels": [
+        "unknown"
+      ]
+    },
+    {
+      "scenario": "changed_layout",
+      "locations": [
+        "library",
+        "studio",
+        "gallery"
+      ],
+      "target": "red crate",
+      "labels": [
+        "absent",
+        "present",
+        "absent"
+      ]
+    }
+  ]
+}

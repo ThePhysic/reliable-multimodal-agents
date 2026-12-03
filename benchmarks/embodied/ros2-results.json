@@ -1,0 +1,17 @@
+{
+  "ros_distro": "jazzy",
+  "elapsed_seconds": 7.992,
+  "transport": "DDS across two processes",
+  "first_attempt": "blocked",
+  "route": [
+    "dock",
+    "hall",
+    "library",
+    "studio",
+    "gallery"
+  ],
+  "capture_ms": 10160,
+  "image_sha256": "bcf3c11854d87e66d9d98b0a56af7c11c50d3871972e17cf50737da7441fc9d5",
+  "matched_pixels": 323,
+  "verified": true
+}
