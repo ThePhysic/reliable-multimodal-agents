@@ -4,15 +4,15 @@ Five fixed tasks cover evidence synthesis, a continuous-outcome power simulation
 
 | Configuration | Verified / attempts | Median task time (s) | Model or ranker calls | Tool calls, including decisions | Transformer input tokens |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Deterministic | 10/10 | 0.310 | 0 | 54 | 0 |
-| Single, local TF-IDF | 10/10 | 0.545 | 12 | 66 | 0 |
-| Coordinated, local TF-IDF | 6/10 | 0.495 | 22 | 82 | 0 |
-| Single, fixed Qwen | 10/10 | 1.166 | 12 | 66 | 1,292 |
-| Coordinated, fixed Qwen | 10/10 | 1.858 | 22 | 82 | 2,680 |
-| Single, routed | 10/10 | 1.089 | 12 | 66 | 1,092 |
-| Coordinated, routed | 10/10 | 2.872 | 22 | 82 | 2,480 |
+| Deterministic | 10/10 | 0.260 | 0 | 54 | 0 |
+| Single, local TF-IDF | 10/10 | 0.313 | 12 | 66 | 0 |
+| Coordinated, local TF-IDF | 6/10 | 0.370 | 22 | 82 | 0 |
+| Single, fixed Qwen | 10/10 | 0.821 | 12 | 66 | 1,292 |
+| Coordinated, fixed Qwen | 10/10 | 1.367 | 22 | 82 | 2,680 |
+| Single, routed | 10/10 | 0.698 | 12 | 66 | 1,092 |
+| Coordinated, routed | 10/10 | 1.165 | 22 | 82 | 2,480 |
 
-On these tasks, specialization with fixed Qwen added ten inference decisions without increasing verified completions. The route policy selected local text ranking for a recognizable study identifier in the retrieval menu, saving 200 input tokens in each architecture. The coordinated routed run still had the largest median duration. Timings include database operations, model admission, numerical work and verification. Each backend group ran sequentially on one workstation. The ordering and small task count limit timing comparisons. The deployment incurred local computation; no hosted-model price or power bill was measured. Raw per-task times, token counts, decisions and failed operation identities are available for cost analysis under a stated rate. [Frozen tasks](../benchmarks/platform/tasks.json) · [Raw architecture results](platform-comparison.json)
+On these tasks, specialization with fixed Qwen added ten inference decisions without increasing verified completions. The route policy selected local text ranking for a recognizable study identifier in the retrieval menu, saving 200 input tokens in each architecture. The coordinated fixed-Qwen run had the largest median duration. Task success rates and input-token totals matched the previous release across all seven configurations. Timings include database operations, model admission, numerical work and verification. Each backend group ran sequentially on one workstation. The ordering and small task count limit timing comparisons. The deployment incurred local computation; no hosted-model price or power bill was measured. Raw per-task times, token counts, decisions and failed operation identities are available for cost analysis under a stated rate. [Frozen tasks](../benchmarks/platform/tasks.json) · [Raw architecture results](platform-comparison.json)
 
 ### Context ablation
 

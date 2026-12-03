@@ -14,70 +14,91 @@
       "backend": "lexical",
       "tasks": 10,
       "verified": 10,
-      "median_seconds": 0.31,
+      "median_seconds": 0.2601,
       "tool_calls": 54,
       "model_calls": 0,
-      "input_tokens": 0
+      "completed_decisions": 0,
+      "input_tokens": 0,
+      "known_input_tokens": 0,
+      "unmetered_completed_decisions": 0
     },
     {
       "mode": "multi",
       "backend": "lexical",
       "tasks": 10,
       "verified": 6,
-      "median_seconds": 0.4952,
+      "median_seconds": 0.3701,
       "tool_calls": 82,
       "model_calls": 22,
-      "input_tokens": 0
+      "completed_decisions": 22,
+      "input_tokens": 0,
+      "known_input_tokens": 0,
+      "unmetered_completed_decisions": 0
     },
     {
       "mode": "single",
       "backend": "lexical",
       "tasks": 10,
       "verified": 10,
-      "median_seconds": 0.5445,
+      "median_seconds": 0.3133,
       "tool_calls": 66,
       "model_calls": 12,
-      "input_tokens": 0
+      "completed_decisions": 12,
+      "input_tokens": 0,
+      "known_input_tokens": 0,
+      "unmetered_completed_decisions": 0
     },
     {
       "mode": "multi",
       "backend": "routed",
       "tasks": 10,
       "verified": 10,
-      "median_seconds": 2.8721,
+      "median_seconds": 1.1646,
       "tool_calls": 82,
       "model_calls": 22,
-      "input_tokens": 2480
+      "completed_decisions": 22,
+      "input_tokens": 2480,
+      "known_input_tokens": 2480,
+      "unmetered_completed_decisions": 0
     },
     {
       "mode": "single",
       "backend": "routed",
       "tasks": 10,
       "verified": 10,
-      "median_seconds": 1.0885,
+      "median_seconds": 0.6976,
       "tool_calls": 66,
       "model_calls": 12,
-      "input_tokens": 1092
+      "completed_decisions": 12,
+      "input_tokens": 1092,
+      "known_input_tokens": 1092,
+      "unmetered_completed_decisions": 0
     },
     {
       "mode": "multi",
       "backend": "transformers",
       "tasks": 10,
       "verified": 10,
-      "median_seconds": 1.8579,
+      "median_seconds": 1.3667,
       "tool_calls": 82,
       "model_calls": 22,
-      "input_tokens": 2680
+      "completed_decisions": 22,
+      "input_tokens": 2680,
+      "known_input_tokens": 2680,
+      "unmetered_completed_decisions": 0
     },
     {
       "mode": "single",
       "backend": "transformers",
       "tasks": 10,
       "verified": 10,
-      "median_seconds": 1.1664,
+      "median_seconds": 0.8213,
       "tool_calls": 66,
       "model_calls": 12,
-      "input_tokens": 1292
+      "completed_decisions": 12,
+      "input_tokens": 1292,
+      "known_input_tokens": 1292,
+      "unmetered_completed_decisions": 0
     }
   ],
   "runs": [
@@ -86,11 +107,12 @@
       "mode": "deterministic",
       "backend": "lexical",
       "attempt": 1,
-      "task_id": "a8eb51a1-0dd5-41b4-b891-beedaf3cb06b",
+      "task_id": "188dcd9e-6433-46b1-ac3f-11aa8ca6b6ff",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 0.3135,
+      "elapsed_seconds": 0.2779,
       "model_decisions": [],
+      "decision_attempts": 0,
       "attempted_tool_calls": 4,
       "failures": []
     },
@@ -99,11 +121,12 @@
       "mode": "deterministic",
       "backend": "lexical",
       "attempt": 1,
-      "task_id": "877eeead-25c9-42a7-a2ba-df6d662c9834",
+      "task_id": "652f3210-2eaa-46f6-bcfb-5df76349f4d5",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 0.2915,
+      "elapsed_seconds": 0.2409,
       "model_decisions": [],
+      "decision_attempts": 0,
       "attempted_tool_calls": 4,
       "failures": []
     },
@@ -112,11 +135,12 @@
       "mode": "deterministic",
       "backend": "lexical",
       "attempt": 1,
-      "task_id": "1d48afb9-a730-459b-a47a-fa270923840e",
+      "task_id": "1d7e1097-f87f-417d-b5d0-fb17b17f165e",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 0.2376,
+      "elapsed_seconds": 0.2066,
       "model_decisions": [],
+      "decision_attempts": 0,
       "attempted_tool_calls": 3,
       "failures": []
     },
@@ -125,11 +149,12 @@
       "mode": "deterministic",
       "backend": "lexical",
       "attempt": 1,
-      "task_id": "3ea444e1-fa49-4e6d-8db7-5dc38940e0d4",
+      "task_id": "14b090b2-ba8f-43de-aaaa-f4b3f508a844",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 0.4332,
+      "elapsed_seconds": 0.3961,
       "model_decisions": [],
+      "decision_attempts": 0,
       "attempted_tool_calls": 6,
       "failures": []
     },
@@ -138,11 +163,12 @@
       "mode": "deterministic",
       "backend": "lexical",
       "attempt": 1,
-      "task_id": "f8c1dd09-1af7-42f5-9aa1-14fcbac86469",
+      "task_id": "8630d1f4-c319-4afa-b808-08de3e27d595",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 0.6586,
+      "elapsed_seconds": 0.5802,
       "model_decisions": [],
+      "decision_attempts": 0,
       "attempted_tool_calls": 10,
       "failures": []
     },
@@ -151,11 +177,12 @@
       "mode": "deterministic",
       "backend": "lexical",
       "attempt": 2,
-      "task_id": "29899620-3587-4423-bac7-4c1e6191cee0",
+      "task_id": "adbb5523-0ef8-4f7d-9308-d87c8c0b603e",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 0.2667,
+      "elapsed_seconds": 0.2363,
       "model_decisions": [],
+      "decision_attempts": 0,
       "attempted_tool_calls": 4,
       "failures": []
     },
@@ -164,11 +191,12 @@
       "mode": "deterministic",
       "backend": "lexical",
       "attempt": 2,
-      "task_id": "227c0bd7-ce4f-465c-8675-9ac16bde3ccb",
+      "task_id": "45590304-0dcc-43d2-a984-7a3839b960e7",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 0.3066,
+      "elapsed_seconds": 0.2424,
       "model_decisions": [],
+      "decision_attempts": 0,
       "attempted_tool_calls": 4,
       "failures": []
     },
@@ -177,11 +205,12 @@
       "mode": "deterministic",
       "backend": "lexical",
       "attempt": 2,
-      "task_id": "9e8e1c0c-cab1-4e4a-83fd-431b6673e573",
+      "task_id": "d4a70310-db2f-419f-a933-6771a7f3ace5",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 0.2181,
+      "elapsed_seconds": 0.2151,
       "model_decisions": [],
+      "decision_attempts": 0,
       "attempted_tool_calls": 3,
       "failures": []
     },
@@ -190,11 +219,12 @@
       "mode": "deterministic",
       "backend": "lexical",
       "attempt": 2,
-      "task_id": "0b72d11c-b993-4195-aa43-f57bf0cad1cd",
+      "task_id": "12f8e426-70e6-4eb5-8fb6-8bec09a7e1eb",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 0.4824,
+      "elapsed_seconds": 0.3165,
       "model_decisions": [],
+      "decision_attempts": 0,
       "attempted_tool_calls": 6,
       "failures": []
     },
@@ -203,11 +233,12 @@
       "mode": "deterministic",
       "backend": "lexical",
       "attempt": 2,
-      "task_id": "f6ff7ba3-40f8-407a-94ed-fe82bbce74eb",
+      "task_id": "806e412a-12b5-4482-af1c-15b5df384de2",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 0.7306,
+      "elapsed_seconds": 0.5636,
       "model_decisions": [],
+      "decision_attempts": 0,
       "attempted_tool_calls": 10,
       "failures": []
     },
@@ -216,20 +247,21 @@
       "mode": "single",
       "backend": "lexical",
       "attempt": 1,
-      "task_id": "014e3300-9853-4121-a929-2e2ad386631b",
+      "task_id": "f96c984e-d72d-458b-91c0-270e45b296cd",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 0.3767,
+      "elapsed_seconds": 0.3159,
       "model_decisions": [
         {
           "model": "menu-tfidf-v1",
           "choice": "hybrid",
           "backend": "lexical",
-          "latency_ms": 0.18569990061223507,
+          "latency_ms": 0.11160015128552914,
           "input_tokens": null,
           "output_tokens": null
         }
       ],
+      "decision_attempts": 1,
       "attempted_tool_calls": 5,
       "failures": []
     },
@@ -238,20 +270,21 @@
       "mode": "single",
       "backend": "lexical",
       "attempt": 1,
-      "task_id": "501e6602-2f00-42a3-8919-d868fd71da80",
+      "task_id": "581ac395-9d15-4b16-8ad1-254d405ba716",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 0.3825,
+      "elapsed_seconds": 0.2861,
       "model_decisions": [
         {
           "model": "menu-tfidf-v1",
           "choice": "hybrid",
           "backend": "lexical",
-          "latency_ms": 0.18250010907649994,
+          "latency_ms": 0.12070010416209698,
           "input_tokens": null,
           "output_tokens": null
         }
       ],
+      "decision_attempts": 1,
       "attempted_tool_calls": 5,
       "failures": []
     },
@@ -260,20 +293,21 @@
       "mode": "single",
       "backend": "lexical",
       "attempt": 1,
-      "task_id": "54d6249b-a41d-4081-99d3-4e6f04fa8391",
+      "task_id": "3e2d3b55-6331-461c-ab7d-7aa345e094d9",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 0.2642,
+      "elapsed_seconds": 0.2132,
       "model_decisions": [
         {
           "model": "menu-tfidf-v1",
           "choice": "attrition",
           "backend": "lexical",
-          "latency_ms": 0.14280015602707863,
+          "latency_ms": 0.0741998665034771,
           "input_tokens": null,
           "output_tokens": null
         }
       ],
+      "decision_attempts": 1,
       "attempted_tool_calls": 4,
       "failures": []
     },
@@ -282,20 +316,21 @@
       "mode": "single",
       "backend": "lexical",
       "attempt": 1,
-      "task_id": "1d755ca5-c653-4381-a925-5525ea8b3b97",
+      "task_id": "38a9cba4-ef87-4a31-a88c-a530a89ff1a0",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 0.6705,
+      "elapsed_seconds": 0.4141,
       "model_decisions": [
         {
           "model": "menu-tfidf-v1",
           "choice": "stop",
           "backend": "lexical",
-          "latency_ms": 0.17170002683997154,
+          "latency_ms": 0.11030002497136593,
           "input_tokens": null,
           "output_tokens": null
         }
       ],
+      "decision_attempts": 1,
       "attempted_tool_calls": 7,
       "failures": []
     },
@@ -304,16 +339,16 @@
       "mode": "single",
       "backend": "lexical",
       "attempt": 1,
-      "task_id": "5c222389-2c26-44d3-a9d0-42916bc947f1",
+      "task_id": "029dd14b-66a6-47b8-9091-ad8f5a2cf0d4",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 1.6214,
+      "elapsed_seconds": 0.6743,
       "model_decisions": [
         {
           "model": "menu-tfidf-v1",
           "choice": "stop",
           "backend": "lexical",
-          "latency_ms": 0.21949992515146732,
+          "latency_ms": 0.1355998683720827,
           "input_tokens": null,
           "output_tokens": null
         },
@@ -321,11 +356,12 @@
           "model": "menu-tfidf-v1",
           "choice": "stop",
           "backend": "lexical",
-          "latency_ms": 0.21229987032711506,
+          "latency_ms": 0.18269987776875496,
           "input_tokens": null,
           "output_tokens": null
         }
       ],
+      "decision_attempts": 2,
       "attempted_tool_calls": 12,
       "failures": []
     },
@@ -334,20 +370,21 @@
       "mode": "single",
       "backend": "lexical",
       "attempt": 2,
-      "task_id": "cdbe600b-2345-4b11-b0fe-5194d478a117",
+      "task_id": "30b3cd78-6c6a-4917-b871-0c4d3f29b05d",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 0.5313,
+      "elapsed_seconds": 0.2882,
       "model_decisions": [
         {
           "model": "menu-tfidf-v1",
           "choice": "hybrid",
           "backend": "lexical",
-          "latency_ms": 0.32240012660622597,
+          "latency_ms": 0.11879997327923775,
           "input_tokens": null,
           "output_tokens": null
         }
       ],
+      "decision_attempts": 1,
       "attempted_tool_calls": 5,
       "failures": []
     },
@@ -356,20 +393,21 @@
       "mode": "single",
       "backend": "lexical",
       "attempt": 2,
-      "task_id": "dc0ddacd-6768-4160-811c-9f65eaa5eaf5",
+      "task_id": "8753f34b-5edd-40a2-819d-daedb70c2db2",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 0.5577,
+      "elapsed_seconds": 0.3107,
       "model_decisions": [
         {
           "model": "menu-tfidf-v1",
           "choice": "hybrid",
           "backend": "lexical",
-          "latency_ms": 0.18230010755360126,
+          "latency_ms": 0.1308999489992857,
           "input_tokens": null,
           "output_tokens": null
         }
       ],
+      "decision_attempts": 1,
       "attempted_tool_calls": 5,
       "failures": []
     },
@@ -378,20 +416,21 @@
       "mode": "single",
       "backend": "lexical",
       "attempt": 2,
-      "task_id": "125bf41c-4dad-4895-b56c-7080dfd27702",
+      "task_id": "31356024-aab3-4402-ad87-55439e7c7ca6",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 0.2711,
+      "elapsed_seconds": 0.2315,
       "model_decisions": [
         {
           "model": "menu-tfidf-v1",
           "choice": "attrition",
           "backend": "lexical",
-          "latency_ms": 0.16729999333620071,
+          "latency_ms": 0.10490021668374538,
           "input_tokens": null,
           "output_tokens": null
         }
       ],
+      "decision_attempts": 1,
       "attempted_tool_calls": 4,
       "failures": []
     },
@@ -400,320 +439,331 @@
       "mode": "single",
       "backend": "lexical",
       "attempt": 2,
-      "task_id": "1185314e-d0ef-492a-bd85-ad8150f7dcb6",
+      "task_id": "55fea4be-b4b7-4b79-9df6-f6fb97e55eac",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 0.5935,
+      "elapsed_seconds": 0.4145,
       "model_decisions": [
         {
           "model": "menu-tfidf-v1",
           "choice": "stop",
+          "backend": "lexical",
+          "latency_ms": 0.09749992750585079,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "decision_attempts": 1,
+      "attempted_tool_calls": 7,
+      "failures": []
+    },
+    {
+      "case": "b02",
+      "mode": "single",
+      "backend": "lexical",
+      "attempt": 2,
+      "task_id": "19f814da-70bb-4899-ac8e-bd67acfa3429",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.7238,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "stop",
+          "backend": "lexical",
+          "latency_ms": 0.15139998868107796,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "stop",
+          "backend": "lexical",
+          "latency_ms": 0.11809985153377056,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "decision_attempts": 2,
+      "attempted_tool_calls": 12,
+      "failures": []
+    },
+    {
+      "case": "s01",
+      "mode": "multi",
+      "backend": "lexical",
+      "attempt": 1,
+      "task_id": "126ff76d-7c53-4bb2-835e-ab44c51a7241",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.3722,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "hybrid",
+          "backend": "lexical",
+          "latency_ms": 0.27860002592206,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "design",
+          "backend": "lexical",
+          "latency_ms": 0.1550000160932541,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "decision_attempts": 2,
+      "attempted_tool_calls": 6,
+      "failures": []
+    },
+    {
+      "case": "s02",
+      "mode": "multi",
+      "backend": "lexical",
+      "attempt": 1,
+      "task_id": "997fb124-f642-4394-9031-367e6dec28a2",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.3447,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "hybrid",
+          "backend": "lexical",
+          "latency_ms": 0.11999998241662979,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "outcome",
+          "backend": "lexical",
+          "latency_ms": 0.15769992023706436,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "decision_attempts": 2,
+      "attempted_tool_calls": 6,
+      "failures": []
+    },
+    {
+      "case": "s03",
+      "mode": "multi",
+      "backend": "lexical",
+      "attempt": 1,
+      "task_id": "5e07c36e-e18f-4bee-bc32-ceb01550d326",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.2198,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "attrition",
+          "backend": "lexical",
+          "latency_ms": 0.11440017260611057,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "decision_attempts": 1,
+      "attempted_tool_calls": 4,
+      "failures": []
+    },
+    {
+      "case": "b01",
+      "mode": "multi",
+      "backend": "lexical",
+      "attempt": 1,
+      "task_id": "ecf2297d-b6c5-488d-8973-bd9cdaef8e26",
+      "status": "failed",
+      "verified": false,
+      "elapsed_seconds": 0.5493,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "stop",
+          "backend": "lexical",
+          "latency_ms": 0.15480001457035542,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "abstain",
+          "backend": "lexical",
+          "latency_ms": 0.13320008292794228,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "decision_attempts": 2,
+      "attempted_tool_calls": 9,
+      "failures": []
+    },
+    {
+      "case": "b02",
+      "mode": "multi",
+      "backend": "lexical",
+      "attempt": 1,
+      "task_id": "370b3038-8f50-41bf-8f27-bb985d6f0e59",
+      "status": "failed",
+      "verified": false,
+      "elapsed_seconds": 0.891,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "stop",
+          "backend": "lexical",
+          "latency_ms": 0.13579986989498138,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "abstain",
+          "backend": "lexical",
+          "latency_ms": 0.1721000298857689,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "stop",
+          "backend": "lexical",
+          "latency_ms": 0.2194000408053398,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "abstain",
+          "backend": "lexical",
+          "latency_ms": 0.143399927765131,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "decision_attempts": 4,
+      "attempted_tool_calls": 16,
+      "failures": []
+    },
+    {
+      "case": "s01",
+      "mode": "multi",
+      "backend": "lexical",
+      "attempt": 2,
+      "task_id": "ac8cd51a-41a6-470e-a717-efca84a8c470",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.3563,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "hybrid",
+          "backend": "lexical",
+          "latency_ms": 0.14319992624223232,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "design",
+          "backend": "lexical",
+          "latency_ms": 0.13209995813667774,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "decision_attempts": 2,
+      "attempted_tool_calls": 6,
+      "failures": []
+    },
+    {
+      "case": "s02",
+      "mode": "multi",
+      "backend": "lexical",
+      "attempt": 2,
+      "task_id": "a1aeb2da-fe98-450c-b3bc-6da0f19e5614",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.3681,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "hybrid",
+          "backend": "lexical",
+          "latency_ms": 0.14130002819001675,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "outcome",
+          "backend": "lexical",
+          "latency_ms": 0.1333998516201973,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "decision_attempts": 2,
+      "attempted_tool_calls": 6,
+      "failures": []
+    },
+    {
+      "case": "s03",
+      "mode": "multi",
+      "backend": "lexical",
+      "attempt": 2,
+      "task_id": "4bdc47b6-4141-48d8-8cd8-f436e6868724",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.218,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "attrition",
+          "backend": "lexical",
+          "latency_ms": 0.07449998520314693,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "decision_attempts": 1,
+      "attempted_tool_calls": 4,
+      "failures": []
+    },
+    {
+      "case": "b01",
+      "mode": "multi",
+      "backend": "lexical",
+      "attempt": 2,
+      "task_id": "61a7e0d4-88b5-43af-b293-e7cb07e290fc",
+      "status": "failed",
+      "verified": false,
+      "elapsed_seconds": 0.5538,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "stop",
+          "backend": "lexical",
+          "latency_ms": 0.16440008766949177,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "abstain",
           "backend": "lexical",
           "latency_ms": 0.16080006025731564,
           "input_tokens": null,
           "output_tokens": null
         }
       ],
-      "attempted_tool_calls": 7,
-      "failures": []
-    },
-    {
-      "case": "b02",
-      "mode": "single",
-      "backend": "lexical",
-      "attempt": 2,
-      "task_id": "68df56b2-3f32-49b9-9eff-488cf2ad692a",
-      "status": "completed",
-      "verified": true,
-      "elapsed_seconds": 0.8697,
-      "model_decisions": [
-        {
-          "model": "menu-tfidf-v1",
-          "choice": "stop",
-          "backend": "lexical",
-          "latency_ms": 0.14210003428161144,
-          "input_tokens": null,
-          "output_tokens": null
-        },
-        {
-          "model": "menu-tfidf-v1",
-          "choice": "stop",
-          "backend": "lexical",
-          "latency_ms": 0.17010001465678215,
-          "input_tokens": null,
-          "output_tokens": null
-        }
-      ],
-      "attempted_tool_calls": 12,
-      "failures": []
-    },
-    {
-      "case": "s01",
-      "mode": "multi",
-      "backend": "lexical",
-      "attempt": 1,
-      "task_id": "b5810d22-0353-487f-8efa-a67a1e7c4d54",
-      "status": "completed",
-      "verified": true,
-      "elapsed_seconds": 0.4836,
-      "model_decisions": [
-        {
-          "model": "menu-tfidf-v1",
-          "choice": "hybrid",
-          "backend": "lexical",
-          "latency_ms": 0.1735000405460596,
-          "input_tokens": null,
-          "output_tokens": null
-        },
-        {
-          "model": "menu-tfidf-v1",
-          "choice": "design",
-          "backend": "lexical",
-          "latency_ms": 0.20519993267953396,
-          "input_tokens": null,
-          "output_tokens": null
-        }
-      ],
-      "attempted_tool_calls": 6,
-      "failures": []
-    },
-    {
-      "case": "s02",
-      "mode": "multi",
-      "backend": "lexical",
-      "attempt": 1,
-      "task_id": "ab2e7339-eb54-42b3-99ab-2ab3d42ccb37",
-      "status": "completed",
-      "verified": true,
-      "elapsed_seconds": 0.4903,
-      "model_decisions": [
-        {
-          "model": "menu-tfidf-v1",
-          "choice": "hybrid",
-          "backend": "lexical",
-          "latency_ms": 0.16990001313388348,
-          "input_tokens": null,
-          "output_tokens": null
-        },
-        {
-          "model": "menu-tfidf-v1",
-          "choice": "design",
-          "backend": "lexical",
-          "latency_ms": 0.19959989003837109,
-          "input_tokens": null,
-          "output_tokens": null
-        }
-      ],
-      "attempted_tool_calls": 6,
-      "failures": []
-    },
-    {
-      "case": "s03",
-      "mode": "multi",
-      "backend": "lexical",
-      "attempt": 1,
-      "task_id": "83022030-83f8-4df4-ab28-0750da2f3291",
-      "status": "completed",
-      "verified": true,
-      "elapsed_seconds": 0.2808,
-      "model_decisions": [
-        {
-          "model": "menu-tfidf-v1",
-          "choice": "attrition",
-          "backend": "lexical",
-          "latency_ms": 0.1509001012891531,
-          "input_tokens": null,
-          "output_tokens": null
-        }
-      ],
-      "attempted_tool_calls": 4,
-      "failures": []
-    },
-    {
-      "case": "b01",
-      "mode": "multi",
-      "backend": "lexical",
-      "attempt": 1,
-      "task_id": "09eb0382-9675-4ca3-9c6a-5f062db8cb61",
-      "status": "failed",
-      "verified": false,
-      "elapsed_seconds": 0.7146,
-      "model_decisions": [
-        {
-          "model": "menu-tfidf-v1",
-          "choice": "stop",
-          "backend": "lexical",
-          "latency_ms": 0.16769999638199806,
-          "input_tokens": null,
-          "output_tokens": null
-        },
-        {
-          "model": "menu-tfidf-v1",
-          "choice": "abstain",
-          "backend": "lexical",
-          "latency_ms": 0.1572000328451395,
-          "input_tokens": null,
-          "output_tokens": null
-        }
-      ],
-      "attempted_tool_calls": 9,
-      "failures": []
-    },
-    {
-      "case": "b02",
-      "mode": "multi",
-      "backend": "lexical",
-      "attempt": 1,
-      "task_id": "33689a19-d85e-4bf8-9dc0-5cc1763f2f71",
-      "status": "failed",
-      "verified": false,
-      "elapsed_seconds": 1.0935,
-      "model_decisions": [
-        {
-          "model": "menu-tfidf-v1",
-          "choice": "stop",
-          "backend": "lexical",
-          "latency_ms": 0.1767000649124384,
-          "input_tokens": null,
-          "output_tokens": null
-        },
-        {
-          "model": "menu-tfidf-v1",
-          "choice": "abstain",
-          "backend": "lexical",
-          "latency_ms": 0.11450005695223808,
-          "input_tokens": null,
-          "output_tokens": null
-        },
-        {
-          "model": "menu-tfidf-v1",
-          "choice": "stop",
-          "backend": "lexical",
-          "latency_ms": 0.1751999370753765,
-          "input_tokens": null,
-          "output_tokens": null
-        },
-        {
-          "model": "menu-tfidf-v1",
-          "choice": "abstain",
-          "backend": "lexical",
-          "latency_ms": 0.16080006025731564,
-          "input_tokens": null,
-          "output_tokens": null
-        }
-      ],
-      "attempted_tool_calls": 16,
-      "failures": []
-    },
-    {
-      "case": "s01",
-      "mode": "multi",
-      "backend": "lexical",
-      "attempt": 2,
-      "task_id": "472ad7e3-0fcd-4944-8aae-c7307a183391",
-      "status": "completed",
-      "verified": true,
-      "elapsed_seconds": 0.5002,
-      "model_decisions": [
-        {
-          "model": "menu-tfidf-v1",
-          "choice": "hybrid",
-          "backend": "lexical",
-          "latency_ms": 0.17710006795823574,
-          "input_tokens": null,
-          "output_tokens": null
-        },
-        {
-          "model": "menu-tfidf-v1",
-          "choice": "design",
-          "backend": "lexical",
-          "latency_ms": 0.43349992483854294,
-          "input_tokens": null,
-          "output_tokens": null
-        }
-      ],
-      "attempted_tool_calls": 6,
-      "failures": []
-    },
-    {
-      "case": "s02",
-      "mode": "multi",
-      "backend": "lexical",
-      "attempt": 2,
-      "task_id": "30b7b77b-575f-466a-b1ac-500d4ebb7a62",
-      "status": "completed",
-      "verified": true,
-      "elapsed_seconds": 0.4045,
-      "model_decisions": [
-        {
-          "model": "menu-tfidf-v1",
-          "choice": "hybrid",
-          "backend": "lexical",
-          "latency_ms": 0.121300108730793,
-          "input_tokens": null,
-          "output_tokens": null
-        },
-        {
-          "model": "menu-tfidf-v1",
-          "choice": "design",
-          "backend": "lexical",
-          "latency_ms": 0.19349996000528336,
-          "input_tokens": null,
-          "output_tokens": null
-        }
-      ],
-      "attempted_tool_calls": 6,
-      "failures": []
-    },
-    {
-      "case": "s03",
-      "mode": "multi",
-      "backend": "lexical",
-      "attempt": 2,
-      "task_id": "a639766c-0c13-44da-813a-d748cd988317",
-      "status": "completed",
-      "verified": true,
-      "elapsed_seconds": 0.233,
-      "model_decisions": [
-        {
-          "model": "menu-tfidf-v1",
-          "choice": "attrition",
-          "backend": "lexical",
-          "latency_ms": 0.14830008149147034,
-          "input_tokens": null,
-          "output_tokens": null
-        }
-      ],
-      "attempted_tool_calls": 4,
-      "failures": []
-    },
-    {
-      "case": "b01",
-      "mode": "multi",
-      "backend": "lexical",
-      "attempt": 2,
-      "task_id": "1929d7a1-9409-47c6-b8d0-a7587017aa47",
-      "status": "failed",
-      "verified": false,
-      "elapsed_seconds": 0.6346,
-      "model_decisions": [
-        {
-          "model": "menu-tfidf-v1",
-          "choice": "stop",
-          "backend": "lexical",
-          "latency_ms": 0.17359992489218712,
-          "input_tokens": null,
-          "output_tokens": null
-        },
-        {
-          "model": "menu-tfidf-v1",
-          "choice": "abstain",
-          "backend": "lexical",
-          "latency_ms": 0.1150001771748066,
-          "input_tokens": null,
-          "output_tokens": null
-        }
-      ],
+      "decision_attempts": 2,
       "attempted_tool_calls": 9,
       "failures": []
     },
@@ -722,16 +772,16 @@
       "mode": "multi",
       "backend": "lexical",
       "attempt": 2,
-      "task_id": "6d5ce80e-eca5-44cb-b531-a29b497c5ee1",
+      "task_id": "c9e09baa-daf6-4e97-9d3c-2316d5548663",
       "status": "failed",
       "verified": false,
-      "elapsed_seconds": 0.9953,
+      "elapsed_seconds": 0.8894,
       "model_decisions": [
         {
           "model": "menu-tfidf-v1",
           "choice": "stop",
           "backend": "lexical",
-          "latency_ms": 0.17000013031065464,
+          "latency_ms": 0.1425999216735363,
           "input_tokens": null,
           "output_tokens": null
         },
@@ -739,7 +789,7 @@
           "model": "menu-tfidf-v1",
           "choice": "abstain",
           "backend": "lexical",
-          "latency_ms": 0.14839996583759785,
+          "latency_ms": 0.1058999914675951,
           "input_tokens": null,
           "output_tokens": null
         },
@@ -747,7 +797,7 @@
           "model": "menu-tfidf-v1",
           "choice": "stop",
           "backend": "lexical",
-          "latency_ms": 0.13399985618889332,
+          "latency_ms": 0.1967002172023058,
           "input_tokens": null,
           "output_tokens": null
         },
@@ -755,11 +805,12 @@
           "model": "menu-tfidf-v1",
           "choice": "abstain",
           "backend": "lexical",
-          "latency_ms": 0.148500083014369,
+          "latency_ms": 0.1066999975591898,
           "input_tokens": null,
           "output_tokens": null
         }
       ],
+      "decision_attempts": 4,
       "attempted_tool_calls": 16,
       "failures": []
     },
@@ -768,20 +819,21 @@
       "mode": "single",
       "backend": "transformers",
       "attempt": 1,
-      "task_id": "b6a37097-b65c-46be-a0e6-1b3a1c0a618a",
+      "task_id": "9e8c1480-f979-44b0-be9a-15555f4f66d9",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 1.4946,
+      "elapsed_seconds": 0.9692,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "hybrid",
           "backend": "transformers",
-          "latency_ms": 1066.202900139615,
+          "latency_ms": 658.2432000432163,
           "input_tokens": 100,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 1,
       "attempted_tool_calls": 5,
       "failures": []
     },
@@ -790,20 +842,21 @@
       "mode": "single",
       "backend": "transformers",
       "attempt": 1,
-      "task_id": "3b810e65-d840-4787-85b2-05d8262ef212",
+      "task_id": "5d5b5e83-5ca4-4a2a-9194-a1eff2c5cb21",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 1.0116,
+      "elapsed_seconds": 0.7575,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "hybrid",
           "backend": "transformers",
-          "latency_ms": 636.2578000407666,
+          "latency_ms": 454.7083000652492,
           "input_tokens": 101,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 1,
       "attempted_tool_calls": 5,
       "failures": []
     },
@@ -812,20 +865,21 @@
       "mode": "single",
       "backend": "transformers",
       "attempt": 1,
-      "task_id": "87a88a2c-ad6d-4820-84b5-91d9fbfd6309",
+      "task_id": "7db2b24b-778e-44f8-9056-c8407ed5bf2e",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 0.9392,
+      "elapsed_seconds": 0.7053,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "precision",
           "backend": "transformers",
-          "latency_ms": 648.0882000178099,
+          "latency_ms": 477.4962000083178,
           "input_tokens": 92,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 1,
       "attempted_tool_calls": 4,
       "failures": []
     },
@@ -834,20 +888,21 @@
       "mode": "single",
       "backend": "transformers",
       "attempt": 1,
-      "task_id": "820ccb3e-0a7f-4846-9fb1-5c61c1e21d03",
+      "task_id": "681af7b2-47df-473f-ae62-1d2eea8d5d3f",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 1.2643,
+      "elapsed_seconds": 0.9169,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "reroute",
           "backend": "transformers",
-          "latency_ms": 665.6760000623763,
+          "latency_ms": 463.00790016539395,
           "input_tokens": 118,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 1,
       "attempted_tool_calls": 7,
       "failures": []
     },
@@ -856,16 +911,16 @@
       "mode": "single",
       "backend": "transformers",
       "attempt": 1,
-      "task_id": "dc54cece-140d-479f-a1f5-e80cc3c4cc67",
+      "task_id": "217c6c3c-0800-4b6b-aa4e-932c745c28f3",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 2.6168,
+      "elapsed_seconds": 1.8097,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "reroute",
           "backend": "transformers",
-          "latency_ms": 936.3292001653463,
+          "latency_ms": 580.648300005123,
           "input_tokens": 118,
           "output_tokens": 1
         },
@@ -873,11 +928,12 @@
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "reroute",
           "backend": "transformers",
-          "latency_ms": 625.3221000079066,
+          "latency_ms": 490.82030006684363,
           "input_tokens": 117,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 2,
       "attempted_tool_calls": 12,
       "failures": []
     },
@@ -886,20 +942,21 @@
       "mode": "single",
       "backend": "transformers",
       "attempt": 2,
-      "task_id": "447fd8fe-9c77-40cc-b020-fac2eab9952c",
+      "task_id": "26c00a2d-69b7-4c4d-ac92-d8bbe610e104",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 1.0444,
+      "elapsed_seconds": 0.7631,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "hybrid",
           "backend": "transformers",
-          "latency_ms": 669.5115999318659,
+          "latency_ms": 440.2800998650491,
           "input_tokens": 100,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 1,
       "attempted_tool_calls": 5,
       "failures": []
     },
@@ -908,20 +965,21 @@
       "mode": "single",
       "backend": "transformers",
       "attempt": 2,
-      "task_id": "85fde3fb-5a41-4782-b606-1476326334d0",
+      "task_id": "20015582-6832-470e-b59b-7be737b21bec",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 0.9328,
+      "elapsed_seconds": 0.7683,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "hybrid",
           "backend": "transformers",
-          "latency_ms": 582.973700016737,
+          "latency_ms": 456.9693999364972,
           "input_tokens": 101,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 1,
       "attempted_tool_calls": 5,
       "failures": []
     },
@@ -930,20 +988,21 @@
       "mode": "single",
       "backend": "transformers",
       "attempt": 2,
-      "task_id": "fed7fd8b-35b3-47a5-a2e1-b725ba259511",
+      "task_id": "9bb2e38a-3f59-4ae9-8d34-75d64dd719c1",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 1.0685,
+      "elapsed_seconds": 0.6441,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "precision",
           "backend": "transformers",
-          "latency_ms": 770.114199956879,
+          "latency_ms": 435.2766000665724,
           "input_tokens": 92,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 1,
       "attempted_tool_calls": 4,
       "failures": []
     },
@@ -952,20 +1011,21 @@
       "mode": "single",
       "backend": "transformers",
       "attempt": 2,
-      "task_id": "1a4482e3-4df8-4671-97e2-371fd3d9a728",
+      "task_id": "3e0e1537-bb15-487c-85b9-76bf139fd389",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 1.2649,
+      "elapsed_seconds": 0.8742,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "reroute",
           "backend": "transformers",
-          "latency_ms": 733.1429000478238,
+          "latency_ms": 424.5466000866145,
           "input_tokens": 118,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 1,
       "attempted_tool_calls": 7,
       "failures": []
     },
@@ -974,16 +1034,16 @@
       "mode": "single",
       "backend": "transformers",
       "attempt": 2,
-      "task_id": "c6934fc9-b2da-4a90-b687-8fb9afcbd0bb",
+      "task_id": "5960ba3a-c7de-484a-a007-d361ef2aa378",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 1.9248,
+      "elapsed_seconds": 1.621,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "reroute",
           "backend": "transformers",
-          "latency_ms": 578.9799999911338,
+          "latency_ms": 467.72089996375144,
           "input_tokens": 118,
           "output_tokens": 1
         },
@@ -991,11 +1051,12 @@
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "reroute",
           "backend": "transformers",
-          "latency_ms": 548.0256001465023,
+          "latency_ms": 419.31629995815456,
           "input_tokens": 117,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 2,
       "attempted_tool_calls": 12,
       "failures": []
     },
@@ -1004,28 +1065,29 @@
       "mode": "multi",
       "backend": "transformers",
       "attempt": 1,
-      "task_id": "3ee9e076-7d6c-4322-9e03-b2b82742f122",
+      "task_id": "bec9f151-5e71-4c12-960e-eba63b442fa5",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 1.7087,
+      "elapsed_seconds": 1.3778,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "hybrid",
           "backend": "transformers",
-          "latency_ms": 598.5439999494702,
+          "latency_ms": 422.87459992803633,
           "input_tokens": 100,
           "output_tokens": 1
         },
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
-          "choice": "design",
+          "choice": "population",
           "backend": "transformers",
-          "latency_ms": 661.8245001882315,
+          "latency_ms": 523.3754999935627,
           "input_tokens": 169,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 2,
       "attempted_tool_calls": 6,
       "failures": []
     },
@@ -1034,16 +1096,16 @@
       "mode": "multi",
       "backend": "transformers",
       "attempt": 1,
-      "task_id": "7eeb2dbe-0860-47d6-ae1c-cd86a53acb42",
+      "task_id": "79b30a0c-2b69-41f8-8c9f-577d187e32e7",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 2.007,
+      "elapsed_seconds": 1.3771,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "hybrid",
           "backend": "transformers",
-          "latency_ms": 638.1556999403983,
+          "latency_ms": 494.01060002855957,
           "input_tokens": 101,
           "output_tokens": 1
         },
@@ -1051,11 +1113,12 @@
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "design",
           "backend": "transformers",
-          "latency_ms": 734.4370000064373,
+          "latency_ms": 501.7071000766009,
           "input_tokens": 170,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 2,
       "attempted_tool_calls": 6,
       "failures": []
     },
@@ -1064,20 +1127,21 @@
       "mode": "multi",
       "backend": "transformers",
       "attempt": 1,
-      "task_id": "c31949cf-c108-472c-a938-d1b9d0f0c19b",
+      "task_id": "1e2c98b9-ca47-4c14-8733-c6926312c9e8",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 0.923,
+      "elapsed_seconds": 0.6721,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "precision",
           "backend": "transformers",
-          "latency_ms": 639.5385998766869,
+          "latency_ms": 426.75109999254346,
           "input_tokens": 92,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 1,
       "attempted_tool_calls": 4,
       "failures": []
     },
@@ -1086,16 +1150,16 @@
       "mode": "multi",
       "backend": "transformers",
       "attempt": 1,
-      "task_id": "3d496d3d-75ee-48ea-82bd-ec6b31626d0e",
+      "task_id": "44e2ada3-3e45-4741-a2c3-780801ea476a",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 2.2089,
+      "elapsed_seconds": 1.581,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "reroute",
           "backend": "transformers",
-          "latency_ms": 591.1620000842959,
+          "latency_ms": 504.72039985470474,
           "input_tokens": 119,
           "output_tokens": 1
         },
@@ -1103,11 +1167,12 @@
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "retain",
           "backend": "transformers",
-          "latency_ms": 824.9909000005573,
+          "latency_ms": 466.59029996953905,
           "input_tokens": 117,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 2,
       "attempted_tool_calls": 9,
       "failures": []
     },
@@ -1116,16 +1181,16 @@
       "mode": "multi",
       "backend": "transformers",
       "attempt": 1,
-      "task_id": "6db64cd5-4b82-419a-a549-ffff47cd48ed",
+      "task_id": "34b1be87-2950-4b2f-b8e3-1b2f8694f723",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 3.7483,
+      "elapsed_seconds": 2.6974,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "reroute",
           "backend": "transformers",
-          "latency_ms": 632.3138999287039,
+          "latency_ms": 466.44759993068874,
           "input_tokens": 119,
           "output_tokens": 1
         },
@@ -1133,7 +1198,7 @@
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "retain",
           "backend": "transformers",
-          "latency_ms": 657.2324999142438,
+          "latency_ms": 525.8808000944555,
           "input_tokens": 117,
           "output_tokens": 1
         },
@@ -1141,7 +1206,7 @@
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "reroute",
           "backend": "transformers",
-          "latency_ms": 693.6981999315321,
+          "latency_ms": 827.698600012809,
           "input_tokens": 118,
           "output_tokens": 1
         },
@@ -1149,11 +1214,12 @@
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "retain",
           "backend": "transformers",
-          "latency_ms": 724.932000041008,
+          "latency_ms": 496.1019998881966,
           "input_tokens": 118,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 4,
       "attempted_tool_calls": 16,
       "failures": []
     },
@@ -1162,28 +1228,29 @@
       "mode": "multi",
       "backend": "transformers",
       "attempt": 2,
-      "task_id": "cc017984-f4e8-45a2-9f9b-2de60b22cfb9",
+      "task_id": "2079378b-f489-405d-9ecc-a6a066861897",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 1.671,
+      "elapsed_seconds": 1.3459,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "hybrid",
           "backend": "transformers",
-          "latency_ms": 626.3954001478851,
+          "latency_ms": 474.45850004442036,
           "input_tokens": 100,
           "output_tokens": 1
         },
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
-          "choice": "design",
+          "choice": "population",
           "backend": "transformers",
-          "latency_ms": 615.8278998918831,
+          "latency_ms": 499.61649999022484,
           "input_tokens": 169,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 2,
       "attempted_tool_calls": 6,
       "failures": []
     },
@@ -1192,16 +1259,16 @@
       "mode": "multi",
       "backend": "transformers",
       "attempt": 2,
-      "task_id": "843738df-1694-468f-864e-a25e2abd2988",
+      "task_id": "5af3c5d9-24d0-4b22-9f7f-e61bb495d426",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 1.6151,
+      "elapsed_seconds": 1.2206,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "hybrid",
           "backend": "transformers",
-          "latency_ms": 608.3178999833763,
+          "latency_ms": 441.37839996255934,
           "input_tokens": 101,
           "output_tokens": 1
         },
@@ -1209,11 +1276,12 @@
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "design",
           "backend": "transformers",
-          "latency_ms": 589.8051999974996,
+          "latency_ms": 404.25979997962713,
           "input_tokens": 170,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 2,
       "attempted_tool_calls": 6,
       "failures": []
     },
@@ -1222,20 +1290,21 @@
       "mode": "multi",
       "backend": "transformers",
       "attempt": 2,
-      "task_id": "9c36f0e4-6637-4dd8-b63d-52e5757fb2a0",
+      "task_id": "47e899bf-7d0b-4a65-95d7-248b83f209ae",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 0.8818,
+      "elapsed_seconds": 0.6233,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "precision",
           "backend": "transformers",
-          "latency_ms": 632.0281999651343,
+          "latency_ms": 416.93269996903837,
           "input_tokens": 92,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 1,
       "attempted_tool_calls": 4,
       "failures": []
     },
@@ -1244,16 +1313,16 @@
       "mode": "multi",
       "backend": "transformers",
       "attempt": 2,
-      "task_id": "5afa1d08-bbf3-4298-8124-a32ecf84acee",
+      "task_id": "4460dc23-254e-467e-bb41-20895aac5543",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 2.4687,
+      "elapsed_seconds": 1.3563,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "reroute",
           "backend": "transformers",
-          "latency_ms": 636.436500120908,
+          "latency_ms": 388.17579997703433,
           "input_tokens": 119,
           "output_tokens": 1
         },
@@ -1261,11 +1330,12 @@
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "retain",
           "backend": "transformers",
-          "latency_ms": 1124.182099942118,
+          "latency_ms": 431.6763000097126,
           "input_tokens": 117,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 2,
       "attempted_tool_calls": 9,
       "failures": []
     },
@@ -1274,16 +1344,16 @@
       "mode": "multi",
       "backend": "transformers",
       "attempt": 2,
-      "task_id": "b7b95caa-ae2d-430a-82e3-c495cb4b1e8f",
+      "task_id": "981d9476-8fc2-4103-9203-79daf44d3767",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 4.0315,
+      "elapsed_seconds": 2.4752,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "reroute",
           "backend": "transformers",
-          "latency_ms": 841.6865000035614,
+          "latency_ms": 429.23939996398985,
           "input_tokens": 119,
           "output_tokens": 1
         },
@@ -1291,7 +1361,7 @@
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "retain",
           "backend": "transformers",
-          "latency_ms": 623.0340998154134,
+          "latency_ms": 792.4979999661446,
           "input_tokens": 117,
           "output_tokens": 1
         },
@@ -1299,7 +1369,7 @@
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "reroute",
           "backend": "transformers",
-          "latency_ms": 618.2559998705983,
+          "latency_ms": 491.01509992033243,
           "input_tokens": 118,
           "output_tokens": 1
         },
@@ -1307,11 +1377,12 @@
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "retain",
           "backend": "transformers",
-          "latency_ms": 692.2392998822033,
+          "latency_ms": 390.1047999970615,
           "input_tokens": 118,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 4,
       "attempted_tool_calls": 16,
       "failures": []
     },
@@ -1320,20 +1391,21 @@
       "mode": "single",
       "backend": "routed",
       "attempt": 1,
-      "task_id": "32e58aba-1eb6-468c-8e01-da579472da72",
+      "task_id": "cb7b555b-c20a-4b9b-a481-9ffc5cf5c3c9",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 0.4493,
+      "elapsed_seconds": 0.3402,
       "model_decisions": [
         {
           "model": "menu-tfidf-v1",
           "choice": "hybrid",
           "backend": "lexical",
-          "latency_ms": 0.5384001415222883,
+          "latency_ms": 0.3147998359054327,
           "input_tokens": null,
           "output_tokens": null
         }
       ],
+      "decision_attempts": 1,
       "attempted_tool_calls": 5,
       "failures": []
     },
@@ -1342,20 +1414,21 @@
       "mode": "single",
       "backend": "routed",
       "attempt": 1,
-      "task_id": "11ff72c9-cd5b-4d03-9ece-f0bfce3d421d",
+      "task_id": "0b221926-e064-45a3-a966-1893d9da615f",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 1.0728,
+      "elapsed_seconds": 0.7014,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "hybrid",
           "backend": "transformers",
-          "latency_ms": 675.4109000321478,
+          "latency_ms": 389.65729996562004,
           "input_tokens": 101,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 1,
       "attempted_tool_calls": 5,
       "failures": []
     },
@@ -1364,20 +1437,21 @@
       "mode": "single",
       "backend": "routed",
       "attempt": 1,
-      "task_id": "2f83952f-9c90-4854-a46f-9e00b9b2c405",
+      "task_id": "59e15a0d-7e66-431a-9a0e-c3e825860a77",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 0.9844,
+      "elapsed_seconds": 0.6087,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "precision",
           "backend": "transformers",
-          "latency_ms": 722.495200112462,
+          "latency_ms": 375.1668001059443,
           "input_tokens": 92,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 1,
       "attempted_tool_calls": 4,
       "failures": []
     },
@@ -1386,20 +1460,21 @@
       "mode": "single",
       "backend": "routed",
       "attempt": 1,
-      "task_id": "5e06cd43-844c-4272-8ceb-1ec3ebebd8df",
+      "task_id": "f19e692f-5721-4637-9c96-6b14404e0523",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 1.4873,
+      "elapsed_seconds": 0.8785,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "reroute",
           "backend": "transformers",
-          "latency_ms": 888.1842999253422,
+          "latency_ms": 419.98020000755787,
           "input_tokens": 118,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 1,
       "attempted_tool_calls": 7,
       "failures": []
     },
@@ -1408,16 +1483,16 @@
       "mode": "single",
       "backend": "routed",
       "attempt": 1,
-      "task_id": "8c66192c-879b-419b-a626-dafa0eac9dad",
+      "task_id": "f0dd4442-8cff-493c-b1ea-3377e72b5dbf",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 2.2481,
+      "elapsed_seconds": 1.6062,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "reroute",
           "backend": "transformers",
-          "latency_ms": 698.3072001021355,
+          "latency_ms": 431.1591999139637,
           "input_tokens": 118,
           "output_tokens": 1
         },
@@ -1425,11 +1500,12 @@
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "reroute",
           "backend": "transformers",
-          "latency_ms": 609.6502000000328,
+          "latency_ms": 448.3573001343757,
           "input_tokens": 117,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 2,
       "attempted_tool_calls": 12,
       "failures": []
     },
@@ -1438,20 +1514,21 @@
       "mode": "single",
       "backend": "routed",
       "attempt": 2,
-      "task_id": "fae38ab8-f2e3-452b-9f08-88b33b7aa369",
+      "task_id": "b72bf695-3d47-408d-be6a-f3077eb670b5",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 0.4243,
+      "elapsed_seconds": 0.3146,
       "model_decisions": [
         {
           "model": "menu-tfidf-v1",
           "choice": "hybrid",
           "backend": "lexical",
-          "latency_ms": 0.16249995678663254,
+          "latency_ms": 0.1501999795436859,
           "input_tokens": null,
           "output_tokens": null
         }
       ],
+      "decision_attempts": 1,
       "attempted_tool_calls": 5,
       "failures": []
     },
@@ -1460,20 +1537,21 @@
       "mode": "single",
       "backend": "routed",
       "attempt": 2,
-      "task_id": "25a7b46a-0642-4b39-ba79-c4c8e23063f8",
+      "task_id": "11fb19d5-f56f-473a-8d1f-536752e2d05b",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 1.3004,
+      "elapsed_seconds": 0.6937,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "hybrid",
           "backend": "transformers",
-          "latency_ms": 832.4656002223492,
+          "latency_ms": 394.74979997612536,
           "input_tokens": 101,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 1,
       "attempted_tool_calls": 5,
       "failures": []
     },
@@ -1482,20 +1560,21 @@
       "mode": "single",
       "backend": "routed",
       "attempt": 2,
-      "task_id": "d95d0627-b76d-45d9-b06f-93b06a28da44",
+      "task_id": "51e5cf04-accd-42ee-b882-a4c5eb9f1980",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 0.8217,
+      "elapsed_seconds": 0.5876,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "precision",
           "backend": "transformers",
-          "latency_ms": 574.431800050661,
+          "latency_ms": 381.97099999524653,
           "input_tokens": 92,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 1,
       "attempted_tool_calls": 4,
       "failures": []
     },
@@ -1504,20 +1583,21 @@
       "mode": "single",
       "backend": "routed",
       "attempt": 2,
-      "task_id": "a87b41fe-16ce-4a1e-b6b6-1f7b3ab9ec43",
+      "task_id": "3ad5d5a3-77de-4303-908d-51dfcb78bd57",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 1.1042,
+      "elapsed_seconds": 0.8476,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "reroute",
           "backend": "transformers",
-          "latency_ms": 607.3659001849592,
+          "latency_ms": 443.50749999284744,
           "input_tokens": 118,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 1,
       "attempted_tool_calls": 7,
       "failures": []
     },
@@ -1526,16 +1606,16 @@
       "mode": "single",
       "backend": "routed",
       "attempt": 2,
-      "task_id": "81245ed0-c401-462c-9581-acd595d7985d",
+      "task_id": "05ffe139-bd09-4a32-b669-f46999c4c20b",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 2.136,
+      "elapsed_seconds": 1.5083,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "reroute",
           "backend": "transformers",
-          "latency_ms": 728.1333000864834,
+          "latency_ms": 411.5208999719471,
           "input_tokens": 118,
           "output_tokens": 1
         },
@@ -1543,11 +1623,12 @@
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "reroute",
           "backend": "transformers",
-          "latency_ms": 589.3625000026077,
+          "latency_ms": 407.01969992369413,
           "input_tokens": 117,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 2,
       "attempted_tool_calls": 12,
       "failures": []
     },
@@ -1556,28 +1637,29 @@
       "mode": "multi",
       "backend": "routed",
       "attempt": 1,
-      "task_id": "67ca1472-f8b4-4e07-8d50-ca163151e038",
+      "task_id": "d7ee06ec-ba4c-4516-b2e7-4a5ffe890462",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 1.3184,
+      "elapsed_seconds": 0.813,
       "model_decisions": [
         {
           "model": "menu-tfidf-v1",
           "choice": "hybrid",
           "backend": "lexical",
-          "latency_ms": 0.20830007269978523,
+          "latency_ms": 0.1726001501083374,
           "input_tokens": null,
           "output_tokens": null
         },
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
-          "choice": "design",
+          "choice": "population",
           "backend": "transformers",
-          "latency_ms": 634.0795999858528,
+          "latency_ms": 396.23189996927977,
           "input_tokens": 169,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 2,
       "attempted_tool_calls": 6,
       "failures": []
     },
@@ -1586,16 +1668,16 @@
       "mode": "multi",
       "backend": "routed",
       "attempt": 1,
-      "task_id": "5c84d758-f765-4511-9041-9260c0d4ff06",
+      "task_id": "7e458491-a5d3-499b-a56e-8db73b9c949a",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 2.3774,
+      "elapsed_seconds": 1.1629,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "hybrid",
           "backend": "transformers",
-          "latency_ms": 722.5635000504553,
+          "latency_ms": 435.1356001570821,
           "input_tokens": 101,
           "output_tokens": 1
         },
@@ -1603,11 +1685,12 @@
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "design",
           "backend": "transformers",
-          "latency_ms": 1153.2687998842448,
+          "latency_ms": 366.9336000457406,
           "input_tokens": 170,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 2,
       "attempted_tool_calls": 6,
       "failures": []
     },
@@ -1616,20 +1699,21 @@
       "mode": "multi",
       "backend": "routed",
       "attempt": 1,
-      "task_id": "15973957-be77-482f-b792-eeb72baa9cc2",
+      "task_id": "3d9eeda7-0394-4c28-94f7-2c37cf4340e9",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 1.0445,
+      "elapsed_seconds": 0.5947,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "precision",
           "backend": "transformers",
-          "latency_ms": 749.8293998651206,
+          "latency_ms": 351.1808000039309,
           "input_tokens": 92,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 1,
       "attempted_tool_calls": 4,
       "failures": []
     },
@@ -1638,16 +1722,16 @@
       "mode": "multi",
       "backend": "routed",
       "attempt": 1,
-      "task_id": "a02b3439-24cb-48c7-999e-3325dcb5464c",
+      "task_id": "c406011e-fc43-4c85-885b-eb68ed18c27e",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 3.0242,
+      "elapsed_seconds": 1.3351,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "reroute",
           "backend": "transformers",
-          "latency_ms": 834.8592999391258,
+          "latency_ms": 369.9743999168277,
           "input_tokens": 119,
           "output_tokens": 1
         },
@@ -1655,11 +1739,12 @@
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "retain",
           "backend": "transformers",
-          "latency_ms": 1125.0836998224258,
+          "latency_ms": 402.836199849844,
           "input_tokens": 117,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 2,
       "attempted_tool_calls": 9,
       "failures": []
     },
@@ -1668,16 +1753,16 @@
       "mode": "multi",
       "backend": "routed",
       "attempt": 1,
-      "task_id": "589dcbe4-7176-42e8-86bc-e2985cdb21a2",
+      "task_id": "760b7234-da47-4fe4-b6da-ab8344ea0d9c",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 6.2345,
+      "elapsed_seconds": 2.4827,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "reroute",
           "backend": "transformers",
-          "latency_ms": 1036.6094999480993,
+          "latency_ms": 410.58739996515214,
           "input_tokens": 119,
           "output_tokens": 1
         },
@@ -1685,7 +1770,7 @@
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "retain",
           "backend": "transformers",
-          "latency_ms": 921.9810999929905,
+          "latency_ms": 783.993300050497,
           "input_tokens": 117,
           "output_tokens": 1
         },
@@ -1693,7 +1778,7 @@
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "reroute",
           "backend": "transformers",
-          "latency_ms": 877.2285999730229,
+          "latency_ms": 457.33639993704855,
           "input_tokens": 118,
           "output_tokens": 1
         },
@@ -1701,11 +1786,12 @@
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "retain",
           "backend": "transformers",
-          "latency_ms": 1054.2532000690699,
+          "latency_ms": 420.1670999173075,
           "input_tokens": 118,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 4,
       "attempted_tool_calls": 16,
       "failures": []
     },
@@ -1714,28 +1800,29 @@
       "mode": "multi",
       "backend": "routed",
       "attempt": 2,
-      "task_id": "6b49186c-49c8-40ad-b59d-1f048457ca1b",
+      "task_id": "3f250603-e660-4d95-b71b-f9e0ceaecb30",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 2.7201,
+      "elapsed_seconds": 0.8385,
       "model_decisions": [
         {
           "model": "menu-tfidf-v1",
           "choice": "hybrid",
           "backend": "lexical",
-          "latency_ms": 0.20910007879137993,
+          "latency_ms": 0.1379000023007393,
           "input_tokens": null,
           "output_tokens": null
         },
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
-          "choice": "design",
+          "choice": "population",
           "backend": "transformers",
-          "latency_ms": 1259.236800018698,
+          "latency_ms": 474.02140009216964,
           "input_tokens": 169,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 2,
       "attempted_tool_calls": 6,
       "failures": []
     },
@@ -1744,16 +1831,16 @@
       "mode": "multi",
       "backend": "routed",
       "attempt": 2,
-      "task_id": "12f205e6-4967-4173-a433-36109bf8fe1e",
+      "task_id": "10b37440-ec12-4986-82a5-c6fdabd5653e",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 3.321,
+      "elapsed_seconds": 1.1664,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "hybrid",
           "backend": "transformers",
-          "latency_ms": 997.2825997974724,
+          "latency_ms": 388.29419994726777,
           "input_tokens": 101,
           "output_tokens": 1
         },
@@ -1761,11 +1848,12 @@
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "design",
           "backend": "transformers",
-          "latency_ms": 933.5856998804957,
+          "latency_ms": 415.74229998514056,
           "input_tokens": 170,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 2,
       "attempted_tool_calls": 6,
       "failures": []
     },
@@ -1774,20 +1862,21 @@
       "mode": "multi",
       "backend": "routed",
       "attempt": 2,
-      "task_id": "a063cf59-2a69-4e97-b1f8-47b0b71297f0",
+      "task_id": "0d62f27d-d152-4f9b-8f85-c237ebb5767b",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 1.6919,
+      "elapsed_seconds": 0.6005,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "precision",
           "backend": "transformers",
-          "latency_ms": 971.6262998990715,
+          "latency_ms": 397.73409999907017,
           "input_tokens": 92,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 1,
       "attempted_tool_calls": 4,
       "failures": []
     },
@@ -1796,16 +1885,16 @@
       "mode": "multi",
       "backend": "routed",
       "attempt": 2,
-      "task_id": "c4996c8a-c9c9-4220-9fdf-c0e7b5300209",
+      "task_id": "6c5ce2c3-2193-4e54-b3f0-2d0f55039a7b",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 5.3502,
+      "elapsed_seconds": 1.3862,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "reroute",
           "backend": "transformers",
-          "latency_ms": 1284.3300998210907,
+          "latency_ms": 413.99020003154874,
           "input_tokens": 119,
           "output_tokens": 1
         },
@@ -1813,11 +1902,12 @@
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "retain",
           "backend": "transformers",
-          "latency_ms": 1258.9253999758512,
+          "latency_ms": 443.65169992670417,
           "input_tokens": 117,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 2,
       "attempted_tool_calls": 9,
       "failures": []
     },
@@ -1826,16 +1916,16 @@
       "mode": "multi",
       "backend": "routed",
       "attempt": 2,
-      "task_id": "a6f75ef1-558f-4ec4-928b-f60148f83a3a",
+      "task_id": "ef6d09c1-d383-479c-9d3f-115a1532a7f4",
       "status": "completed",
       "verified": true,
-      "elapsed_seconds": 7.1421,
+      "elapsed_seconds": 2.5393,
       "model_decisions": [
         {
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "reroute",
           "backend": "transformers",
-          "latency_ms": 1283.506500069052,
+          "latency_ms": 439.5598000846803,
           "input_tokens": 119,
           "output_tokens": 1
         },
@@ -1843,7 +1933,7 @@
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "retain",
           "backend": "transformers",
-          "latency_ms": 1093.4278999920934,
+          "latency_ms": 539.490700000897,
           "input_tokens": 117,
           "output_tokens": 1
         },
@@ -1851,7 +1941,7 @@
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "reroute",
           "backend": "transformers",
-          "latency_ms": 1225.5458999425173,
+          "latency_ms": 784.508700016886,
           "input_tokens": 118,
           "output_tokens": 1
         },
@@ -1859,11 +1949,12 @@
           "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
           "choice": "retain",
           "backend": "transformers",
-          "latency_ms": 1027.8042000718415,
+          "latency_ms": 419.2756998818368,
           "input_tokens": 118,
           "output_tokens": 1
         }
       ],
+      "decision_attempts": 4,
       "attempted_tool_calls": 16,
       "failures": []
     }

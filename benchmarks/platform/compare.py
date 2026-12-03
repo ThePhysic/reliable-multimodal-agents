@@ -43,10 +43,9 @@ def run(args):
                         break
                 elapsed = time.perf_counter() - start
                 row = engine.get(ws, tid)
-                decisions = [
-                    o["output"] for o in row["operations"] if o["tool"] == "model.choose" and o["output"]
-                ]
-                last = row["operations"][-1]
+                calls = [o for o in row["operations"] if o["tool"] == "model.choose"]
+                decisions = [op["output"] for op in calls if op["output"]]
+                last = next(op for op in row["operations"] if op["step_id"] == plan.steps[-1].id)
                 results.append(
                     {
                         "case": task["id"],
@@ -55,9 +54,10 @@ def run(args):
                         "attempt": repetition + 1,
                         "task_id": tid,
                         "status": row["status"],
-                        "verified": bool((last["output"] or {}).get("verified")),
+                        "verified": row["status"] == "completed" and (last["output"] or {}).get("verified") is True,
                         "elapsed_seconds": round(elapsed, 4),
                         "model_decisions": decisions,
+                        "decision_attempts": sum(op["attempts"] for op in calls),
                         "attempted_tool_calls": sum(o["attempts"] for o in row["operations"]),
                         "failures": [
                             {"step": o["step_id"], "error": o["error"]}
@@ -70,6 +70,10 @@ def run(args):
 
     def group(backend, mode):
         g = [r for r in results if r["backend"] == backend and r["mode"] == mode]
+        decisions = [d for r in g for d in r["model_decisions"]]
+        unmetered = sum(d["input_tokens"] is None and d["backend"] != "lexical" for d in decisions)
+        attempts = sum(r["decision_attempts"] for r in g)
+        known_tokens = sum(d["input_tokens"] or 0 for d in decisions)
         return {
             "mode": mode,
             "backend": backend,
@@ -77,8 +81,11 @@ def run(args):
             "verified": sum(r["verified"] for r in g),
             "median_seconds": round(statistics.median(r["elapsed_seconds"] for r in g), 4),
             "tool_calls": sum(r["attempted_tool_calls"] for r in g),
-            "model_calls": sum(len(r["model_decisions"]) for r in g),
-            "input_tokens": sum(d["input_tokens"] or 0 for r in g for d in r["model_decisions"]),
+            "model_calls": attempts,
+            "completed_decisions": len(decisions),
+            "input_tokens": known_tokens if unmetered == 0 and attempts == len(decisions) else None,
+            "known_input_tokens": known_tokens,
+            "unmetered_completed_decisions": unmetered,
         }
 
     report = {

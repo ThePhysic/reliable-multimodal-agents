@@ -20,7 +20,9 @@ def metrics(engine, request: Request):
         ).fetchall()
         models = db.execute("""SELECT output->>'backend' AS backend,count(*) AS calls,
                 sum((output->>'latency_ms')::float)/1000 AS seconds,
-                sum(coalesce((output->>'input_tokens')::int,0)) AS tokens
+                sum(coalesce((output->>'input_tokens')::numeric,0)) AS tokens,
+                count(*) FILTER (WHERE output->>'input_tokens' IS NULL
+                                 AND output->>'backend' <> 'lexical') AS unmetered
                 FROM p8_operation WHERE tool='model.choose' AND status='completed'
                 GROUP BY output->>'backend'""").fetchall()
     result = [
@@ -32,6 +34,7 @@ def metrics(engine, request: Request):
     for name, field in [
         ("p8_model_calls", "calls"),
         ("p8_model_input_tokens", "tokens"),
+        ("p8_model_unmetered_calls", "unmetered"),
         ("p8_model_seconds", "seconds"),
     ]:
         result.append(f"# TYPE {name} gauge")
