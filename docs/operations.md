@@ -7,8 +7,8 @@ The following commands target a disposable single-node kind cluster. Use Docker 
 .\.work\bin\kind.exe create cluster --name p8 --kubeconfig .work/kubeconfig --wait 180s
 kubectl --kubeconfig .work/kubeconfig create namespace p8
 py -3.12 scripts/bootstrap-secret.py --kubeconfig .work/kubeconfig
-docker build --provenance=false -t p8-platform:0.1.0 .
-.\.work\bin\kind.exe load docker-image p8-platform:0.1.0 --name p8
+docker build --provenance=false -t p8-platform:0.1.1 .
+.\.work\bin\kind.exe load docker-image p8-platform:0.1.1 --name p8
 .\.work\bin\helm.exe upgrade --install p8 deployment/helm/p8 --kubeconfig .work/kubeconfig -n p8 --wait --timeout 6m
 kubectl --kubeconfig .work/kubeconfig -n p8 port-forward service/p8-api 8080:8080
 ```
@@ -20,8 +20,8 @@ On Linux, use the same kind, kubectl and Helm arguments with the corresponding L
 The default chart selects a local TF-IDF capability ranker. For transformer inference build the model image below. An existing pinned Hugging Face snapshot can be mounted read-only at `/model` with `P8_MODEL_PATH=/model`; the server verifies the file digests. Without a mount, the server downloads the specified Qwen revision into its writable cache. Use the GPU flag where the Docker NVIDIA runtime is installed. The same server runs on CPU with a longer startup time.
 
 ```powershell
-docker build -f deployment/models/Dockerfile -t p8-qwen:0.1.0 .
-docker run -d --name p8-qwen --network kind --gpus all --cap-drop ALL --security-opt no-new-privileges --read-only --tmpfs /tmp:rw,size=2g -p 127.0.0.1:18680:8000 p8-qwen:0.1.0
+docker build -f deployment/models/Dockerfile -t p8-qwen:0.1.1 .
+docker run -d --name p8-qwen --network kind --gpus all --cap-drop ALL --security-opt no-new-privileges --read-only --tmpfs /tmp:rw,size=2g -p 127.0.0.1:18680:8000 p8-qwen:0.1.1
 curl.exe http://127.0.0.1:18680/ready
 $modelAddress = docker inspect --format '{{.NetworkSettings.Networks.kind.IPAddress}}' p8-qwen
 .\.work\bin\helm.exe upgrade p8 deployment/helm/p8 --kubeconfig .work/kubeconfig -n p8 --reuse-values --set model.backend=transformers --set-string "model.url=http://${modelAddress}:8000" --set-string model.id=Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775 --wait

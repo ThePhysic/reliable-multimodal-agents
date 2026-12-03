@@ -1,4 +1,4 @@
-image: p8-platform:0.1.0
+image: p8-platform:0.1.1
 pullPolicy: IfNotPresent
 secretName: p8-credentials
 databaseImage: postgres:17-alpine
