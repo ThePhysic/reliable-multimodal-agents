@@ -78,6 +78,8 @@ class Tool:
     effect: str = "read"
     version: str = "1"
     reconcile: Callable[[Context, Any], Any | None] | None = None
+    # Missing top-level fields with these historical meanings may be restored on a read retry.
+    legacy_read_defaults: tuple[tuple[str, str | int | None], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -188,6 +190,14 @@ class Registry:
         for model in (tool.input_model, tool.output_model):
             if not issubclass(model, BaseModel):
                 raise TypeError("a Pydantic schema is required")
+        if tool.legacy_read_defaults:
+            if tool.effect not in {"pure", "read"}:
+                raise ValueError("argument compatibility is limited to read-only tools")
+            properties = tool.input_model.model_json_schema(mode="validation").get("properties", {})
+            for key, default in tool.legacy_read_defaults:
+                field = properties.get(key, {})
+                if "default" not in field or encoded(field["default"]) != encoded(default):
+                    raise ValueError("historical argument default differs from the tool contract")
         self._tools[tool.name] = tool
 
     def permits(self, tool, actor, permissions, role_steps=1):

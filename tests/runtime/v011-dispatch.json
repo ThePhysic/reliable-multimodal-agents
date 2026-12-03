@@ -1,0 +1,1191 @@
+{
+  "source": "4a775c99d40e2861ddb044f8eb6302c9986beae1",
+  "tasks": [
+    {
+      "case": "original-4",
+      "outputs": {
+        "retrieve": {
+          "limit": 5,
+          "version": "abaa50a2c1068be9eb6fdb56bafb12a8dd4e26f96a3fe865df1a48dff79b1a7c",
+          "question": "Which studies report blood pressure?",
+          "snapshot": null,
+          "strategy": "hybrid",
+          "documents": [
+            {
+              "id": "NCT01206062",
+              "url": "https://clinicaltrials.gov/study/NCT01206062",
+              "date": "2021-01-08",
+              "kind": "registration",
+              "study": "SPRINT",
+              "title": "Systolic Blood Pressure Intervention Trial",
+              "rights": "Selected factual registration fields from ClinicalTrials.gov. https://clinicaltrials.gov/terms-conditions",
+              "sample": 9361,
+              "status": "COMPLETED",
+              "excerpt": "9361",
+              "section": "protocolSection.designModule.enrollmentInfo.count",
+              "registry": "NCT01206062",
+              "conditions": [
+                "Hypertension"
+              ],
+              "start_date": "2010-10",
+              "raw_fields_sha256": "1bbdfe1a162d31ca7352112bc3bf29188a5225e96b85de52db2e723fab4f5e80"
+            },
+            {
+              "id": "PMID:26551272",
+              "doi": "10.1056/nejmoa1511939",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/26551272/",
+              "date": "2015-11-09",
+              "kind": "publication",
+              "study": "SPRINT",
+              "title": "A Randomized Trial of Intensive versus Standard Blood-Pressure Control.",
+              "design": "Randomized parallel-group trial",
+              "rights": "Bibliographic metadata, original factual annotations and a short evidence excerpt. Publisher retains rights.",
+              "sample": 9361,
+              "authors": "SPRINT Research Group, Wright JT, Williamson JD, Whelton PK, Snyder JK, Sink KM, Rocco MV, Reboussin DM, Rahman M, Oparil S, Lewis CE, Kimmel PL, Johnson KC, Goff DC, Fine LJ, Cutler JA, Cushman WC, Cheung AK, Ambrosius WT.",
+              "excerpt": "hazard ratio with intensive treatment, 0.75; 95% confidence interval [CI], 0.64 to 0.89",
+              "outcome": "Composite cardiovascular events including heart failure",
+              "section": "Abstract / Results",
+              "registry": "NCT01206062",
+              "follow_up": "3.26 years (median)",
+              "comparator": "Systolic target below 140 mm Hg",
+              "population": "Adults at elevated cardiovascular risk without diabetes",
+              "intervention": "Systolic target below 120 mm Hg",
+              "abstract_sha256": "a44886b96297d80d60b2c93282b0d4c1a2f056dd64151d351fa9664f7b00018e",
+              "publication_notices": [
+                {
+                  "pmid": "29262284",
+                  "type": "Erratum in"
+                }
+              ]
+            },
+            {
+              "id": "PMID:20228401",
+              "doi": "10.1056/nejmoa1001286",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/20228401/",
+              "date": "2010-03-14",
+              "kind": "publication",
+              "study": "ACCORD BP",
+              "title": "Effects of intensive blood-pressure control in type 2 diabetes mellitus.",
+              "design": "Randomized comparison within a factorial trial",
+              "rights": "Bibliographic metadata, original factual annotations and a short evidence excerpt. Publisher retains rights.",
+              "sample": 4733,
+              "authors": "ACCORD Study Group, Cushman WC, Evans GW, Byington RP, Goff DC, Grimm RH, Cutler JA, Simons-Morton DG, Basile JN, Corson MA, Probstfield JL, Katz L, Peterson KA, Friedewald WT, Buse JB, Bigger JT, Gerstein HC, Ismail-Beigi F.",
+              "excerpt": "hazard ratio with intensive therapy, 0.88; 95% confidence interval [CI], 0.73 to 1.06",
+              "outcome": "Nonfatal myocardial infarction, nonfatal stroke or cardiovascular death",
+              "section": "Abstract / Results",
+              "registry": "NCT00000620",
+              "follow_up": "4.7 years (mean)",
+              "comparator": "Systolic target below 140 mm Hg",
+              "population": "Adults with type 2 diabetes and elevated cardiovascular risk",
+              "intervention": "Systolic target below 120 mm Hg",
+              "abstract_sha256": "e846a9c77aeee05696ce81f853537180ddca6f0255a0adc8edae0cd7942e8942",
+              "publication_notices": []
+            },
+            {
+              "id": "PMID:27195814",
+              "doi": "10.1001/jama.2016.7050",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/27195814/",
+              "date": "2016-06-01",
+              "kind": "publication",
+              "study": "SPRINT age 75 and older",
+              "title": "Intensive vs Standard Blood Pressure Control and Cardiovascular Disease Outcomes in Adults Aged \u226575 Years: A Randomized Clinical Trial.",
+              "design": "Prespecified age subgroup of SPRINT",
+              "rights": "Bibliographic metadata, original factual annotations and a short evidence excerpt. Publisher retains rights.",
+              "sample": 2636,
+              "authors": "Williamson JD, Supiano MA, Applegate WB, Berlowitz DR, Campbell RC, Chertow GM, Fine LJ, Haley WE, Hawfield AT, Ix JH, Kitzman DW, Kostis JB, Krousel-Wood MA, Launer LJ, Oparil S, Rodriguez CJ, Roumie CL, Shorr RI, Sink KM, Wadley VG, Whelton PK, Whittle J, Woolard NF, Wright JT, Pajewski NM, SPRINT Research Group.",
+              "excerpt": "hazard ratio [HR], 0.66 [95% CI, 0.51-0.85]",
+              "outcome": "Composite cardiovascular events including heart failure",
+              "section": "Abstract / Results",
+              "registry": "NCT01206062",
+              "follow_up": "3.14 years (median)",
+              "comparator": "Systolic target below 140 mm Hg",
+              "population": "Adults aged 75 years and older without diabetes",
+              "intervention": "Systolic target below 120 mm Hg",
+              "abstract_sha256": "f9976abc460fde1175391b455fad8fb4225774c71072003925d078615894f947",
+              "publication_notices": []
+            },
+            {
+              "id": "NCT00000620",
+              "url": "https://clinicaltrials.gov/study/NCT00000620",
+              "date": "2016-11-22",
+              "kind": "registration",
+              "study": "ACCORD",
+              "title": "Action to Control Cardiovascular Risk in Diabetes (ACCORD)",
+              "rights": "Selected factual registration fields from ClinicalTrials.gov. https://clinicaltrials.gov/terms-conditions",
+              "sample": 10251,
+              "status": "COMPLETED",
+              "excerpt": "10251",
+              "section": "protocolSection.designModule.enrollmentInfo.count",
+              "registry": "NCT00000620",
+              "conditions": [
+                "Atherosclerosis",
+                "Cardiovascular Diseases",
+                "Hypercholesterolemia",
+                "Hypertension",
+                "Diabetes Mellitus, Type 2",
+                "Diabetes Mellitus",
+                "Coronary Disease"
+              ],
+              "start_date": "1999-09",
+              "raw_fields_sha256": "a60b6e206cf352d121cb37144339455a2a4fe64796d34a5f8fe0e363d8fe19e5"
+            }
+          ],
+          "retrieved_at": "2026-12-03T04:19:13.109098+00:00"
+        },
+        "extract": {
+          "claims": [
+            {
+              "id": "NCT01206062:primary",
+              "text": "SPRINT lists 9361 participants in the full registry record.",
+              "outcome": null,
+              "passage": "9361",
+              "section": "protocolSection.designModule.enrollmentInfo.count",
+              "population": null,
+              "quantities": {
+                "value": 9361,
+                "measure": "registered enrollment"
+              },
+              "document_id": "NCT01206062"
+            },
+            {
+              "id": "PMID:26551272:primary",
+              "text": "SPRINT reported a primary-outcome hazard ratio of 0.75 (95% CI 0.64\u20130.89) for intensive versus standard targeting.",
+              "outcome": "Composite cardiovascular events including heart failure",
+              "passage": "hazard ratio with intensive treatment, 0.75; 95% confidence interval [CI], 0.64 to 0.89",
+              "section": "Abstract / Results",
+              "population": "Adults at elevated cardiovascular risk without diabetes",
+              "quantities": {
+                "lower": 0.64,
+                "upper": 0.89,
+                "value": 0.75,
+                "measure": "hazard ratio"
+              },
+              "document_id": "PMID:26551272"
+            },
+            {
+              "id": "PMID:20228401:primary",
+              "text": "ACCORD BP reported a primary-outcome hazard ratio of 0.88 (95% CI 0.73\u20131.06) for intensive versus standard targeting.",
+              "outcome": "Nonfatal myocardial infarction, nonfatal stroke or cardiovascular death",
+              "passage": "hazard ratio with intensive therapy, 0.88; 95% confidence interval [CI], 0.73 to 1.06",
+              "section": "Abstract / Results",
+              "population": "Adults with type 2 diabetes and elevated cardiovascular risk",
+              "quantities": {
+                "lower": 0.73,
+                "upper": 1.06,
+                "value": 0.88,
+                "measure": "hazard ratio"
+              },
+              "document_id": "PMID:20228401"
+            },
+            {
+              "id": "PMID:27195814:primary",
+              "text": "SPRINT age 75 and older reported a primary-outcome hazard ratio of 0.66 (95% CI 0.51\u20130.85) for intensive versus standard targeting.",
+              "outcome": "Composite cardiovascular events including heart failure",
+              "passage": "hazard ratio [HR], 0.66 [95% CI, 0.51-0.85]",
+              "section": "Abstract / Results",
+              "population": "Adults aged 75 years and older without diabetes",
+              "quantities": {
+                "lower": 0.51,
+                "upper": 0.85,
+                "value": 0.66,
+                "measure": "hazard ratio"
+              },
+              "document_id": "PMID:27195814"
+            },
+            {
+              "id": "NCT00000620:primary",
+              "text": "ACCORD lists 10251 participants in the full registry record.",
+              "outcome": null,
+              "passage": "10251",
+              "section": "protocolSection.designModule.enrollmentInfo.count",
+              "population": null,
+              "quantities": {
+                "value": 10251,
+                "measure": "registered enrollment"
+              },
+              "document_id": "NCT00000620"
+            }
+          ],
+          "context": "SPRINT / registry enrollment; SPRINT / Composite cardiovascular events including heart failure; ACCORD BP / Nonfatal myocardial infarction, nonfatal stroke or cardiovascular death; SPRINT age 75 and older / Composite cardiovascular events including heart failure; ACCORD / registry enrollment"
+        },
+        "synthesis": {
+          "artifact": {
+            "type": "research",
+            "focus": "population",
+            "limit": 5,
+            "claims": [
+              {
+                "id": "NCT01206062:primary",
+                "text": "SPRINT lists 9361 participants in the full registry record.",
+                "outcome": null,
+                "passage": "9361",
+                "section": "protocolSection.designModule.enrollmentInfo.count",
+                "population": null,
+                "quantities": {
+                  "value": 9361,
+                  "measure": "registered enrollment"
+                },
+                "document_id": "NCT01206062"
+              },
+              {
+                "id": "PMID:26551272:primary",
+                "text": "SPRINT reported a primary-outcome hazard ratio of 0.75 (95% CI 0.64\u20130.89) for intensive versus standard targeting.",
+                "outcome": "Composite cardiovascular events including heart failure",
+                "passage": "hazard ratio with intensive treatment, 0.75; 95% confidence interval [CI], 0.64 to 0.89",
+                "section": "Abstract / Results",
+                "population": "Adults at elevated cardiovascular risk without diabetes",
+                "quantities": {
+                  "lower": 0.64,
+                  "upper": 0.89,
+                  "value": 0.75,
+                  "measure": "hazard ratio"
+                },
+                "document_id": "PMID:26551272"
+              },
+              {
+                "id": "PMID:20228401:primary",
+                "text": "ACCORD BP reported a primary-outcome hazard ratio of 0.88 (95% CI 0.73\u20131.06) for intensive versus standard targeting.",
+                "outcome": "Nonfatal myocardial infarction, nonfatal stroke or cardiovascular death",
+                "passage": "hazard ratio with intensive therapy, 0.88; 95% confidence interval [CI], 0.73 to 1.06",
+                "section": "Abstract / Results",
+                "population": "Adults with type 2 diabetes and elevated cardiovascular risk",
+                "quantities": {
+                  "lower": 0.73,
+                  "upper": 1.06,
+                  "value": 0.88,
+                  "measure": "hazard ratio"
+                },
+                "document_id": "PMID:20228401"
+              },
+              {
+                "id": "PMID:27195814:primary",
+                "text": "SPRINT age 75 and older reported a primary-outcome hazard ratio of 0.66 (95% CI 0.51\u20130.85) for intensive versus standard targeting.",
+                "outcome": "Composite cardiovascular events including heart failure",
+                "passage": "hazard ratio [HR], 0.66 [95% CI, 0.51-0.85]",
+                "section": "Abstract / Results",
+                "population": "Adults aged 75 years and older without diabetes",
+                "quantities": {
+                  "lower": 0.51,
+                  "upper": 0.85,
+                  "value": 0.66,
+                  "measure": "hazard ratio"
+                },
+                "document_id": "PMID:27195814"
+              },
+              {
+                "id": "NCT00000620:primary",
+                "text": "ACCORD lists 10251 participants in the full registry record.",
+                "outcome": null,
+                "passage": "10251",
+                "section": "protocolSection.designModule.enrollmentInfo.count",
+                "population": null,
+                "quantities": {
+                  "value": 10251,
+                  "measure": "registered enrollment"
+                },
+                "document_id": "NCT00000620"
+              }
+            ],
+            "schema": 1,
+            "finding": "source_evidence",
+            "reviews": [],
+            "studies": [
+              {
+                "id": "NCT01206062",
+                "kind": "registration",
+                "study": "SPRINT",
+                "design": null,
+                "sample": 9361,
+                "outcome": null,
+                "section": "protocolSection.designModule.enrollmentInfo.count",
+                "follow_up": null,
+                "comparator": null,
+                "population": null,
+                "intervention": null
+              },
+              {
+                "id": "PMID:26551272",
+                "kind": "publication",
+                "study": "SPRINT",
+                "design": "Randomized parallel-group trial",
+                "sample": 9361,
+                "outcome": "Composite cardiovascular events including heart failure",
+                "section": "Abstract / Results",
+                "follow_up": "3.26 years (median)",
+                "comparator": "Systolic target below 140 mm Hg",
+                "population": "Adults at elevated cardiovascular risk without diabetes",
+                "intervention": "Systolic target below 120 mm Hg"
+              },
+              {
+                "id": "PMID:20228401",
+                "kind": "publication",
+                "study": "ACCORD BP",
+                "design": "Randomized comparison within a factorial trial",
+                "sample": 4733,
+                "outcome": "Nonfatal myocardial infarction, nonfatal stroke or cardiovascular death",
+                "section": "Abstract / Results",
+                "follow_up": "4.7 years (mean)",
+                "comparator": "Systolic target below 140 mm Hg",
+                "population": "Adults with type 2 diabetes and elevated cardiovascular risk",
+                "intervention": "Systolic target below 120 mm Hg"
+              },
+              {
+                "id": "PMID:27195814",
+                "kind": "publication",
+                "study": "SPRINT age 75 and older",
+                "design": "Prespecified age subgroup of SPRINT",
+                "sample": 2636,
+                "outcome": "Composite cardiovascular events including heart failure",
+                "section": "Abstract / Results",
+                "follow_up": "3.14 years (median)",
+                "comparator": "Systolic target below 140 mm Hg",
+                "population": "Adults aged 75 years and older without diabetes",
+                "intervention": "Systolic target below 120 mm Hg"
+              },
+              {
+                "id": "NCT00000620",
+                "kind": "registration",
+                "study": "ACCORD",
+                "design": null,
+                "sample": 10251,
+                "outcome": null,
+                "section": "protocolSection.designModule.enrollmentInfo.count",
+                "follow_up": null,
+                "comparator": null,
+                "population": null,
+                "intervention": null
+              }
+            ],
+            "question": "Which studies report blood pressure?",
+            "strategy": "hybrid",
+            "documents": [
+              {
+                "id": "NCT01206062",
+                "url": "https://clinicaltrials.gov/study/NCT01206062",
+                "date": "2021-01-08",
+                "kind": "registration",
+                "study": "SPRINT",
+                "title": "Systolic Blood Pressure Intervention Trial",
+                "rights": "Selected factual registration fields from ClinicalTrials.gov. https://clinicaltrials.gov/terms-conditions",
+                "sample": 9361,
+                "status": "COMPLETED",
+                "excerpt": "9361",
+                "section": "protocolSection.designModule.enrollmentInfo.count",
+                "registry": "NCT01206062",
+                "conditions": [
+                  "Hypertension"
+                ],
+                "start_date": "2010-10",
+                "raw_fields_sha256": "1bbdfe1a162d31ca7352112bc3bf29188a5225e96b85de52db2e723fab4f5e80"
+              },
+              {
+                "id": "PMID:26551272",
+                "doi": "10.1056/nejmoa1511939",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/26551272/",
+                "date": "2015-11-09",
+                "kind": "publication",
+                "study": "SPRINT",
+                "title": "A Randomized Trial of Intensive versus Standard Blood-Pressure Control.",
+                "design": "Randomized parallel-group trial",
+                "rights": "Bibliographic metadata, original factual annotations and a short evidence excerpt. Publisher retains rights.",
+                "sample": 9361,
+                "authors": "SPRINT Research Group, Wright JT, Williamson JD, Whelton PK, Snyder JK, Sink KM, Rocco MV, Reboussin DM, Rahman M, Oparil S, Lewis CE, Kimmel PL, Johnson KC, Goff DC, Fine LJ, Cutler JA, Cushman WC, Cheung AK, Ambrosius WT.",
+                "excerpt": "hazard ratio with intensive treatment, 0.75; 95% confidence interval [CI], 0.64 to 0.89",
+                "outcome": "Composite cardiovascular events including heart failure",
+                "section": "Abstract / Results",
+                "registry": "NCT01206062",
+                "follow_up": "3.26 years (median)",
+                "comparator": "Systolic target below 140 mm Hg",
+                "population": "Adults at elevated cardiovascular risk without diabetes",
+                "intervention": "Systolic target below 120 mm Hg",
+                "abstract_sha256": "a44886b96297d80d60b2c93282b0d4c1a2f056dd64151d351fa9664f7b00018e",
+                "publication_notices": [
+                  {
+                    "pmid": "29262284",
+                    "type": "Erratum in"
+                  }
+                ]
+              },
+              {
+                "id": "PMID:20228401",
+                "doi": "10.1056/nejmoa1001286",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/20228401/",
+                "date": "2010-03-14",
+                "kind": "publication",
+                "study": "ACCORD BP",
+                "title": "Effects of intensive blood-pressure control in type 2 diabetes mellitus.",
+                "design": "Randomized comparison within a factorial trial",
+                "rights": "Bibliographic metadata, original factual annotations and a short evidence excerpt. Publisher retains rights.",
+                "sample": 4733,
+                "authors": "ACCORD Study Group, Cushman WC, Evans GW, Byington RP, Goff DC, Grimm RH, Cutler JA, Simons-Morton DG, Basile JN, Corson MA, Probstfield JL, Katz L, Peterson KA, Friedewald WT, Buse JB, Bigger JT, Gerstein HC, Ismail-Beigi F.",
+                "excerpt": "hazard ratio with intensive therapy, 0.88; 95% confidence interval [CI], 0.73 to 1.06",
+                "outcome": "Nonfatal myocardial infarction, nonfatal stroke or cardiovascular death",
+                "section": "Abstract / Results",
+                "registry": "NCT00000620",
+                "follow_up": "4.7 years (mean)",
+                "comparator": "Systolic target below 140 mm Hg",
+                "population": "Adults with type 2 diabetes and elevated cardiovascular risk",
+                "intervention": "Systolic target below 120 mm Hg",
+                "abstract_sha256": "e846a9c77aeee05696ce81f853537180ddca6f0255a0adc8edae0cd7942e8942",
+                "publication_notices": []
+              },
+              {
+                "id": "PMID:27195814",
+                "doi": "10.1001/jama.2016.7050",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/27195814/",
+                "date": "2016-06-01",
+                "kind": "publication",
+                "study": "SPRINT age 75 and older",
+                "title": "Intensive vs Standard Blood Pressure Control and Cardiovascular Disease Outcomes in Adults Aged \u226575 Years: A Randomized Clinical Trial.",
+                "design": "Prespecified age subgroup of SPRINT",
+                "rights": "Bibliographic metadata, original factual annotations and a short evidence excerpt. Publisher retains rights.",
+                "sample": 2636,
+                "authors": "Williamson JD, Supiano MA, Applegate WB, Berlowitz DR, Campbell RC, Chertow GM, Fine LJ, Haley WE, Hawfield AT, Ix JH, Kitzman DW, Kostis JB, Krousel-Wood MA, Launer LJ, Oparil S, Rodriguez CJ, Roumie CL, Shorr RI, Sink KM, Wadley VG, Whelton PK, Whittle J, Woolard NF, Wright JT, Pajewski NM, SPRINT Research Group.",
+                "excerpt": "hazard ratio [HR], 0.66 [95% CI, 0.51-0.85]",
+                "outcome": "Composite cardiovascular events including heart failure",
+                "section": "Abstract / Results",
+                "registry": "NCT01206062",
+                "follow_up": "3.14 years (median)",
+                "comparator": "Systolic target below 140 mm Hg",
+                "population": "Adults aged 75 years and older without diabetes",
+                "intervention": "Systolic target below 120 mm Hg",
+                "abstract_sha256": "f9976abc460fde1175391b455fad8fb4225774c71072003925d078615894f947",
+                "publication_notices": []
+              },
+              {
+                "id": "NCT00000620",
+                "url": "https://clinicaltrials.gov/study/NCT00000620",
+                "date": "2016-11-22",
+                "kind": "registration",
+                "study": "ACCORD",
+                "title": "Action to Control Cardiovascular Risk in Diabetes (ACCORD)",
+                "rights": "Selected factual registration fields from ClinicalTrials.gov. https://clinicaltrials.gov/terms-conditions",
+                "sample": 10251,
+                "status": "COMPLETED",
+                "excerpt": "10251",
+                "section": "protocolSection.designModule.enrollmentInfo.count",
+                "registry": "NCT00000620",
+                "conditions": [
+                  "Atherosclerosis",
+                  "Cardiovascular Diseases",
+                  "Hypercholesterolemia",
+                  "Hypertension",
+                  "Diabetes Mellitus, Type 2",
+                  "Diabetes Mellitus",
+                  "Coronary Disease"
+                ],
+                "start_date": "1999-09",
+                "raw_fields_sha256": "a60b6e206cf352d121cb37144339455a2a4fe64796d34a5f8fe0e363d8fe19e5"
+              }
+            ],
+            "comparison": [
+              {
+                "text": "Eligibility differs across these reports. Inspect diabetes status and age before comparing groups.",
+                "dimension": "population"
+              },
+              {
+                "text": "The primary composite includes different cardiovascular events across reports. A pooled estimate requires endpoint harmonization.",
+                "dimension": "outcome"
+              },
+              {
+                "text": "The SPRINT age subgroup overlaps the parent trial. Counting both as independent would duplicate participants.",
+                "dimension": "design"
+              },
+              {
+                "text": "One or more intervals include 1 and others exclude it. This difference alone cannot establish that effects differ between populations.",
+                "dimension": "uncertainty"
+              },
+              {
+                "text": "ACCORD's registry enrollment includes participants outside the blood pressure comparison.",
+                "dimension": "design"
+              },
+              {
+                "text": "A linked publication notice is present. Review its source before reusing findings.",
+                "dimension": "design"
+              }
+            ],
+            "limitations": [
+              "This frozen collection covers three published analyses from two trial registrations.",
+              "Curated study characteristics and abstract excerpts cannot establish comprehensive evidence coverage."
+            ],
+            "corpus_version": "abaa50a2c1068be9eb6fdb56bafb12a8dd4e26f96a3fe865df1a48dff79b1a7c",
+            "source_retrieved_at": "2026-12-03T04:19:13.109098+00:00",
+            "uncovered_question_terms": [
+              "report"
+            ]
+          }
+        }
+      },
+      "intents": [
+        {
+          "step": "retrieve",
+          "fence": 1,
+          "completed": [],
+          "extra": {
+            "snapshot": null
+          },
+          "overrides": {},
+          "arguments_sha256": "9f9cc37be9873ec46ae05f35deed1d62a6578cb0fd54dab3b310fb35f934141e"
+        },
+        {
+          "step": "extract",
+          "fence": 2,
+          "completed": [
+            "retrieve"
+          ],
+          "extra": {},
+          "overrides": {},
+          "arguments_sha256": "ce036afe8c4de63b6f763a1d398e2ba988d4c62023b702a92d40fa330efe9b19"
+        },
+        {
+          "step": "synthesis",
+          "fence": 3,
+          "completed": [
+            "retrieve",
+            "extract"
+          ],
+          "extra": {},
+          "overrides": {},
+          "arguments_sha256": "117aa2eb598d3bede8bef30a498c45f71db7e4f74b344e6588c77b9b9bb1d777"
+        },
+        {
+          "step": "verify",
+          "fence": 4,
+          "completed": [
+            "retrieve",
+            "extract",
+            "synthesis"
+          ],
+          "extra": {
+            "reference": null
+          },
+          "overrides": {},
+          "arguments_sha256": "9ba517bc486149e4f34036eff8ec32ccdfaf3c51308c908aa14b5d1cdd6928c5"
+        }
+      ]
+    },
+    {
+      "case": "original-1",
+      "outputs": {
+        "cohort": {
+          "rows": [
+            {
+              "arm": "control",
+              "value": null,
+              "participant": 1
+            },
+            {
+              "arm": "control",
+              "value": 1.0461432923049026,
+              "participant": 2
+            },
+            {
+              "arm": "control",
+              "value": 0.7415884212884828,
+              "participant": 3
+            },
+            {
+              "arm": "control",
+              "value": 0.7239565416499906,
+              "participant": 4
+            },
+            {
+              "arm": "control",
+              "value": 1.6187762233340763,
+              "participant": 5
+            },
+            {
+              "arm": "control",
+              "value": -1.2055581426463289,
+              "participant": 6
+            },
+            {
+              "arm": "control",
+              "value": -0.6269554710763733,
+              "participant": 7
+            },
+            {
+              "arm": "control",
+              "value": -1.3206632116051251,
+              "participant": 8
+            },
+            {
+              "arm": "control",
+              "value": -0.10775250794802987,
+              "participant": 9
+            },
+            {
+              "arm": "control",
+              "value": 0.9987636553170226,
+              "participant": 10
+            },
+            {
+              "arm": "control",
+              "value": -0.02194788627038025,
+              "participant": 11
+            },
+            {
+              "arm": "control",
+              "value": 0.4958800664642217,
+              "participant": 12
+            },
+            {
+              "arm": "control",
+              "value": null,
+              "participant": 13
+            },
+            {
+              "arm": "control",
+              "value": 0.14706416587832766,
+              "participant": 14
+            },
+            {
+              "arm": "control",
+              "value": -0.9069432512592963,
+              "participant": 15
+            },
+            {
+              "arm": "control",
+              "value": 1.7753893872461408,
+              "participant": 16
+            },
+            {
+              "arm": "control",
+              "value": 0.8868490764587924,
+              "participant": 17
+            },
+            {
+              "arm": "control",
+              "value": 0.9493494832580337,
+              "participant": 18
+            },
+            {
+              "arm": "control",
+              "value": -0.05785496250096947,
+              "participant": 19
+            },
+            {
+              "arm": "control",
+              "value": 0.6128622742800935,
+              "participant": 20
+            },
+            {
+              "arm": "control",
+              "value": 0.6578901620545003,
+              "participant": 21
+            },
+            {
+              "arm": "control",
+              "value": -0.34440266642056316,
+              "participant": 22
+            },
+            {
+              "arm": "control",
+              "value": -0.49737203549585546,
+              "participant": 23
+            },
+            {
+              "arm": "control",
+              "value": -0.1147727834068699,
+              "participant": 24
+            },
+            {
+              "arm": "intervention",
+              "value": 0.15234637674505824,
+              "participant": 25
+            },
+            {
+              "arm": "intervention",
+              "value": 1.0514554237995708,
+              "participant": 26
+            },
+            {
+              "arm": "intervention",
+              "value": 0.11988959346660544,
+              "participant": 27
+            },
+            {
+              "arm": "intervention",
+              "value": 0.9389693148830281,
+              "participant": 28
+            },
+            {
+              "arm": "intervention",
+              "value": 1.479540371659974,
+              "participant": 29
+            },
+            {
+              "arm": "intervention",
+              "value": null,
+              "participant": 30
+            },
+            {
+              "arm": "intervention",
+              "value": 1.7313517525412896,
+              "participant": 31
+            },
+            {
+              "arm": "intervention",
+              "value": 2.121804461688138,
+              "participant": 32
+            },
+            {
+              "arm": "intervention",
+              "value": null,
+              "participant": 33
+            },
+            {
+              "arm": "intervention",
+              "value": 1.6654628406272693,
+              "participant": 34
+            },
+            {
+              "arm": "intervention",
+              "value": 1.596796447776445,
+              "participant": 35
+            },
+            {
+              "arm": "intervention",
+              "value": 2.7545390605711515,
+              "participant": 36
+            },
+            {
+              "arm": "intervention",
+              "value": null,
+              "participant": 37
+            },
+            {
+              "arm": "intervention",
+              "value": 0.5020840828512683,
+              "participant": 38
+            },
+            {
+              "arm": "intervention",
+              "value": 1.1031073051902183,
+              "participant": 39
+            },
+            {
+              "arm": "intervention",
+              "value": -0.40819511864391644,
+              "participant": 40
+            },
+            {
+              "arm": "intervention",
+              "value": -1.0531767648845436,
+              "participant": 41
+            },
+            {
+              "arm": "intervention",
+              "value": -0.3820079726267296,
+              "participant": 42
+            },
+            {
+              "arm": "intervention",
+              "value": 0.8725653501426427,
+              "participant": 43
+            },
+            {
+              "arm": "intervention",
+              "value": 0.9730533407483047,
+              "participant": 44
+            },
+            {
+              "arm": "intervention",
+              "value": -1.0363587182917429,
+              "participant": 45
+            },
+            {
+              "arm": "intervention",
+              "value": -1.383463708541837,
+              "participant": 46
+            },
+            {
+              "arm": "intervention",
+              "value": 0.1838577570894135,
+              "participant": 47
+            },
+            {
+              "arm": "intervention",
+              "value": 0.3119434839251025,
+              "participant": 48
+            }
+          ],
+          "config": {
+            "seed": 12,
+            "alpha": 0.05,
+            "dropout": 0.1,
+            "outcome": "continuous",
+            "n_per_arm": 24,
+            "difference": 0.5,
+            "replicates": 50,
+            "baseline_mean": 0.0,
+            "desired_power": 0.8,
+            "standard_deviation": 1.0
+          },
+          "dataset_sha256": "21d140e52f12c1315e35e7597fc04f92da0f4a18002023f1a416d01cc708f605"
+        },
+        "focus": {
+          "model": "menu-tfidf-v1",
+          "choice": "precision",
+          "backend": "lexical",
+          "latency_ms": 0.4360999446362257,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "analysis": {
+          "artifact": {
+            "rows": [
+              {
+                "arm": "control",
+                "value": null,
+                "participant": 1
+              },
+              {
+                "arm": "control",
+                "value": 1.0461432923049026,
+                "participant": 2
+              },
+              {
+                "arm": "control",
+                "value": 0.7415884212884828,
+                "participant": 3
+              },
+              {
+                "arm": "control",
+                "value": 0.7239565416499906,
+                "participant": 4
+              },
+              {
+                "arm": "control",
+                "value": 1.6187762233340763,
+                "participant": 5
+              },
+              {
+                "arm": "control",
+                "value": -1.2055581426463289,
+                "participant": 6
+              },
+              {
+                "arm": "control",
+                "value": -0.6269554710763733,
+                "participant": 7
+              },
+              {
+                "arm": "control",
+                "value": -1.3206632116051251,
+                "participant": 8
+              },
+              {
+                "arm": "control",
+                "value": -0.10775250794802987,
+                "participant": 9
+              },
+              {
+                "arm": "control",
+                "value": 0.9987636553170226,
+                "participant": 10
+              },
+              {
+                "arm": "control",
+                "value": -0.02194788627038025,
+                "participant": 11
+              },
+              {
+                "arm": "control",
+                "value": 0.4958800664642217,
+                "participant": 12
+              },
+              {
+                "arm": "control",
+                "value": null,
+                "participant": 13
+              },
+              {
+                "arm": "control",
+                "value": 0.14706416587832766,
+                "participant": 14
+              },
+              {
+                "arm": "control",
+                "value": -0.9069432512592963,
+                "participant": 15
+              },
+              {
+                "arm": "control",
+                "value": 1.7753893872461408,
+                "participant": 16
+              },
+              {
+                "arm": "control",
+                "value": 0.8868490764587924,
+                "participant": 17
+              },
+              {
+                "arm": "control",
+                "value": 0.9493494832580337,
+                "participant": 18
+              },
+              {
+                "arm": "control",
+                "value": -0.05785496250096947,
+                "participant": 19
+              },
+              {
+                "arm": "control",
+                "value": 0.6128622742800935,
+                "participant": 20
+              },
+              {
+                "arm": "control",
+                "value": 0.6578901620545003,
+                "participant": 21
+              },
+              {
+                "arm": "control",
+                "value": -0.34440266642056316,
+                "participant": 22
+              },
+              {
+                "arm": "control",
+                "value": -0.49737203549585546,
+                "participant": 23
+              },
+              {
+                "arm": "control",
+                "value": -0.1147727834068699,
+                "participant": 24
+              },
+              {
+                "arm": "intervention",
+                "value": 0.15234637674505824,
+                "participant": 25
+              },
+              {
+                "arm": "intervention",
+                "value": 1.0514554237995708,
+                "participant": 26
+              },
+              {
+                "arm": "intervention",
+                "value": 0.11988959346660544,
+                "participant": 27
+              },
+              {
+                "arm": "intervention",
+                "value": 0.9389693148830281,
+                "participant": 28
+              },
+              {
+                "arm": "intervention",
+                "value": 1.479540371659974,
+                "participant": 29
+              },
+              {
+                "arm": "intervention",
+                "value": null,
+                "participant": 30
+              },
+              {
+                "arm": "intervention",
+                "value": 1.7313517525412896,
+                "participant": 31
+              },
+              {
+                "arm": "intervention",
+                "value": 2.121804461688138,
+                "participant": 32
+              },
+              {
+                "arm": "intervention",
+                "value": null,
+                "participant": 33
+              },
+              {
+                "arm": "intervention",
+                "value": 1.6654628406272693,
+                "participant": 34
+              },
+              {
+                "arm": "intervention",
+                "value": 1.596796447776445,
+                "participant": 35
+              },
+              {
+                "arm": "intervention",
+                "value": 2.7545390605711515,
+                "participant": 36
+              },
+              {
+                "arm": "intervention",
+                "value": null,
+                "participant": 37
+              },
+              {
+                "arm": "intervention",
+                "value": 0.5020840828512683,
+                "participant": 38
+              },
+              {
+                "arm": "intervention",
+                "value": 1.1031073051902183,
+                "participant": 39
+              },
+              {
+                "arm": "intervention",
+                "value": -0.40819511864391644,
+                "participant": 40
+              },
+              {
+                "arm": "intervention",
+                "value": -1.0531767648845436,
+                "participant": 41
+              },
+              {
+                "arm": "intervention",
+                "value": -0.3820079726267296,
+                "participant": 42
+              },
+              {
+                "arm": "intervention",
+                "value": 0.8725653501426427,
+                "participant": 43
+              },
+              {
+                "arm": "intervention",
+                "value": 0.9730533407483047,
+                "participant": 44
+              },
+              {
+                "arm": "intervention",
+                "value": -1.0363587182917429,
+                "participant": 45
+              },
+              {
+                "arm": "intervention",
+                "value": -1.383463708541837,
+                "participant": 46
+              },
+              {
+                "arm": "intervention",
+                "value": 0.1838577570894135,
+                "participant": 47
+              },
+              {
+                "arm": "intervention",
+                "value": 0.3119434839251025,
+                "participant": 48
+              }
+            ],
+            "type": "simulation",
+            "focus": "precision",
+            "config": {
+              "seed": 12,
+              "alpha": 0.05,
+              "dropout": 0.1,
+              "outcome": "continuous",
+              "n_per_arm": 24,
+              "difference": 0.5,
+              "replicates": 50,
+              "baseline_mean": 0.0,
+              "desired_power": 0.8,
+              "standard_deviation": 1.0
+            },
+            "schema": 1,
+            "analysis": {
+              "p": 0.20651134623249978,
+              "effect": 0.38538168079386775,
+              "method": "Two-sided normal test with known common SD",
+              "interval": [
+                -0.21256344635932672,
+                0.9833268079470623
+              ],
+              "estimable": true,
+              "control_mean": 0.2477404468593088,
+              "conditional_power": 0.3742469079834823,
+              "intervention_mean": 0.6331221276531765,
+              "sample_size_status": "estimated",
+              "standardized_effect": 0.38538168079386775,
+              "sample_size_per_arm_normal_approximation": 70
+            },
+            "evaluable": {
+              "control": 22,
+              "intervention": 21
+            },
+            "diagnostic": {
+              "value": 0.2639155487670978,
+              "measure": "Monte Carlo interval width"
+            },
+            "limitations": [
+              "Equal allocation, independent observations and missing-completely-at-random dropout.",
+              "Synthetic outcomes describe the entered assumptions. Power estimates carry Monte Carlo error."
+            ],
+            "monte_carlo": {
+              "rejections": 21,
+              "replicates": 50,
+              "indeterminate": 0,
+              "mc_interval_95": [
+                0.2937500335471198,
+                0.5576655823142176
+              ],
+              "estimated_power": 0.42
+            },
+            "sensitivity": [
+              {
+                "power": 0.237603140026727,
+                "difference": 0.375
+              },
+              {
+                "power": 0.3816071238591839,
+                "difference": 0.5
+              },
+              {
+                "power": 0.5449831420671888,
+                "difference": 0.625
+              }
+            ],
+            "tool_versions": {
+              "numpy": "2.5.5",
+              "scipy": "1.18.1",
+              "protocol": "1"
+            },
+            "dataset_sha256": "21d140e52f12c1315e35e7597fc04f92da0f4a18002023f1a416d01cc708f605"
+          }
+        }
+      },
+      "intents": [
+        {
+          "step": "analysis",
+          "fence": 3,
+          "completed": [
+            "cohort",
+            "focus"
+          ],
+          "extra": {},
+          "overrides": {},
+          "arguments_sha256": "c446eefbd9aa3522179b7f9f38fcaacd3af8674450f18e7d20d49c58ec62f0df"
+        },
+        {
+          "step": "verify",
+          "fence": 4,
+          "completed": [
+            "cohort",
+            "focus",
+            "analysis"
+          ],
+          "extra": {},
+          "overrides": {
+            "focus": {
+              "model": "menu-tfidf-v1",
+              "choice": "precision",
+              "backend": "lexical",
+              "latency_ms": 0.3988000098615885,
+              "input_tokens": null,
+              "output_tokens": null
+            }
+          },
+          "arguments_sha256": "af09352aab97ee9776408f9578bb031e6196daf9c7a93e62965bf0398438b9f3"
+        }
+      ]
+    }
+  ]
+}

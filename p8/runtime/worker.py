@@ -133,12 +133,18 @@ class Runtime(TaskStore):
             if op["status"] == "started":
                 # JSONB can normalize decimal exponents when it writes the original
                 # request. Use its typed equality, which distinguishes booleans from numbers.
-                matches = db.execute("""SELECT arguments = %s AS same FROM p8_operation
-                    WHERE operation_id=%s""", (Jsonb(arguments), op["operation_id"])).fetchone()
+                # Preserve every journaled field. Only restore explicitly declared read-only
+                # defaults when the original plan also omitted the field.
+                defaults = {}
+                if tool.effect in {"pure", "read"}:
+                    defaults = {key: value for key, value in tool.legacy_read_defaults if key not in step.arguments}
+                matches = db.execute("""SELECT (%s::jsonb || arguments) = %s AS same FROM p8_operation
+                    WHERE operation_id=%s""", (Jsonb(defaults), Jsonb(arguments), op["operation_id"])).fetchone()
                 if not matches["same"]:
                     self._write_result(db, lease, step, unavailable, error="dispatch_arguments_changed")
                     return
-            db.execute("""UPDATE p8_operation SET status='started',arguments=%s,attempts=attempts+1
+            db.execute("""UPDATE p8_operation SET arguments=CASE WHEN status='started' THEN arguments ELSE %s END,
+                status='started',attempts=attempts+1
                 WHERE task_id=%s AND step_id=%s""",
                 (Jsonb(arguments), lease.task_id, step.id))
             event(db, lease.task_id, "reconciliation_started" if recovery else "dispatch_intent",

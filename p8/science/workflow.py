@@ -174,10 +174,21 @@ def register_tools(registry):
             lambda ctx, a: verify_simulation(a.artifact, a.expected.model_dump() if a.expected else None),
         ),
     ]
+    # v0.1.1 journaled the validated request before these fields existed. Current
+    # plans pin protocol 2 and include the verifier's expected request explicitly.
+    legacy_defaults = {
+        "retrieve": (("evidence_schema", 1),),
+        "extract": (("evidence_schema", 1),),
+        "synthesize": (("evidence_schema", 1),),
+        "analyze": (("protocol", "1"),),
+        "verify": (("expected", None),),
+        "verify_simulation": (("expected", None),),
+    }
     for suffix, inputs, outputs, fn in definitions:
         name = "science." + suffix
         registry.register(
-            Tool(name, inputs, outputs, fn, name, effect="read" if suffix == "discover" else "pure")
+            Tool(name, inputs, outputs, fn, name, effect="read" if suffix == "discover" else "pure",
+                 legacy_read_defaults=legacy_defaults.get(suffix, ()))
         )
 
 
