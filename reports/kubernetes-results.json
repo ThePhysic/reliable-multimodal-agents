@@ -1,8 +1,8 @@
 {
   "cluster": "v1.33.1",
-  "worker_image_id": "sha256:8d15c54a81c69fc420a764a1876c85f7657b74eba9bb0b37795ff4e52096d16b",
+  "worker_image_id": "sha256:6896316117fa898d4f378cd6f306d67da6bbc24b454df92113615bfd3d721646",
   "live_model": {
-    "task_id": "9d3c2ca7-b156-4e55-bb3c-68337fcf750b",
+    "task_id": "83c54bea-331c-4f3e-961b-eecf0c5353c5",
     "status": "completed",
     "etag": "\"d18dfbcfd5abea029f2282c09b21aa1c2de3526cdca87762ecc2de51fe522cb7\"",
     "calls": [
@@ -10,7 +10,7 @@
         "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
         "choice": "hybrid",
         "backend": "transformers",
-        "latency_ms": 268.3227570005329,
+        "latency_ms": 248.2933139999659,
         "input_tokens": 100,
         "output_tokens": 1
       }
@@ -20,26 +20,26 @@
     {
       "replicas": 1,
       "tasks": 10,
-      "elapsed_seconds": 2.2166216999758035,
-      "throughput_per_second": 4.51136971189498,
+      "elapsed_seconds": 2.5588773998897523,
+      "throughput_per_second": 3.9079637033141346,
       "statuses": {
-        "3cfbf376-57ec-4ee9-9b7d-cb1996863842": "completed",
-        "bfc805f3-6eff-46e6-bb0d-1e4584f0bb08": "completed",
-        "8d156ac9-717c-4ba2-b078-034e08980325": "completed",
-        "0b2c1baf-65c4-4389-bcb1-7492bbf84c6b": "completed",
-        "43177b22-af92-45b3-982e-4ace4432daac": "completed",
-        "4ecf1c30-9261-4636-add2-df2d3be15e59": "completed",
-        "f304a8eb-498c-43aa-92ca-de10a4c4cc7c": "completed",
-        "876512c9-39f7-4a76-b0bc-de4f5c15606a": "completed",
-        "06f25c18-e2dc-49ce-ae37-b470cfc91079": "completed",
-        "8e7d9e3c-ff6c-4ee1-8eaa-ed9877bda484": "completed"
+        "82aaae2d-fd2a-4132-9e80-bf1dfb34d21a": "completed",
+        "dcb06ad7-283e-4e41-bb33-29ec39672414": "completed",
+        "dff224fa-4596-41e2-baa8-1289dce0d5d1": "completed",
+        "2e9b2438-457d-432f-aec6-3c4fda7ee98c": "completed",
+        "56362cf9-7e12-4b6d-9e6e-5b80ff69570b": "completed",
+        "19461a30-caa0-43a8-9950-8d1b093cb128": "completed",
+        "8311e8dc-a7e9-429b-b991-3e6e5de3686e": "completed",
+        "e21354a4-71f4-4b80-a7b2-7fbff6aec283": "completed",
+        "b5362d4d-1765-4199-b830-881507b16058": "completed",
+        "910de22e-34b8-4bf9-a22b-524848acfcf6": "completed"
       },
       "worker_resources": [
         {
-          "pod": "p8-worker-78dc97f5f5-68456",
+          "pod": "p8-worker-5895767d5d-7snpv",
           "cgroups": {
-            "memory.current": "97820672",
-            "cpu.stat": "usage_usec 3364863\nuser_usec 2711919\nsystem_usec 652943\nnice_usec 0\nnr_periods 132\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0"
+            "memory.current": "97427456",
+            "cpu.stat": "usage_usec 4319434\nuser_usec 3288889\nsystem_usec 1030545\nnice_usec 0\nnr_periods 140\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0"
           }
         }
       ]
@@ -47,44 +47,44 @@
     {
       "replicas": 2,
       "tasks": 10,
-      "elapsed_seconds": 1.3393356997985393,
-      "throughput_per_second": 7.466388002279178,
+      "elapsed_seconds": 1.3523984998464584,
+      "throughput_per_second": 7.3942702547624295,
       "statuses": {
-        "498866d7-7812-41a6-82bb-4be7ba947d98": "completed",
-        "80f45fbd-b3df-4c6e-8230-3de42de043de": "completed",
-        "ad86cdac-1929-4f09-a0cc-af6fa93aa256": "completed",
-        "8716d018-a658-4c92-93aa-09c359f77c7c": "completed",
-        "6fb1a263-fc7e-42b1-aad5-3b2aa579ba7d": "completed",
-        "9a8acb1e-3c7b-452e-bf8b-206f1b97cff3": "completed",
-        "a366000b-0e2c-44a9-8932-19afb58892f2": "completed",
-        "55d033dc-d087-4f1d-b941-7c837b9fd814": "completed",
-        "eb04422d-8642-43cb-8acf-7f929e5c3c7a": "completed",
-        "c27f9cd2-ec28-49ae-bf1d-14aec8937291": "completed"
+        "d1047a49-de93-4c7f-b89a-9b7dddd19d04": "completed",
+        "a0ff833d-afdd-46fa-8ffa-53da492cc232": "completed",
+        "04689581-4c64-4486-ba74-41cb288a3e2e": "completed",
+        "ea2af45d-906c-448d-bfbf-7840950afbfd": "completed",
+        "45fc9bb4-be59-438c-a7fc-c822f6200084": "completed",
+        "e20b26b6-2d03-4adb-94cf-9bed917d529d": "completed",
+        "78b0c8e6-1eca-47a6-9bb2-40b42f0a6346": "completed",
+        "2d4ec383-1ac4-418d-bd71-ed8bea2a7598": "completed",
+        "98c3c6a7-7d72-43af-80aa-2bbd10ffba4b": "completed",
+        "1c645c86-5e15-4d8e-98bf-54329b520bf6": "completed"
       },
       "worker_resources": [
         {
-          "pod": "p8-worker-78dc97f5f5-68456",
+          "pod": "p8-worker-5895767d5d-7snpv",
           "cgroups": {
-            "memory.current": "98238464",
-            "cpu.stat": "usage_usec 4302633\nuser_usec 3440495\nsystem_usec 862138\nnice_usec 0\nnr_periods 194\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0"
+            "memory.current": "97341440",
+            "cpu.stat": "usage_usec 5110289\nuser_usec 3890650\nsystem_usec 1219639\nnice_usec 0\nnr_periods 200\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0"
           }
         },
         {
-          "pod": "p8-worker-78dc97f5f5-z5xkk",
+          "pod": "p8-worker-5895767d5d-jwhkz",
           "cgroups": {
-            "memory.current": "97501184",
-            "cpu.stat": "usage_usec 2774668\nuser_usec 2194946\nsystem_usec 579721\nnice_usec 0\nnr_periods 64\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0"
+            "memory.current": "96526336",
+            "cpu.stat": "usage_usec 3325898\nuser_usec 2794565\nsystem_usec 531332\nnice_usec 0\nnr_periods 71\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0"
           }
         }
       ]
     }
   ],
   "worker_interruption": {
-    "task_id": "ba9c1482-85eb-45fc-905d-47f852fa4528",
-    "interrupted_pod": "p8-worker-78dc97f5f5-z5xkk",
+    "task_id": "97b4acfe-5369-41b4-9f22-09c2b1172ce7",
+    "interrupted_pod": "p8-worker-5895767d5d-jwhkz",
     "before": {
       "status": "running",
-      "owner": "p8-worker-78dc97f5f5-z5xkk-5c43e8dd-983a-47dc-a5bd-53184957d5bd",
+      "owner": "p8-worker-5895767d5d-jwhkz-9d26cd2b-7fa5-4bcb-bcc4-7ff72324a130",
       "deliveries": [
         1
       ],
@@ -105,7 +105,7 @@
           "kind": "lease_acquired",
           "data": {
             "fence": 1,
-            "owner": "p8-worker-78dc97f5f5-z5xkk-5c43e8dd-983a-47dc-a5bd-53184957d5bd",
+            "owner": "p8-worker-5895767d5d-jwhkz-9d26cd2b-7fa5-4bcb-bcc4-7ff72324a130",
             "recovered": false
           }
         },
@@ -114,7 +114,7 @@
           "data": {
             "step": "deliver",
             "fence": 1,
-            "operation_id": "9df5c68f-affc-5ea8-b4e2-f2e7b03ef0c0"
+            "operation_id": "4042e05f-10a6-5e85-9e4a-1e7401c0d30b"
           }
         }
       ]
@@ -142,7 +142,7 @@
           "kind": "lease_acquired",
           "data": {
             "fence": 1,
-            "owner": "p8-worker-78dc97f5f5-z5xkk-5c43e8dd-983a-47dc-a5bd-53184957d5bd",
+            "owner": "p8-worker-5895767d5d-jwhkz-9d26cd2b-7fa5-4bcb-bcc4-7ff72324a130",
             "recovered": false
           }
         },
@@ -151,14 +151,14 @@
           "data": {
             "step": "deliver",
             "fence": 1,
-            "operation_id": "9df5c68f-affc-5ea8-b4e2-f2e7b03ef0c0"
+            "operation_id": "4042e05f-10a6-5e85-9e4a-1e7401c0d30b"
           }
         },
         {
           "kind": "lease_acquired",
           "data": {
             "fence": 2,
-            "owner": "p8-worker-78dc97f5f5-68456-5d9a1e31-7797-4c0a-b4f0-7062102408bf",
+            "owner": "p8-worker-5895767d5d-7snpv-42658d8a-2dcf-4911-afbd-f334512f57a9",
             "recovered": true
           }
         },
@@ -167,7 +167,7 @@
           "data": {
             "step": "deliver",
             "fence": 2,
-            "operation_id": "9df5c68f-affc-5ea8-b4e2-f2e7b03ef0c0"
+            "operation_id": "4042e05f-10a6-5e85-9e4a-1e7401c0d30b"
           }
         },
         {
@@ -189,7 +189,7 @@
           "kind": "lease_acquired",
           "data": {
             "fence": 3,
-            "owner": "p8-worker-78dc97f5f5-68456-5d9a1e31-7797-4c0a-b4f0-7062102408bf",
+            "owner": "p8-worker-5895767d5d-7snpv-42658d8a-2dcf-4911-afbd-f334512f57a9",
             "recovered": false
           }
         },
@@ -198,7 +198,7 @@
           "data": {
             "step": "verify",
             "fence": 3,
-            "operation_id": "9d81cc3f-3d7f-5f85-a7fd-e311831dd64a"
+            "operation_id": "bd9e71b4-3eca-5e3f-afda-89ff028b8729"
           }
         },
         {
@@ -225,16 +225,16 @@
         }
       ]
     },
-    "seconds_until_verified": 13.686713500181213
+    "seconds_until_verified": 15.443604300031438
   },
   "memory_limit": {
-    "pod": "p8-limit-91d3148aeb17",
+    "pod": "p8-limit-5ead64b24f7d",
     "limit": "24Mi",
     "reason": "OOMKilled",
     "exit_code": 137
   },
   "model_outage": {
-    "task": "e8563b63-5ff3-41ba-8ce6-198ffbf10378",
+    "task": "4e03f44d-9cd6-4581-afe1-b2edd91875f1",
     "status": "failed",
     "errors": [
       "InferenceUnavailable"
@@ -244,8 +244,8 @@
   "database_outage_readiness": 503,
   "workers_unready_during_database_outage": true,
   "rollback_and_storage_recovery": {
-    "revision_restored": "14",
-    "original_task": "9d3c2ca7-b156-4e55-bb3c-68337fcf750b",
+    "revision_restored": "17",
+    "original_task": "83c54bea-331c-4f3e-961b-eecf0c5353c5",
     "export_digest_preserved": true
   }
 }
