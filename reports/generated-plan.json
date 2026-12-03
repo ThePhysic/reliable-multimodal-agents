@@ -1,0 +1,37 @@
+{
+  "planner_version": 1,
+  "objective": "Inspect the gallery and library for the red crate",
+  "scenario": "detour",
+  "step_budget": 14,
+  "timeout_seconds": 120,
+  "attempt_budget": 2,
+  "proposals": [
+    {
+      "model": "smollm2-360m-q8",
+      "backend": "chat",
+      "request_sha256": "0988bebaca012a7981499780150831d58001f104aa7ba55c013c60c40338070f",
+      "finish_reason": "stop",
+      "prompt_tokens": 239,
+      "completion_tokens": 111,
+      "latency_ms": 8500.0,
+      "raw": "{\n  \"stages\": [\n    [\"navigate gallery\", \"recover gallery\"],\n    [\"observe gallery\", \"perceive gallery\"],\n    [\"navigate library\", \"recover library\"],\n    [\"observe library\", \"perceive library\"],\n    [\"navigate gallery\", \"recover gallery\"],\n    [\"navigate library\", \"recover library\"],\n    [\"observe gallery\", \"perceive gallery\"],\n    [\"navigate gallery\", \"recover gallery\"]\n  ],\n  \"verifier\": \"embodied.verify\"\n}",
+      "truncated": false,
+      "response_sha256": "e982dbba331cfceb6bf259d7967bf65117eef4ebed110a888a6723c5268aef8f",
+      "rejection": "Duplicate, out-of-scope or unauthorized operation"
+    },
+    {
+      "model": "smollm2-360m-q8",
+      "backend": "chat",
+      "request_sha256": "cfcb5ebb97ad494a767eaffeb05b261137b721acde5480ec9af6767aefbf10df",
+      "finish_reason": "stop",
+      "prompt_tokens": 294,
+      "completion_tokens": 71,
+      "latency_ms": 4281.0,
+      "raw": "{\n  \"stages\": [\n    [\"navigate gallery\"],\n    [\"recover gallery\"],\n    [\"observe gallery\"],\n    [\"navigate library\"],\n    [\"recover library\"],\n    [\"observe library\"],\n    [\"perceive gallery\"],\n    [\"navigate library\"]\n  ],\n  \"verifier\": \"embodied.verify\"\n}",
+      "truncated": false,
+      "response_sha256": "40cd1637919059b44710225919938cae5d4f0456512fa117481fddd0923faf90",
+      "rejection": "Duplicate, out-of-scope or unauthorized operation"
+    }
+  ],
+  "status": "rejected"
+}

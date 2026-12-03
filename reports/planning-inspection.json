@@ -1,0 +1,263 @@
+{
+  "planner_version": 1,
+  "objective": "Inspect the gallery for the red crate",
+  "scenario": "detour",
+  "step_budget": 14,
+  "timeout_seconds": 120,
+  "attempt_budget": 2,
+  "proposals": [
+    {
+      "model": "smollm2-360m-q8",
+      "backend": "chat",
+      "request_sha256": "a0cbc966885d6ab0aa27320220bf17e6bb8a616ad37892d8d6dd258e83a9b976",
+      "finish_reason": "stop",
+      "prompt_tokens": 214,
+      "completion_tokens": 47,
+      "latency_ms": 5422.0,
+      "raw": "{\n  \"stages\": [\n    [\"navigate gallery\"],\n    [\"recover gallery\"],\n    [\"observe gallery\"],\n    [\"perceive gallery\"]\n  ],\n  \"verifier\": \"embodied.verify\"\n}",
+      "truncated": false,
+      "response_sha256": "d29f6aadd392131fd14dc57c208b391be7c7af4fbb872cc40da7b907caa2e353"
+    }
+  ],
+  "task_id": "b39a848c-6869-4a21-bd01-b02a1b5699bf",
+  "status": "accepted",
+  "executable_plan": {
+    "mode": "hybrid",
+    "steps": [
+      {
+        "actor": "agent",
+        "arguments": {
+          "objective": "Inspect the gallery for the red crate",
+          "parameters": {
+            "scenario": "detour"
+          }
+        },
+        "depends_on": [],
+        "id": "intent",
+        "tool": "embodied.plan"
+      },
+      {
+        "actor": "agent",
+        "arguments": {
+          "destination": "gallery",
+          "previous": {
+            "events": [],
+            "halted": false,
+            "obstacles": [],
+            "path": [
+              "dock"
+            ],
+            "position": "dock",
+            "time_ms": 0
+          },
+          "scenario": "detour"
+        },
+        "depends_on": [
+          "intent"
+        ],
+        "id": "navigate_gallery",
+        "tool": "embodied.navigate"
+      },
+      {
+        "actor": "agent",
+        "arguments": {
+          "decision": "reroute",
+          "navigation": {
+            "$ref": "navigate_gallery"
+          },
+          "scenario": "detour"
+        },
+        "depends_on": [
+          "navigate_gallery"
+        ],
+        "id": "recover_gallery",
+        "tool": "embodied.recover"
+      },
+      {
+        "actor": "agent",
+        "arguments": {
+          "navigation": {
+            "$ref": "recover_gallery"
+          },
+          "scenario": "detour"
+        },
+        "depends_on": [
+          "recover_gallery"
+        ],
+        "id": "observe_gallery",
+        "tool": "embodied.observe"
+      },
+      {
+        "actor": "agent",
+        "arguments": {
+          "observation": {
+            "$ref": "observe_gallery"
+          },
+          "target": "red crate"
+        },
+        "depends_on": [
+          "observe_gallery"
+        ],
+        "id": "perceive_gallery",
+        "tool": "embodied.perceive"
+      },
+      {
+        "actor": "agent",
+        "arguments": {
+          "intent": {
+            "$ref": "intent"
+          },
+          "legs": [
+            {
+              "navigation": {
+                "$ref": "recover_gallery"
+              },
+              "observation": {
+                "$ref": "observe_gallery"
+              },
+              "reading": {
+                "$ref": "perceive_gallery"
+              }
+            }
+          ]
+        },
+        "depends_on": [
+          "intent",
+          "perceive_gallery",
+          "recover_gallery",
+          "observe_gallery"
+        ],
+        "id": "verify",
+        "tool": "embodied.verify"
+      }
+    ],
+    "verifier": "embodied.verify"
+  },
+  "execution": {
+    "status": "completed",
+    "operations": [
+      {
+        "step_id": "intent",
+        "operation_id": "cfdc6e13-aced-5835-b55f-f18b640cfbf2",
+        "status": "completed",
+        "tool": "embodied.plan",
+        "attempts": 1
+      },
+      {
+        "step_id": "navigate_gallery",
+        "operation_id": "41721be1-5771-5322-b559-ca7416c2b851",
+        "status": "completed",
+        "tool": "embodied.navigate",
+        "attempts": 1
+      },
+      {
+        "step_id": "recover_gallery",
+        "operation_id": "5d212164-0c78-50a8-9e8a-2152cb5fbf83",
+        "status": "completed",
+        "tool": "embodied.recover",
+        "attempts": 1
+      },
+      {
+        "step_id": "observe_gallery",
+        "operation_id": "f5c468d6-b1dd-531b-850f-c53c1004ae1f",
+        "status": "completed",
+        "tool": "embodied.observe",
+        "attempts": 1
+      },
+      {
+        "step_id": "perceive_gallery",
+        "operation_id": "54cbf6de-ce47-533b-a82f-531117140665",
+        "status": "completed",
+        "tool": "embodied.perceive",
+        "attempts": 1
+      },
+      {
+        "step_id": "verify",
+        "operation_id": "c79688d7-7f1b-52b8-972c-9de6e44f2e3b",
+        "status": "completed",
+        "tool": "embodied.verify",
+        "attempts": 1
+      }
+    ],
+    "verification": {
+      "artifact": {
+        "path": [
+          "dock",
+          "hall",
+          "library",
+          "studio",
+          "gallery"
+        ],
+        "clock": "simulation milliseconds",
+        "events": [
+          {
+            "to": "hall",
+            "from": "dock",
+            "type": "move",
+            "at_ms": 2500
+          },
+          {
+            "edge": [
+              "hall",
+              "gallery"
+            ],
+            "type": "obstacle",
+            "at_ms": 2600
+          },
+          {
+            "to": "library",
+            "from": "hall",
+            "type": "move",
+            "at_ms": 5100
+          },
+          {
+            "to": "studio",
+            "from": "library",
+            "type": "move",
+            "at_ms": 7600
+          },
+          {
+            "to": "gallery",
+            "from": "studio",
+            "type": "move",
+            "at_ms": 10100
+          }
+        ],
+        "issues": [],
+        "target": "red crate",
+        "outcome": "complete",
+        "scenario": "detour",
+        "safe_stop": false,
+        "unresolved": [],
+        "environment": "indoor visual simulation",
+        "inspections": [
+          {
+            "reading": {
+              "pixels": 323,
+              "reason": "matching_geometry",
+              "decision": "present"
+            },
+            "location": "gallery",
+            "verified": true,
+            "observation": {
+              "map_xy": [
+                2,
+                0
+              ],
+              "sha256": "bcf3c11854d87e66d9d98b0a56af7c11c50d3871972e17cf50737da7441fc9d5",
+              "status": "available",
+              "frame_id": "camera_optical",
+              "location": "gallery",
+              "requested": "gallery",
+              "capture_ms": 10160,
+              "png_base64": "iVBORw0KGgoAAAANSUhEUgAAAGgAAABICAIAAACV0ifAAAACtklEQVR4nO3XWU4cMRAG4LoKN+AkPOUp50BACMuwh0XcIgsJEiSsSS7BkWIyEmq5p738rrLL7pZ+jXpsl7v6U0/PDJ3OVr25v/ls5eH2C5DHn1+BPP36BuT57grI7/vv83hNCIBrXk0EbgxqbHBvdpMaAjcSNWa48agxwwF2DasJwlWqVhiuXjURuEC7Majxw1WtVgyudjVBOIfdqNTY4BpQKwDXhpo4nGU3TrVUuGbUssK1pJYJzmTkalnh1KqphtOslhUuyq49tRxwytWUwulX+/PwIzec165hNUG4KtTUwdWipguuIjVFcHWplYFrQC3Fjg2uUrXCcPWq5YZrRg22S4VrQK0AXBtq+eAS1V6Wly6Xl15iMl8vpIbZgXAp99rlfwggcmqZ4BI/oRnuuFi1HHDpzzVpOEDN5O/jtTo46zEvCgerqYPrfz/KPeNS1KLh3r9byRz4jsvfqiO0v7Vm5W2uP8USGE6oH3eGNGy47opAu9hl7HAZeu6XTB9V9KN6sL3ejRmyXtkDw0k0445Dg/rrFhY79o3tQw4O6yd8qjtIhzsb3Zg5a2RhhpaFlMNwsc0w9txfRtao44Ar7HAS8YJMXw7ol8PR7oehmOnAwagq+J+D+7zSbVshazrkODHwHcfVQLig49iGA3YEGlJbEk5Bx7NNd8wi3qk29qehpe63QqmoB+JtTnQ3Vc3Qyd5HEzM6PxiKdwFQomEBvCd5y0JGWFLXqW24gtdW1+avz7hP+1veTMuskLcmfDAl1Z2aivddaQMF/uS3ETo92O7GDFkj2HhUajwpwRsVBNLQKp0d7pg35jUqUwkB2wFnwvrW3MMCON6ehHSymQ7tSedHu92YFdZIyFRKIbYnXMh1FZS+oxyN5pPad5yqiy81G5LXH8AXx7OhuGe9C7zlKZsnlide2j8X2Y5jgeOmxgAAAABJRU5ErkJggg==",
+              "delivered_ms": 10200
+            },
+            "navigation_status": "arrived"
+          }
+        ]
+      },
+      "verified": true
+    }
+  }
+}
