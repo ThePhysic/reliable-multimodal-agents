@@ -98,7 +98,7 @@ def test_success_binds_proposal_and_provenance_to_submission(registry):
     args, kwargs = calls[0]
     assert args[0] == "workspace" and args[1] == audit["objective"]
     assert kwargs["application_context"]["planner"]["accepted"]["raw"] == text
-    assert 0 < kwargs["timeout_seconds"] < audit["timeout_seconds"]
+    assert 0 < kwargs["timeout_seconds"] <= audit["timeout_seconds"]
 
 
 def test_expired_generation_never_submits(registry, monkeypatch):

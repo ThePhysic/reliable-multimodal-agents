@@ -83,9 +83,9 @@ def test_live_http_session_with_pinned_tool_and_scope(encoding):
 
 
 def test_postgres_verifies_and_replays_mcp():
-    dsn = os.getenv("P8_TEST_DATABASE_URL")
+    dsn = os.getenv("P8_TEST_DSN") or os.getenv("P8_TEST_DATABASE_URL")
     if not dsn:
-        pytest.skip("P8_TEST_DATABASE_URL enables the PostgreSQL integration suite")
+        pytest.skip("P8_TEST_DSN enables the PostgreSQL integration suite")
     workspace = uuid4().hex
     with live_peer("text/event-stream") as (reg,plan,tool,calls):
         rt = Runtime(dsn,reg)

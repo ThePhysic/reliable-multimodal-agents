@@ -1,6 +1,6 @@
 """Measure dispatch lookup and bounded parallel orchestration on a disposable PostgreSQL DB.
 
-Set P8_TEST_DATABASE_URL and run python -m tests.runtime.measure_runtime, or run this
+Set P8_TEST_DSN and run python -m tests.runtime.measure_runtime, or run this
 file from the repository root with PYTHONPATH=. . It emits JSON and leaves task traces
 under newly generated workspace IDs. Only temporary tables are used for the index trial.
 """
@@ -95,7 +95,7 @@ def orchestration(dsn):
 
 
 if __name__ == "__main__":
-    dsn = os.environ["P8_TEST_DATABASE_URL"]
+    dsn = os.getenv("P8_TEST_DSN") or os.environ["P8_TEST_DATABASE_URL"]
     Runtime(dsn, Registry()).initialize()
     with psycopg.connect(dsn) as db:
         server = db.execute("SELECT version()").fetchone()[0]

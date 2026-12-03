@@ -38,7 +38,7 @@ def plan():
 def db_runtime():
     dsn = os.environ.get("P8_TEST_DSN") or os.environ.get("P8_TEST_DATABASE_URL")
     if not dsn:
-        pytest.skip("P8_TEST_DATABASE_URL enables the PostgreSQL integration suite")
+        pytest.skip("P8_TEST_DSN enables the PostgreSQL integration suite")
     runtime = Runtime(dsn, registry(), lease_seconds=2)
     runtime.initialize()
     return runtime, uuid4().hex
@@ -129,7 +129,7 @@ def test_process_kill_after_external_commit(db_runtime, can_reconcile, expected)
         db.execute("""CREATE TABLE IF NOT EXISTS p8_test_receipt(
                       id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,operation_id text,value int)""")
     task = rt.submit(ws,"dispatch once and verify",dispatch_plan(),{"dispatch","verify"})
-    env = dict(os.environ, PYTHONPATH=str(Path(__file__).resolve().parents[2]))
+    env = dict(os.environ, P8_TEST_DSN=rt.dsn, PYTHONPATH=str(Path(__file__).resolve().parents[2]))
     child = subprocess.run([sys.executable,str(Path(__file__).with_name("crash_worker.py")),ws],env=env,timeout=20)
     assert child.returncode == 77
     checkpoint = rt.get(ws,task)

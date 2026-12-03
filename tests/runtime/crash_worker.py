@@ -48,5 +48,5 @@ def plan():
 
 
 if __name__ == "__main__":
-    dsn = os.environ["P8_TEST_DATABASE_URL"]
+    dsn = os.environ["P8_TEST_DSN"]
     Runtime(dsn, registry(dsn, crash=True), lease_seconds=1).work_once("doomed", workspace=sys.argv[1])

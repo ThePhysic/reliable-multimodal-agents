@@ -35,7 +35,7 @@ Two PostgreSQL integration cases launch a separate worker process. A non-idempot
 | Independent lookup returns an exact receipt | Completed and verified | 1 | 1 |
 | Controller provides no lookup | Requires intervention | 1 | 1 |
 
-Additional integration cases exercise concurrent duplicate submissions, conflicting request keys, stale fences, cancellation, timeout, parallel reads, cross-workspace access, memory revisions, immutable checkpoints, failed verification and replay without adapters. Run against a disposable PostgreSQL database with `P8_TEST_DATABASE_URL` set, then run `python -m pytest -q -p no:cacheprovider tests/runtime` from the repository root.
+Additional integration cases exercise concurrent duplicate submissions, conflicting request keys, stale fences, cancellation, timeout, parallel reads, cross-workspace access, memory revisions, immutable checkpoints, failed verification and replay without adapters. Run against a disposable PostgreSQL database with `P8_TEST_DSN` set, then run `python -m pytest -q -p no:cacheprovider tests/runtime` from the repository root.
 
 ## Dispatch query experiment
 
@@ -59,7 +59,7 @@ Four independent read adapters each waited 120 ms and returned an integer. A ver
 
 Polling and connection setup contributed substantial time on this host. Parallel reads also reduce the number of lease claims. These measurements cover fixed-delay reads and durable execution. They provide no measurement of model inference speed or independent worker throughput.
 
-To repeat both experiments, set `P8_TEST_DATABASE_URL` for an isolated database and `PYTHONPATH=.`, then run `python tests/runtime/measure_runtime.py`. The output includes each sample, query-plan node names, verified task counts and durable trace IDs.
+To repeat both experiments, set `P8_TEST_DSN` for an isolated database and `PYTHONPATH=.`, then run `python tests/runtime/measure_runtime.py`. The output includes each sample, query-plan node names, verified task counts and durable trace IDs.
 
 ## Operational limits
 
