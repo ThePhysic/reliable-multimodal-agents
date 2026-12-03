@@ -41,6 +41,7 @@ CREATE TABLE IF NOT EXISTS p8_event (
     kind text NOT NULL, data jsonb NOT NULL, created_at timestamptz NOT NULL DEFAULT clock_timestamp()
 );
 CREATE INDEX IF NOT EXISTS p8_task_events ON p8_event(task_id,id);
+ALTER TABLE p8_task ADD COLUMN IF NOT EXISTS application_context jsonb NOT NULL DEFAULT '{}';
 CREATE TABLE IF NOT EXISTS p8_memory (
     workspace text NOT NULL, key text NOT NULL, revision integer NOT NULL,
     source_operation text REFERENCES p8_operation(operation_id), expires_at timestamptz,
@@ -107,7 +108,7 @@ class TaskStore:
             (operation_id, task_id, step.id, tool.name, tool.version, step.actor, tool.effect, position))
 
     def submit(self, workspace, objective, plan: Plan, permissions, *, request_id=None,
-               max_steps=32, timeout_seconds=300):
+               max_steps=32, timeout_seconds=300, application_context=None):
         if not isinstance(workspace, str) or not 1 <= len(workspace) <= 256:
             raise ValueError("invalid workspace")
         if not isinstance(objective, str) or not 1 <= len(objective.strip()) <= 16384:
@@ -119,16 +120,21 @@ class TaskStore:
         permissions = sorted(set(permissions))
         self.registry.validate(plan, permissions, max_steps)
         raw = plan.to_dict()
-        fingerprint = hashlib.sha256(encoded([objective, raw, permissions, max_steps,
-                                              timeout_seconds]).encode()).hexdigest()
+        application_context = application_context or {}
+        if not isinstance(application_context, dict) or len(encoded(application_context).encode()) > 8192:
+            raise ValueError("invalid application context")
+        identity = [objective, raw, permissions, max_steps, timeout_seconds]
+        if application_context:
+            identity.append(application_context)
+        fingerprint = hashlib.sha256(encoded(identity).encode()).hexdigest()
         task_id = str(uuid4())
         with self.connect() as db:
             row = db.execute("""INSERT INTO p8_task
-                (task_id,workspace,objective,status,plan,permissions,request_id,fingerprint,max_steps,deadline)
-                VALUES (%s,%s,%s,'pending',%s,%s,%s,%s,%s,clock_timestamp()+make_interval(secs=>%s))
+                (task_id,workspace,objective,status,plan,permissions,request_id,fingerprint,max_steps,deadline,application_context)
+                VALUES (%s,%s,%s,'pending',%s,%s,%s,%s,%s,clock_timestamp()+make_interval(secs=>%s),%s)
                 ON CONFLICT (workspace,request_id) DO NOTHING RETURNING task_id""",
                 (task_id, workspace, objective, Jsonb(raw), Jsonb(permissions), request_id, fingerprint,
-                 max_steps, timeout_seconds)).fetchone()
+                 max_steps, timeout_seconds, Jsonb(application_context))).fetchone()
             if row is None:
                 prior = db.execute("SELECT task_id,fingerprint FROM p8_task WHERE workspace=%s AND request_id=%s",
                                    (workspace, request_id)).fetchone()

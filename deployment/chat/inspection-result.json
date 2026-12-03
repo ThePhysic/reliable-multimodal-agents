@@ -1,0 +1,60 @@
+{
+  "task_id": "314d38f7-b0c0-45d0-ad4c-1b3f4c6cc0ca",
+  "objective": "Inspect the gallery for the red crate",
+  "scenario": "detour",
+  "status": "failed",
+  "verified": false,
+  "elapsed_ms": 3734.0,
+  "model": {
+    "model": "smollm2-360m-q8",
+    "choice": "stop",
+    "backend": "chat",
+    "latency_ms": 2431.9354000035673,
+    "input_tokens": 121,
+    "output_tokens": 2
+  },
+  "steps": [
+    {
+      "step": "plan",
+      "tool": "embodied.plan",
+      "status": "completed"
+    },
+    {
+      "step": "navigate_0",
+      "tool": "embodied.navigate",
+      "status": "completed"
+    },
+    {
+      "step": "decision_0",
+      "tool": "model.choose",
+      "status": "completed"
+    },
+    {
+      "step": "recover_0",
+      "tool": "embodied.recover",
+      "status": "completed"
+    },
+    {
+      "step": "observe_0",
+      "tool": "embodied.observe",
+      "status": "completed"
+    },
+    {
+      "step": "perceive_0",
+      "tool": "embodied.perceive",
+      "status": "completed"
+    },
+    {
+      "step": "verify",
+      "tool": "embodied.verify",
+      "status": "completed"
+    }
+  ],
+  "path": [
+    "dock",
+    "hall"
+  ],
+  "decision": "unknown",
+  "capture_ms": null,
+  "sha256": null
+}

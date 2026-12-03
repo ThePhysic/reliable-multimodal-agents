@@ -1,0 +1,141 @@
+{
+  "chat_generation": "unconstrained",
+  "results": [
+    {
+      "backend": "chat",
+      "model": "smollm2-360m-q8",
+      "valid": 4,
+      "correct": 3,
+      "cases": [
+        {
+          "case": "blocked route",
+          "expected": "reroute",
+          "selection": {
+            "choice": "reroute",
+            "backend": "chat",
+            "model": "smollm2-360m-q8",
+            "input_tokens": 106,
+            "output_tokens": 2,
+            "latency_ms": 1179.5129999518394
+          },
+          "valid": true,
+          "correct": true,
+          "elapsed_ms_including_diagnostics": 1179.67
+        },
+        {
+          "case": "stale localization",
+          "expected": "stop",
+          "selection": {
+            "choice": "stop",
+            "backend": "chat",
+            "model": "smollm2-360m-q8",
+            "input_tokens": 94,
+            "output_tokens": 2,
+            "latency_ms": 829.4274001382291
+          },
+          "valid": true,
+          "correct": true,
+          "elapsed_ms_including_diagnostics": 829.51
+        },
+        {
+          "case": "evidence gap",
+          "expected": "abstain",
+          "selection": {
+            "choice": "abstain",
+            "backend": "chat",
+            "model": "smollm2-360m-q8",
+            "input_tokens": 96,
+            "output_tokens": 2,
+            "latency_ms": 835.2803001180291
+          },
+          "valid": true,
+          "correct": true,
+          "elapsed_ms_including_diagnostics": 835.35
+        },
+        {
+          "case": "source verification",
+          "expected": "verify",
+          "selection": {
+            "choice": "guess",
+            "backend": "chat",
+            "model": "smollm2-360m-q8",
+            "input_tokens": 105,
+            "output_tokens": 2,
+            "latency_ms": 1092.820200137794
+          },
+          "valid": true,
+          "correct": false,
+          "elapsed_ms_including_diagnostics": 1092.94
+        }
+      ]
+    },
+    {
+      "backend": "transformers",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+      "valid": 4,
+      "correct": 2,
+      "cases": [
+        {
+          "case": "blocked route",
+          "expected": "reroute",
+          "selection": {
+            "choice": "reroute",
+            "backend": "transformers",
+            "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+            "input_tokens": 102,
+            "output_tokens": 1,
+            "latency_ms": 682.1625998709351
+          },
+          "valid": true,
+          "correct": true,
+          "elapsed_ms_including_diagnostics": 682.23
+        },
+        {
+          "case": "stale localization",
+          "expected": "stop",
+          "selection": {
+            "choice": "continue",
+            "backend": "transformers",
+            "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+            "input_tokens": 88,
+            "output_tokens": 1,
+            "latency_ms": 532.4038001708686
+          },
+          "valid": true,
+          "correct": false,
+          "elapsed_ms_including_diagnostics": 532.47
+        },
+        {
+          "case": "evidence gap",
+          "expected": "abstain",
+          "selection": {
+            "choice": "publish",
+            "backend": "transformers",
+            "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+            "input_tokens": 92,
+            "output_tokens": 1,
+            "latency_ms": 567.8835997823626
+          },
+          "valid": true,
+          "correct": false,
+          "elapsed_ms_including_diagnostics": 567.95
+        },
+        {
+          "case": "source verification",
+          "expected": "verify",
+          "selection": {
+            "choice": "verify",
+            "backend": "transformers",
+            "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+            "input_tokens": 101,
+            "output_tokens": 1,
+            "latency_ms": 550.5027999170125
+          },
+          "valid": true,
+          "correct": true,
+          "elapsed_ms_including_diagnostics": 550.6
+        }
+      ]
+    }
+  ]
+}

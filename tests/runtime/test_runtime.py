@@ -36,7 +36,7 @@ def plan():
 
 @pytest.fixture
 def db_runtime():
-    dsn = os.environ.get("P8_TEST_DATABASE_URL")
+    dsn = os.environ.get("P8_TEST_DSN") or os.environ.get("P8_TEST_DATABASE_URL")
     if not dsn:
         pytest.skip("P8_TEST_DATABASE_URL enables the PostgreSQL integration suite")
     runtime = Runtime(dsn, registry(), lease_seconds=2)

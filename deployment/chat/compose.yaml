@@ -1,0 +1,41 @@
+name: p8-chat
+services:
+  llama:
+    image: ghcr.io/ggml-org/llama.cpp@sha256:7749304db2a3d77d469eaebd7c7d094a54e132ad3e060955531bca4cdcba0373
+    command:
+      - --model
+      - /weights/smollm2-360m-instruct-q8_0.gguf
+      - --alias
+      - smollm2-360m-q8
+      - --port
+      - "8080"
+      - --host
+      - 0.0.0.0
+      - --ctx-size
+      - "2048"
+      - --threads
+      - "2"
+      - --threads-batch
+      - "2"
+      - --parallel
+      - "1"
+      - --grammar
+      - "${P8_CHAT_GRAMMAR:-}"
+      - --no-webui
+    ports:
+      - "127.0.0.1:18682:8080"
+    volumes:
+      - type: bind
+        source: ../../.work/chat/smollm2-360m-instruct-q8_0.gguf
+        target: /weights/smollm2-360m-instruct-q8_0.gguf
+        read_only: true
+        bind:
+          create_host_path: false
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    cpus: 2
+    mem_limit: 1g
+    pids_limit: 96
