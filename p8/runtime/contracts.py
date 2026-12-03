@@ -25,7 +25,14 @@ class Conflict(ValueError):
 
 
 def encoded(value: Any) -> str:
-    return json.dumps(value, allow_nan=False, sort_keys=True, separators=(",", ":"))
+    text = json.dumps(value, allow_nan=False, sort_keys=True, separators=(",", ":"))
+    # PostgreSQL jsonb rejects NUL and unpaired surrogates. Preserve the existing
+    # canonical bytes used for fingerprints, including legitimate literal escapes.
+    if "\\u0000" in text and re.search(r"(?<!\\)(?:\\\\)*\\u0000", text):
+        raise ValueError("NUL is outside the PostgreSQL JSON character set")
+    if "\\ud" in text:
+        json.dumps(value, ensure_ascii=False).encode("utf-8")
+    return text
 
 
 def identity(value: str, name: str) -> None:
@@ -156,9 +163,13 @@ class Registry:
         self._agents = {}
         for agent in agents:
             identity(agent.role, "agent role")
-            if agent.role in self._agents or not 1 <= agent.max_steps <= 256:
+            if (agent.role in self._agents or type(agent.max_steps) is not int
+                    or not 1 <= agent.max_steps <= 256 or isinstance(agent.permissions, str)):
                 raise ValueError("invalid or duplicate agent policy")
-            self._agents[agent.role] = agent
+            permissions = frozenset(agent.permissions)
+            if any(not isinstance(p, str) or not p.strip() for p in permissions):
+                raise ValueError("invalid agent permission")
+            self._agents[agent.role] = AgentPolicy(agent.role, permissions, agent.max_steps)
 
     @property
     def tools(self):
@@ -169,8 +180,11 @@ class Registry:
             raise ValueError("invalid or duplicate tool name")
         if tool.effect not in {"read", "pure", "idempotent", "external", "physical"}:
             raise ValueError("unknown side effect classification")
-        if not tool.version or not tool.permission or not callable(tool.function):
+        if (not isinstance(tool.version, str) or not tool.version.strip()
+                or not isinstance(tool.permission, str) or not tool.permission.strip()
+                or not callable(tool.function) or (tool.reconcile is not None and not callable(tool.reconcile))):
             raise ValueError("incomplete tool contract")
+        encoded([tool.version, tool.permission])
         for model in (tool.input_model, tool.output_model):
             if not issubclass(model, BaseModel):
                 raise TypeError("a Pydantic schema is required")
@@ -185,10 +199,15 @@ class Registry:
         return bool(policy and tool.permission in policy.permissions and role_steps <= policy.max_steps)
 
     def validate(self, plan: Plan, permissions, max_steps=32):
-        if plan.mode not in {"deterministic", "single", "multi", "hybrid"}:
+        if not isinstance(plan.mode, str) or plan.mode not in {"deterministic", "single", "multi", "hybrid"}:
             raise InvalidPlan("unsupported execution mode")
-        if not 1 <= len(plan.steps) <= max_steps <= 256 or len(encoded(plan.to_dict()).encode()) > 524288:
+        if type(max_steps) is not int or not 1 <= len(plan.steps) <= max_steps <= 256:
             raise InvalidPlan("plan exceeds budget")
+        raw = plan.to_dict()
+        if len(encoded(raw).encode()) > 524288:
+            raise InvalidPlan("plan exceeds budget")
+        # Validate the same JSON wire representation that the worker will execute.
+        plan = Plan.from_dict(raw)
         if plan.steps[-1].tool != plan.verifier:
             raise InvalidPlan("final step must invoke the designated verifier")
         scope = set(permissions)
@@ -198,12 +217,15 @@ class Registry:
         for step in plan.steps:
             identity(step.id, "step id")
             identity(step.actor, "agent role")
+            if not isinstance(step.tool, str):
+                raise InvalidPlan("tool name must be a string")
             tool = self._tools.get(step.tool)
             role_counts[step.actor] = role_counts.get(step.actor, 0) + 1
             if tool is None or not self.permits(tool, step.actor, scope, role_counts[step.actor]):
                 raise InvalidPlan("unavailable or unauthorized tool")
-            if not isinstance(step.depends_on, (list, tuple)):
-                raise InvalidPlan("dependencies must be an array")
+            if (not isinstance(step.depends_on, (list, tuple))
+                    or any(not isinstance(dep, str) for dep in step.depends_on)):
+                raise InvalidPlan("dependencies must be step identifiers")
             deps = set(step.depends_on)
             if step.id in ancestors or not deps <= ancestors.keys() or len(deps) != len(step.depends_on):
                 raise InvalidPlan("duplicate step, cycle, or unordered dependency")
@@ -232,7 +254,8 @@ class Registry:
             ancestors[step.id] = deps.union(*(ancestors[dep] for dep in deps))
             outputs[step.id] = tool.output_model
         verifier = self._tools[plan.verifier]
-        if verifier.effect not in {"pure", "read"} or "verified" not in verifier.output_model.model_fields:
+        properties = verifier.output_model.model_json_schema(mode="serialization").get("properties", {})
+        if verifier.effect not in {"pure", "read"} or properties.get("verified", {}).get("type") != "boolean":
             raise InvalidPlan("verifier requires a read-only verification result")
         if len(ancestors[plan.steps[-1].id]) != len(plan.steps) - 1:
             raise InvalidPlan("verification must depend on all operations")

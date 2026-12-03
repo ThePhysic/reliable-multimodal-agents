@@ -1,4 +1,5 @@
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 import os
 from pathlib import Path
@@ -6,6 +7,7 @@ import subprocess
 import sys
 import time
 from uuid import uuid4
+from threading import Event
 
 import pytest
 from pydantic import BaseModel
@@ -98,6 +100,8 @@ def test_concurrent_submissions_replay_and_memory(db_runtime):
         tasks = list(pool.map(submit, range(6)))
     assert len(set(tasks)) == 1
     task = tasks[0]
+    assert Runtime(rt.dsn, Registry()).submit(ws, "add two values", plan(), {"numbers", "verify"},
+                                             request_id="stable") == task
     with pytest.raises(Conflict):
         rt.submit(ws, "different", plan(), {"numbers","verify"}, request_id="stable")
     with pytest.raises(KeyError):
@@ -188,3 +192,165 @@ def test_partial_checkpoint_replan_and_failed_verification(db_runtime):
     assert result["status"] == "failed"
     assert len([e for e in result["events"] if e["kind"]=="plan_accepted"]) == 2
     assert sum(o["attempts"] for o in result["operations"] if o["step_id"]=="left") == 1
+
+
+@pytest.mark.parametrize("action", ["cancel", "expire"])
+def test_stop_preserves_uncertainty_already_recorded_by_worker(db_runtime, monkeypatch, action):
+    fixture, workspace = db_runtime
+    tools = Registry()
+    def ambiguous(ctx, args):
+        raise TimeoutError("Receipt unavailable")
+    for tool in dispatch_registry(fixture.dsn).tools.values():
+        tools.register(replace(tool, function=ambiguous, reconcile=None) if tool.name == "send" else tool)
+    rt = Runtime(fixture.dsn, tools)
+    task = rt.submit(workspace, "Check an uncertain receipt", dispatch_plan(), {"dispatch", "verify"})
+    advance = rt._advance
+    def stop_before_batch_commits(lease):
+        if action == "cancel":
+            rt.cancel(workspace, task)
+        else:
+            with rt.connect() as db:
+                db.execute("""UPDATE p8_task SET lease_until=clock_timestamp(),deadline=clock_timestamp()
+                              WHERE task_id=%s""", (task,))
+            rt.work_once("expiry-sweep", workspace=workspace)
+        advance(lease)
+    monkeypatch.setattr(rt, "_advance", stop_before_batch_commits)
+    rt.work_once("sender", workspace=workspace)
+    row = rt.get(workspace, task)
+    assert row["status"] == "requires_intervention"
+    assert row["operations"][0]["status"] == "uncertain"
+    assert row["operations"][0]["error"] == "TimeoutError"
+    assert row["events"][-1]["data"]["uncertain"] == ["send"]
+
+
+def test_row_lock_wait_cannot_extend_checkpoint_authority(db_runtime):
+    rt, workspace = db_runtime
+    task = rt.submit(workspace, "Wait for a lock", plan(), {"numbers", "verify"})
+    lease = rt._claim("writer", workspace)
+    started = Event()
+    def write():
+        started.set()
+        rt._record(lease, plan().steps[0], "completed", output={"value": 20})
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        with rt.connect() as locker:
+            locker.execute("SELECT task_id FROM p8_task WHERE task_id=%s FOR UPDATE", (task,))
+            pid = locker.info.backend_pid
+            attempt = pool.submit(write)
+            assert started.wait(2)
+            # Look for the waiting checkpoint in PostgreSQL before letting its lease expire.
+            for _ in range(40):
+                waiter = locker.execute("""SELECT EXISTS(SELECT FROM pg_locks l
+                    WHERE NOT l.granted AND %s = ANY(pg_blocking_pids(l.pid))) AS blocked""",
+                    (pid,)).fetchone()
+                if waiter["blocked"]:
+                    break
+                time.sleep(.02)
+            assert waiter["blocked"]
+            locker.execute("""SELECT pg_sleep(greatest(0, extract(epoch FROM lease_until-clock_timestamp())) + 0.05)
+                              FROM p8_task WHERE task_id=%s""", (task,))
+        with pytest.raises(LeaseLost):
+            attempt.result(timeout=5)
+    assert rt.get(workspace, task)["operations"][0]["status"] == "pending"
+
+
+def test_recovery_cannot_reinterpret_a_dispatched_input(db_runtime):
+    from pydantic import Field
+
+    fixture, workspace = db_runtime
+    original = dispatch_registry(fixture.dsn)
+    rt = Runtime(fixture.dsn, original)
+    task = rt.submit(workspace, "Preserve original receipt", dispatch_plan(), {"dispatch", "verify"})
+    with rt.connect() as db:
+        db.execute("""UPDATE p8_operation SET status='started', attempts=1, arguments='{"value":42}'
+                      WHERE task_id=%s AND step_id='send'""", (task,))
+
+    class ChangedValue(BaseModel):
+        value: int = Field(le=40)
+
+    changed = Registry()
+    for tool in original.tools.values():
+        changed.register(replace(tool, input_model=ChangedValue) if tool.name == "send" else tool)
+    worker = Runtime(rt.dsn, changed)
+    run(worker, workspace)
+    row = worker.get(workspace, task)
+    assert row["status"] == "requires_intervention"
+    assert row["operations"][0]["attempts"] == 1
+    assert row["operations"][0]["error"] == "input_validation_failed"
+
+
+@pytest.mark.parametrize("recorded,expected", [('{"value":1e20}', "completed"),
+                                              ('{"value":true}', "requires_intervention")])
+def test_recovery_matches_postgresql_typed_arguments(db_runtime, recorded, expected):
+    fixture, workspace = db_runtime
+    class Quantity(BaseModel):
+        value: float
+    registry = Registry()
+    def should_not_dispatch(*args):
+        pytest.fail("Recovery must use the original receipt")
+    registry.register(Tool("send", Quantity, Quantity, should_not_dispatch, "dispatch", "external",
+                           reconcile=lambda ctx, args: args))
+    registry.register(Tool("verify", Quantity, Verification, lambda ctx, args: {"verified": True}, "verify", "pure"))
+    rt = Runtime(fixture.dsn, registry)
+    original = dispatch_plan()
+    value = 1e20 if expected == "completed" else 1
+    task = rt.submit(workspace, "Reconcile a numeric receipt",
+                     Plan((replace(original.steps[0], arguments={"value": value}), original.steps[1]), "verify"),
+                     {"dispatch", "verify"})
+    with rt.connect() as db:
+        db.execute("""UPDATE p8_operation SET status='started',attempts=1,arguments=%s::jsonb
+                      WHERE task_id=%s AND step_id='send'""", (recorded, task))
+    run(rt, workspace)
+    row = rt.get(workspace, task)
+    assert row["status"] == expected
+    if expected != "completed":
+        assert row["operations"][0]["error"] == "dispatch_arguments_changed"
+
+
+def test_replans_preserve_verifier_version_and_cumulative_actor_budget(db_runtime):
+    fixture, workspace = db_runtime
+    limited = Registry([AgentPolicy("retriever", frozenset({"numbers"}), max_steps=1),
+                        AgentPolicy("analyst", frozenset({"numbers"})),
+                        AgentPolicy("verifier", frozenset({"verify"}))])
+    for tool in registry().tools.values():
+        limited.register(tool)
+    rt = Runtime(fixture.dsn, limited)
+    task = rt.submit(workspace, "Keep budgets on revisions", plan(), {"numbers", "verify"})
+    new = plan()
+    replacement = Plan((replace(new.steps[0], id="another"), new.steps[1],
+                        replace(new.steps[2], id="review", depends_on=("another", "right"),
+                                arguments={"left": {"$ref": "another.value"}, "right": {"$ref": "right.value"}})),
+                       new.verifier)
+    with pytest.raises(Conflict, match="specialist"):
+        rt.replan(workspace, task, replacement)
+    changed = Registry()
+    for tool in registry().tools.values():
+        changed.register(replace(tool, version="2") if tool.name == new.verifier else tool)
+    with pytest.raises(Conflict, match="verifier version"):
+        Runtime(rt.dsn, changed).replan(workspace, task, replacement)
+
+
+def test_validation_matches_the_wire_and_requires_a_boolean_verdict():
+    class Items(BaseModel):
+        items: list[dict]
+    class BadVerdict(BaseModel):
+        verified: str
+    registry = Registry()
+    registry.register(Tool("read", Items, Value, lambda ctx, args: {"value": 42}, "read", "pure"))
+    registry.register(Tool("check", Value, Verification, lambda ctx, args: {"verified": True}, "check", "pure"))
+    unknown_reference = Plan((Step("items", "read", {"items": ({"$ref": "missing"},)}),
+                             Step("verify", "check", {"value": {"$ref": "items.value"}}, ("items",))), "check")
+    with pytest.raises(InvalidPlan, match="reference"):
+        registry.validate(unknown_reference, {"read", "check"})
+    registry.register(Tool("text", Value, BadVerdict, lambda ctx, args: {"verified": "yes"}, "text", "pure"))
+    with pytest.raises(InvalidPlan, match="verification result"):
+        registry.validate(Plan((Step("verify", "text", {"value": 1}),), "text"), {"text"})
+
+
+def test_postgresql_text_validation_preserves_literal_escapes_and_unicode():
+    import json
+    from p8.runtime.contracts import encoded
+    for text in (r"\u0000", r"\ud800", "🚲"):
+        assert json.loads(encoded({"key": text}))["key"] == text
+    for text in (chr(0), "abc" + chr(0), chr(0xD800), chr(0xDFFF)):
+        with pytest.raises(ValueError):
+            encoded({"key": text})

@@ -26,12 +26,13 @@ def _consume(response, request_id, ctx):
         if response.status_code != 202:
             raise MCPError("notification was not accepted")
         return None
-    if kind not in {"application/json", "text/event-stream"}:
+    if (kind not in {"application/json", "text/event-stream"}
+            or response.headers.get("Content-Encoding", "identity").lower() != "identity"):
         raise MCPError("unsupported response encoding")
     body = bytearray()
     total = 0
     data = []
-    for chunk in response.iter_bytes():
+    for chunk in response.iter_raw():
         total += len(chunk)
         if total > 1048576 or datetime.now(timezone.utc) >= ctx.deadline:
             raise MCPError("response budget exceeded")
@@ -73,7 +74,7 @@ def mcp_tool(name, input_model, output_model, *, endpoint, remote_name, permissi
         raise ValueError("MCP side effects require an external-operation recovery policy")
 
     def invoke(ctx: Context, args):
-        headers = {"Accept": "application/json, text/event-stream"}
+        headers = {"Accept": "application/json, text/event-stream", "Accept-Encoding": "identity"}
         if bearer:
             headers["Authorization"] = "Bearer " + bearer
         with httpx.Client(follow_redirects=False, trust_env=False) as client:
@@ -101,7 +102,7 @@ def mcp_tool(name, input_model, output_model, *, endpoint, remote_name, permissi
                     raise MCPError("incompatible peer")
                 headers["MCP-Protocol-Version"] = PROTOCOL
                 rpc("notifications/initialized", notify=True)
-                reply = rpc("tools/call", {"name": remote_name, "arguments": args.model_dump(mode="json")})
+                reply = rpc("tools/call", {"name": remote_name, "arguments": args.model_dump(mode="json", by_alias=True)})
                 if reply.get("isError") or not isinstance(reply.get("structuredContent"), dict):
                     raise MCPError("tool failed or returned unstructured output")
                 return reply["structuredContent"]

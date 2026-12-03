@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import hashlib
+import json
+from collections import Counter
 from uuid import NAMESPACE_URL, uuid4, uuid5
 
 import psycopg
@@ -74,7 +76,7 @@ def operation_rows(db, task_id):
 
 class TaskStore:
     def __init__(self, dsn: str, registry: Registry, *, lease_seconds=15, parallelism=4, pool_size=0):
-        if not 1 <= lease_seconds <= 300 or not 1 <= parallelism <= 16:
+        if not 1 <= lease_seconds <= 300 or type(parallelism) is not int or not 1 <= parallelism <= 16:
             raise ValueError("invalid worker limits")
         if type(pool_size) is not int or not 0 <= pool_size <= 64:
             raise ValueError("invalid database pool size")
@@ -119,14 +121,21 @@ class TaskStore:
             raise ValueError("invalid objective")
         if request_id is not None and (not isinstance(request_id, str) or not 1 <= len(request_id) <= 256):
             raise ValueError("invalid request id")
+        encoded([workspace, request_id])
         if type(timeout_seconds) is not int or not 1 <= timeout_seconds <= 86400:
             raise ValueError("invalid timeout")
         permissions = sorted(set(permissions))
-        self.registry.validate(plan, permissions, max_steps)
+        if type(max_steps) is not int or not 1 <= len(plan.steps) <= max_steps <= 256:
+            raise InvalidPlan("invalid operation budget")
         raw = plan.to_dict()
-        application_context = application_context or {}
-        if not isinstance(application_context, dict) or len(encoded(application_context).encode()) > 8192:
+        if len(encoded(raw).encode()) > 524288:
+            raise InvalidPlan("plan exceeds budget")
+        plan = Plan.from_dict(raw)
+        application_context = {} if application_context is None else application_context
+        context_json = encoded(application_context)
+        if not isinstance(application_context, dict) or len(context_json.encode()) > 8192:
             raise ValueError("invalid application context")
+        application_context = json.loads(context_json)
         identity = [objective, raw, permissions, max_steps, timeout_seconds]
         if application_context:
             identity.append(application_context)
@@ -145,6 +154,7 @@ class TaskStore:
                 if prior["fingerprint"] != fingerprint:
                     raise Conflict("request id reused for a different task")
                 return prior["task_id"]
+            self.registry.validate(plan, permissions, max_steps)
             for index, step in enumerate(plan.steps):
                 self._insert_operation(db, task_id, step, index)
             event(db, task_id, "plan_accepted", revision=1, plan=raw)
@@ -223,9 +233,14 @@ class TaskStore:
 
     @staticmethod
     def _stop(db, row, target):
-        ambiguous = db.execute("""UPDATE p8_operation SET status='uncertain',error=%s
-            WHERE task_id=%s AND status='started' AND effect IN ('physical','external','idempotent')
-            RETURNING step_id""", (target, row["task_id"])).fetchall()
+        db.execute("""UPDATE p8_operation SET status='uncertain',error=%s
+            WHERE task_id=%s AND status='started' AND effect IN ('physical','external','idempotent')""",
+            (target, row["task_id"]))
+        # The worker may have journaled an ambiguous outcome just before cancellation
+        # or expiry, without having finalized the task's batch yet.
+        ambiguous = db.execute("""SELECT step_id FROM p8_operation WHERE task_id=%s
+                                  AND status='uncertain' ORDER BY position""",
+                               (row["task_id"],)).fetchall()
         final = "requires_intervention" if ambiguous else target
         db.execute("""UPDATE p8_task SET status=%s,owner=NULL,lease_until=NULL,fence=fence+1,
                       updated_at=clock_timestamp() WHERE task_id=%s""", (final, row["task_id"]))
@@ -241,6 +256,8 @@ class TaskStore:
 
     def replan(self, workspace, task_id, new_plan, *, expected_revision=None):
         """Replace unstarted work between batches. Preserve all attempted operation identities."""
+        raw = new_plan.to_dict()
+        new_plan = Plan.from_dict(raw)
         with self.connect() as db:
             row = task_row(db, workspace, task_id, lock=True)
             if expected_revision is not None and expected_revision != row["revisions"]:
@@ -252,7 +269,9 @@ class TaskStore:
                 raise InvalidPlan("changing verification policy is forbidden")
             self.registry.validate(new_plan, row["permissions"], row["max_steps"])
             current = {op["step_id"]: op for op in operation_rows(db, task_id)}
-            proposed = {step["id"]: step for step in new_plan.to_dict()["steps"]}
+            if current[old.steps[-1].id]["version"] != self.registry.tools[new_plan.verifier].version:
+                raise Conflict("verifier version changed since submission")
+            proposed = {step["id"]: step for step in raw["steps"]}
             previous = {step["id"]: step for step in old.to_dict()["steps"]}
             for step_id, op in current.items():
                 if op["status"] in {"started","uncertain"}:
@@ -266,6 +285,12 @@ class TaskStore:
             additions = [step for step in new_plan.steps if step.id not in current]
             if len(current) + len(additions) > row["max_steps"]:
                 raise Conflict("cumulative operation budget exhausted")
+            counts = Counter(op["actor"] for op in current.values())
+            counts.update(step.actor for step in additions)
+            for step in additions:
+                if not self.registry.permits(self.registry.tools[step.tool], step.actor,
+                                             row["permissions"], counts[step.actor]):
+                    raise Conflict("cumulative specialist operation budget exhausted")
             for position, step in enumerate(new_plan.steps):
                 if step.id in current:
                     db.execute("UPDATE p8_operation SET position=%s WHERE task_id=%s AND step_id=%s",
@@ -276,5 +301,5 @@ class TaskStore:
                 db.execute("UPDATE p8_operation SET status='retired' WHERE task_id=%s AND step_id=%s",
                            (task_id, removed))
             db.execute("""UPDATE p8_task SET plan=%s,revisions=revisions+1,status='pending',updated_at=clock_timestamp()
-                       WHERE task_id=%s""", (Jsonb(new_plan.to_dict()), task_id))
-            event(db, task_id, "plan_accepted", revision=row["revisions"]+1, plan=new_plan.to_dict())
+                       WHERE task_id=%s""", (Jsonb(raw), task_id))
+            event(db, task_id, "plan_accepted", revision=row["revisions"]+1, plan=raw)

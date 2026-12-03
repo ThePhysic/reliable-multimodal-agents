@@ -50,7 +50,13 @@ class Runtime(TaskStore):
             return lease
 
     def _owned(self, db, lease):
-        row = db.execute("SELECT * FROM p8_task WHERE " + FENCE + " FOR UPDATE", lease.params).fetchone()
+        # Acquire the row before reading the clock. A lock-only transaction can hold
+        # this row past expiry without producing a new tuple for PostgreSQL to recheck.
+        row = db.execute("""WITH locked AS MATERIALIZED (
+            SELECT * FROM p8_task WHERE task_id=%s AND owner=%s AND fence=%s AND status='running'
+            FOR UPDATE)
+            SELECT * FROM locked WHERE lease_until>clock_timestamp() AND deadline>clock_timestamp()""",
+            lease.params).fetchone()
         if row is None:
             raise LeaseLost("lease expired, canceled, or superseded")
         return row
@@ -59,13 +65,14 @@ class Runtime(TaskStore):
         while not stop.wait(self.lease_seconds / 3):
             try:
                 with self.connect() as db:
+                    self._owned(db, lease)
                     updated = db.execute("""UPDATE p8_task SET
                         lease_until=least(deadline,clock_timestamp()+make_interval(secs=>%s))
                         WHERE """ + FENCE, (self.lease_seconds, *lease.params)).rowcount
                 if updated != 1:
                     lost.set()
                     return
-            except psycopg.Error:
+            except (psycopg.Error, LeaseLost):
                 lost.set()
                 return
 
@@ -87,26 +94,32 @@ class Runtime(TaskStore):
             return ready[:1]
         return [s for s in ready if ops[s.id]["effect"] in {"pure","read"}][:parallelism]
 
-    def _record(self, lease, step, status, *, output=None, error=None, reconciled=False):
+    @staticmethod
+    def _write_result(db, lease, step, status, *, output=None, error=None, reconciled=False):
+        db.execute("""UPDATE p8_operation SET status=%s,output=%s,error=%s WHERE task_id=%s AND step_id=%s""",
+                   (status, Jsonb(output) if output is not None else None, error, lease.task_id, step.id))
+        event(db, lease.task_id, "operation_" + status, step=step.id, actor=step.actor, error=error,
+              reconciled=reconciled)
+
+    def _record(self, lease, step, status, **result):
         with self.connect() as db:
             self._owned(db, lease)
-            db.execute("""UPDATE p8_operation SET status=%s,output=%s,error=%s WHERE task_id=%s AND step_id=%s""",
-                       (status, Jsonb(output) if output is not None else None, error, lease.task_id, step.id))
-            event(db, lease.task_id, "operation_" + status, step=step.id, actor=step.actor, error=error,
-                  reconciled=reconciled)
+            self._write_result(db, lease, step, status, **result)
 
     def _execute(self, lease, lost, row, step, op, outputs):
         tool = self.registry.tools.get(step.tool)
+        unavailable = "uncertain" if op["status"] == "started" and op["effect"] not in {"pure","read"} else "failed"
         role_steps = sum(s["actor"] == step.actor for s in row["plan"]["steps"])
         if (tool is None or tool.version != op["version"] or tool.effect != op["effect"]
                 or not self.registry.permits(tool, step.actor, row["permissions"], role_steps)):
-            status = "uncertain" if op["status"] == "started" and op["effect"] not in {"pure","read"} else "failed"
-            self._record(lease, step, status, error="tool_contract_unavailable")
+            self._record(lease, step, unavailable, error="tool_contract_unavailable")
             return
         try:
             args = validate_model(tool.input_model, resolve(step.arguments, outputs))
+            arguments = args.model_dump(mode="json", by_alias=True)
+            encoded(arguments)
         except (ValueError, TypeError, KeyError, IndexError):
-            self._record(lease, step, "failed", error="input_validation_failed")
+            self._record(lease, step, unavailable, error="input_validation_failed")
             return
         ctx = Context(row["workspace"], lease.task_id, op["operation_id"], step.actor,
                       lambda: self._check(lease, lost), row["deadline"], lease.fence)
@@ -117,9 +130,17 @@ class Runtime(TaskStore):
             return
         with self.connect() as db:
             self._owned(db, lease)
+            if op["status"] == "started":
+                # JSONB can normalize decimal exponents when it writes the original
+                # request. Use its typed equality, which distinguishes booleans from numbers.
+                matches = db.execute("""SELECT arguments = %s AS same FROM p8_operation
+                    WHERE operation_id=%s""", (Jsonb(arguments), op["operation_id"])).fetchone()
+                if not matches["same"]:
+                    self._write_result(db, lease, step, unavailable, error="dispatch_arguments_changed")
+                    return
             db.execute("""UPDATE p8_operation SET status='started',arguments=%s,attempts=attempts+1
                 WHERE task_id=%s AND step_id=%s""",
-                (Jsonb(args.model_dump(mode="json", by_alias=True)), lease.task_id, step.id))
+                (Jsonb(arguments), lease.task_id, step.id))
             event(db, lease.task_id, "reconciliation_started" if recovery else "dispatch_intent",
                   step=step.id, operation_id=op["operation_id"], fence=lease.fence)
         try:

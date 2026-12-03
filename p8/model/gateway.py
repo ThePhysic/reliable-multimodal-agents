@@ -1,3 +1,4 @@
+import json
 import math
 import os
 import re
@@ -30,17 +31,30 @@ class InvalidModelResponse(InferenceUnavailable):
     """The response failed identity, schema or menu validation."""
 
 
-def request_decision(client, url, payload, headers, timeout):
-    deadline = time.monotonic() + timeout
+def request_decision(client, url, payload, headers, deadline, check_active):
     for attempt in range(4):
-        response = client.post(
-            url, json=payload, headers=headers, timeout=max(0.1, deadline - time.monotonic())
-        )
-        if response.status_code not in {429, 503} or attempt == 3:
-            return response
-        delay = 0.3 * 2**attempt
-        if time.monotonic() + delay >= deadline:
-            return response
+        if attempt and check_active is not None:
+            check_active()
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise InferenceTimeout("Model decision deadline expired")
+        with client.stream("POST", url, json=payload, headers=headers, timeout=remaining) as response:
+            delay = 0.3 * 2**attempt
+            if (response.status_code not in {429, 503} or attempt == 3
+                    or time.monotonic() + delay >= deadline):
+                response.raise_for_status()
+                if response.headers.get("Content-Encoding", "identity").lower() != "identity":
+                    raise InvalidModelResponse("Unexpected model response encoding")
+                data = bytearray()
+                for chunk in response.iter_raw():
+                    if time.monotonic() >= deadline:
+                        raise InferenceTimeout("Model decision deadline expired")
+                    if len(data) + len(chunk) > 65536:
+                        raise InvalidModelResponse("Model response exceeds the receipt size limit")
+                    data.extend(chunk)
+                if time.monotonic() >= deadline:
+                    raise InferenceTimeout("Model decision deadline expired")
+                return json.loads(data)
         time.sleep(delay)
 
 
@@ -82,8 +96,12 @@ class Gateway:
             os.getenv("P8_MODEL_KEY", ""),
         )
 
-    def choose(self, request: Decision) -> Selection:
+    def choose(self, request: Decision, *, timeout=None, check_active=None) -> Selection:
         start = time.perf_counter()
+        budget = self.timeout if timeout is None else min(timeout, self.timeout)
+        if not math.isfinite(budget) or budget <= 0:
+            raise InferenceTimeout("Model decision requires a positive finite time budget")
+        deadline = time.monotonic() + budget
         backend = self.backend
         if backend == "routed":
             retrieval_menu = {c.key for c in request.choices} == {"keyword", "concept", "hybrid"}
@@ -96,29 +114,28 @@ class Gateway:
             index = lexical_rank(request)
             model = "menu-tfidf-v1"
         elif backend in {"transformers", "chat"}:
-            headers = {"Authorization": "Bearer " + self.api_key} if self.api_key else {}
+            headers = {"Accept-Encoding": "identity"}
+            if self.api_key:
+                headers["Authorization"] = "Bearer " + self.api_key
             if not self.endpoint or not self.model:
                 raise InferenceUnavailable("Model deployment is unconfigured")
             try:
-                with httpx.Client(
-                    timeout=self.timeout, trust_env=False, follow_redirects=False
-                ) as client:
+                with httpx.Client(trust_env=False, follow_redirects=False) as client:
                     if backend == "transformers":
-                        response = request_decision(
+                        reply = request_decision(
                             client,
                             self.endpoint + "/choose",
                             request.model_dump(),
                             headers,
-                            self.timeout,
+                            deadline,
+                            check_active,
                         )
-                        response.raise_for_status()
-                        reply = response.json()
                         index = reply["index"]
                         if reply["model"] != self.model:
                             raise ValueError("Unexpected model identity")
                         inputs, outputs = reply["input_tokens"], 1
                     else:
-                        response = request_decision(
+                        reply = request_decision(
                             client,
                             self.endpoint + "/v1/chat/completions",
                             {
@@ -128,18 +145,30 @@ class Gateway:
                                 "max_tokens": 4,
                             },
                             headers,
-                            self.timeout,
+                            deadline,
+                            check_active,
                         )
-                        response.raise_for_status()
-                        reply = response.json()
                         if reply.get("model") != self.model:
                             raise ValueError("Unexpected chat model identity")
-                        letter = reply["choices"][0]["message"]["content"].strip()
+                        choices = reply["choices"]
+                        if not isinstance(choices, list) or len(choices) != 1:
+                            raise ValueError("Expected one chat decision")
+                        choice = choices[0]
+                        message = choice["message"]
+                        if (choice.get("finish_reason") != "stop" or message.get("role") != "assistant"
+                                or message.get("refusal") or message.get("tool_calls") or message.get("function_call")):
+                            raise ValueError("Chat response is not a completed decision")
+                        letter = message["content"].strip()
                         if not re.fullmatch(r"[A-L]", letter):
                             raise ValueError("Model did not return one offered label")
                         index = ord(letter) - 65
-                        usage = reply.get("usage") or {}
+                        usage = reply.get("usage")
+                        if usage is None:
+                            usage = {}
                         inputs, outputs = usage.get("prompt_tokens"), usage.get("completion_tokens")
+                    if any(value is not None and (type(value) is not int or not 0 <= value <= 1_000_000)
+                           for value in (inputs, outputs)) or (backend == "transformers" and inputs is None):
+                        raise ValueError("Invalid model token counts")
             except httpx.HTTPStatusError as error:
                 status = error.response.status_code
                 failure = (
@@ -154,7 +183,7 @@ class Gateway:
                 raise InferenceTimeout("Model service timed out") from None
             except httpx.HTTPError as error:
                 raise InferenceUnavailable("Model service failed: " + type(error).__name__) from None
-            except (KeyError, IndexError, ValueError, TypeError, AttributeError) as error:
+            except (KeyError, IndexError, ValueError, TypeError, AttributeError, RecursionError) as error:
                 raise InvalidModelResponse("Invalid model response: " + type(error).__name__) from None
             if type(index) is not int or not 0 <= index < len(request.choices):
                 raise InvalidModelResponse("Model selected an unavailable option")

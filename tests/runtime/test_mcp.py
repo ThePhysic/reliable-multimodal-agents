@@ -7,10 +7,15 @@ from threading import Thread
 from uuid import uuid4
 
 import pytest
+from pydantic import BaseModel, Field
 
 from p8.runtime import Context, InvalidPlan, Plan, Registry, Runtime, Step, Tool
 from p8.runtime.mcp import PROTOCOL, mcp_tool
 from crash_worker import Value, Verification
+
+
+class AliasedValue(BaseModel):
+    quantity: int = Field(alias="value")
 
 
 @contextmanager
@@ -56,7 +61,7 @@ def live_peer(encoding):
         thread.start()
         try:
             port = peer.server_address[1]
-            tool = mcp_tool("mcp.number",Value,Value,endpoint=f"http://127.0.0.1:{port}/mcp",
+            tool = mcp_tool("mcp.number",AliasedValue,Value,endpoint=f"http://127.0.0.1:{port}/mcp",
                             remote_name="read.number",permission="external.read",effect="read")
             reg = Registry()
             reg.register(tool)
@@ -78,7 +83,7 @@ def test_live_http_session_with_pinned_tool_and_scope(encoding):
         reg.validate(plan,{"external.read","verify"})
         ctx = Context("workspace","task","op","reader",lambda:None,
                       datetime.now(timezone.utc)+timedelta(seconds=10),1)
-        assert tool.function(ctx,Value(value=42)) == {"value":42}
+        assert tool.function(ctx,AliasedValue(value=42)) == {"value":42}
         assert calls == ["initialize","notifications/initialized","tools/call","delete"]
 
 
