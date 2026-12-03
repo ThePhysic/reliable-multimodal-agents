@@ -1,0 +1,76 @@
+{
+  "project_id": "bea3e3cd-d3d0-463e-bff0-767d476376bb",
+  "authenticated": true,
+  "tasks": [
+    {
+      "kind": "research",
+      "task_id": "a302755a-e691-4287-9a1d-b6a7e40afd04",
+      "seconds": 2.769,
+      "status": "completed",
+      "revision": 1,
+      "artifact_sha256": "6af88aa3d2ce366835d98c46da30fe9e80947006b4e7d5c865758032ae561638",
+      "steps": [
+        {
+          "tool": "model.choose",
+          "status": "completed"
+        },
+        {
+          "tool": "science.retrieve",
+          "status": "completed"
+        },
+        {
+          "tool": "science.extract",
+          "status": "completed"
+        },
+        {
+          "tool": "science.synthesize",
+          "status": "completed"
+        },
+        {
+          "tool": "science.verify",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "kind": "inspection",
+      "task_id": "f7ed416c-d9fd-4a97-9c5c-219dcafcacac",
+      "seconds": 0.989,
+      "status": "completed",
+      "revision": 0,
+      "artifact_sha256": "82a406b247587ddb8a7e1138d24cfef72c90c2603e021a1c83dae0827785fabc",
+      "steps": [
+        {
+          "tool": "embodied.plan",
+          "status": "completed"
+        },
+        {
+          "tool": "embodied.navigate",
+          "status": "completed"
+        },
+        {
+          "tool": "model.choose",
+          "status": "completed"
+        },
+        {
+          "tool": "embodied.recover",
+          "status": "completed"
+        },
+        {
+          "tool": "embodied.observe",
+          "status": "completed"
+        },
+        {
+          "tool": "embodied.perceive",
+          "status": "completed"
+        },
+        {
+          "tool": "embodied.verify",
+          "status": "completed"
+        }
+      ]
+    }
+  ],
+  "observer": 1.0,
+  "recorded_tasks": 23.0
+}

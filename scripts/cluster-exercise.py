@@ -205,7 +205,9 @@ def oom_probe():
             "containers": [
                 {
                     "name": "bounded",
-                    "image": json.loads(kube("get","deployment/p8-worker","-o","json"))["spec"]["template"]["spec"]["containers"][0]["image"],
+                    "image": json.loads(kube("get", "deployment/p8-worker", "-o", "json"))["spec"][
+                        "template"
+                    ]["spec"]["containers"][0]["image"],
                     "imagePullPolicy": "Never",
                     "command": ["python", "-c", "a=bytearray(64*1024*1024)"],
                     "resources": {
