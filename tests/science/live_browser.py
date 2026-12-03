@@ -38,6 +38,9 @@ def main():
             os.environ["P8_DSN"] = make_conninfo(pg, options="-csearch_path=" + schema)
             os.environ["P8_STATIC"] = str(root / "frontend" / "dist")
             engine = runtime()
+            with engine.connect() as session:
+                if session.execute("SELECT current_schema() AS active").fetchone()["active"] != schema:
+                    raise RuntimeError("Browser fixture failed to isolate its PostgreSQL schema")
             user = Principal(
                 workspace,
                 "browser-reviewer",

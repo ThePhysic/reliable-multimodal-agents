@@ -28,6 +28,11 @@ jobs:
       with: {node-version: '24', cache: npm, cache-dependency-path: frontend/package-lock.json}
     - run: npm ci && npm run build
       working-directory: frontend
+    - run: npx playwright install --with-deps chromium
+      working-directory: frontend
+    - run: npm test -- --grep-invert 'live scientific'
+      working-directory: frontend
+    - run: python -m tests.science.live_browser
     - run: helm lint deployment/helm/p8
     - run: docker build --provenance=false -t p8-platform:ci .
     - name: Package versioned release artifacts

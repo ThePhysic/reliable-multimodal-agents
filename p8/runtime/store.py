@@ -7,10 +7,12 @@ from uuid import NAMESPACE_URL, uuid4, uuid5
 
 import psycopg
 from psycopg.rows import dict_row
+from psycopg.conninfo import conninfo_to_dict
 from psycopg.types.json import Jsonb
 from psycopg_pool import ConnectionPool
 
 from .contracts import Conflict, InvalidPlan, Plan, Registry, encoded
+from .migrations import migrate
 
 
 DDL = """
@@ -41,13 +43,15 @@ CREATE TABLE IF NOT EXISTS p8_event (
     kind text NOT NULL, data jsonb NOT NULL, created_at timestamptz NOT NULL DEFAULT clock_timestamp()
 );
 CREATE INDEX IF NOT EXISTS p8_task_events ON p8_event(task_id,id);
-ALTER TABLE p8_task ADD COLUMN IF NOT EXISTS application_context jsonb NOT NULL DEFAULT '{}';
 CREATE TABLE IF NOT EXISTS p8_memory (
     workspace text NOT NULL, key text NOT NULL, revision integer NOT NULL,
     source_operation text REFERENCES p8_operation(operation_id), expires_at timestamptz,
     PRIMARY KEY (workspace,key)
 );
 """
+
+
+CONTEXT_MIGRATION = "ALTER TABLE p8_task ADD COLUMN IF NOT EXISTS application_context jsonb NOT NULL DEFAULT '{}'"
 
 
 def event(db, task_id, kind, **data):
@@ -78,8 +82,9 @@ class TaskStore:
         self.registry = registry
         self.lease_seconds = lease_seconds
         self.parallelism = parallelism
+        settings = conninfo_to_dict(dsn).get("options", "")
         self._connection_options = dict(row_factory=dict_row, connect_timeout=5,
-                                        options="-c statement_timeout=10000 -c lock_timeout=5000")
+                                        options=(settings + " -c statement_timeout=10000 -c lock_timeout=5000").strip())
         self._pool = None
         if pool_size:
             self._pool = ConnectionPool(dsn, kwargs=self._connection_options, min_size=0,
@@ -96,8 +101,7 @@ class TaskStore:
 
     def initialize(self):
         with self.connect() as db:
-            db.execute("SELECT pg_advisory_xact_lock(703871244016)")
-            db.execute(DDL)
+            migrate(db, "runtime", 703871244016, (DDL, CONTEXT_MIGRATION))
 
     def _insert_operation(self, db, task_id, step, position):
         tool = self.registry.tools[step.tool]

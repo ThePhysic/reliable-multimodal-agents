@@ -142,7 +142,13 @@ class Gateway:
                         inputs, outputs = usage.get("prompt_tokens"), usage.get("completion_tokens")
             except httpx.HTTPStatusError as error:
                 status = error.response.status_code
-                failure = InferenceRateLimit if status == 429 else InferenceRejected if 400 <= status < 500 else InferenceUnavailable
+                failure = (
+                    InferenceRateLimit
+                    if status == 429
+                    else InferenceRejected
+                    if 400 <= status < 500
+                    else InferenceUnavailable
+                )
                 raise failure(f"Model service returned HTTP {status}") from None
             except httpx.TimeoutException:
                 raise InferenceTimeout("Model service timed out") from None

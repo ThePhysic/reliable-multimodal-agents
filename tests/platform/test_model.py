@@ -35,3 +35,13 @@ def test_untrusted_model_response_cannot_extend_menu(monkeypatch, reply):
     monkeypatch.setattr(httpx.Client, "post", lambda *args, **kwargs: response)
     with pytest.raises(InferenceUnavailable):
         Gateway("transformers", "http://local", "expected").choose(Decision(**menu()))
+
+
+def test_chat_decision_is_bound_to_deployed_model(monkeypatch):
+    reply = {"model": "different", "choices": [{"message": {"content": "A"}}]}
+    response = httpx.Response(
+        200, json=reply, request=httpx.Request("POST", "http://local/v1/chat/completions")
+    )
+    monkeypatch.setattr(httpx.Client, "post", lambda *args, **kwargs: response)
+    with pytest.raises(InferenceUnavailable):
+        Gateway("chat", "http://local", "expected").choose(Decision(**menu()))

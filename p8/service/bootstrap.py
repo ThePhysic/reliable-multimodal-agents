@@ -4,6 +4,7 @@ import time
 from psycopg import OperationalError
 from p8.model import register_tools as register_model
 from p8.runtime import Registry, Runtime
+from p8.runtime.migrations import migrate
 
 
 def runtime():
@@ -40,9 +41,7 @@ def initialize(engine):
             logging.warning("Waiting for PostgreSQL initialization (%s)", type(error).__name__)
             time.sleep(2)
     with engine.connect() as db:
-        db.execute("SELECT pg_advisory_xact_lock(703871244017)")
-        db.execute(projects_schema)
-        db.execute("""
+        reviews_schema = """
             CREATE TABLE IF NOT EXISTS p8_review (
                 task_id text NOT NULL REFERENCES p8_task(task_id) ON DELETE CASCADE,
                 revision integer NOT NULL CHECK (revision>0), subject text NOT NULL,
@@ -52,4 +51,5 @@ def initialize(engine):
                 task_id text NOT NULL REFERENCES p8_task(task_id) ON DELETE CASCADE,
                 revision integer NOT NULL, sha256 text NOT NULL, size_bytes bigint NOT NULL,
                 created_at timestamptz NOT NULL DEFAULT clock_timestamp(), PRIMARY KEY(task_id,revision));
-        """)
+        """
+        migrate(db, "applications", 703871244017, (reviews_schema, projects_schema))
