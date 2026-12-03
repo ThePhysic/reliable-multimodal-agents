@@ -278,9 +278,10 @@ def test_recovery_cannot_reinterpret_a_dispatched_input(db_runtime):
     assert row["operations"][0]["error"] == "input_validation_failed"
 
 
-@pytest.mark.parametrize("recorded,expected", [('{"value":1e20}', "completed"),
-                                              ('{"value":true}', "requires_intervention")])
-def test_recovery_matches_postgresql_typed_arguments(db_runtime, recorded, expected):
+@pytest.mark.parametrize("value,recorded,expected", [(1e20, '{"value":1e20}', "completed"),
+    (1e20, '{"value":100000000000000000001}', "requires_intervention"),
+    (1, '{"value":true}', "requires_intervention")])
+def test_recovery_matches_postgresql_typed_arguments(db_runtime, value, recorded, expected):
     fixture, workspace = db_runtime
     class Quantity(BaseModel):
         value: float
@@ -292,7 +293,6 @@ def test_recovery_matches_postgresql_typed_arguments(db_runtime, recorded, expec
     registry.register(Tool("verify", Quantity, Verification, lambda ctx, args: {"verified": True}, "verify", "pure"))
     rt = Runtime(fixture.dsn, registry)
     original = dispatch_plan()
-    value = 1e20 if expected == "completed" else 1
     task = rt.submit(workspace, "Reconcile a numeric receipt",
                      Plan((replace(original.steps[0], arguments={"value": value}), original.steps[1]), "verify"),
                      {"dispatch", "verify"})
@@ -304,6 +304,28 @@ def test_recovery_matches_postgresql_typed_arguments(db_runtime, recorded, expec
     assert row["status"] == expected
     if expected != "completed":
         assert row["operations"][0]["error"] == "dispatch_arguments_changed"
+
+
+def test_strict_json_preserves_numeric_union_and_date_contracts():
+    from datetime import date
+    from pydantic import ValidationError
+    from p8.runtime.contracts import validate_model
+
+    class Quantities(BaseModel):
+        quantity: float
+        counts: list[int | float]
+        measured: date
+
+    number = 10**20
+    payload = {"quantity": number, "counts": [number + 1, 0.25], "measured": "2025-01-01"}
+    parsed = validate_model(Quantities, payload)
+    assert type(parsed.quantity) is float and parsed.quantity == number
+    assert type(parsed.counts[0]) is int and parsed.counts[0] == number + 1
+    assert type(parsed.counts[1]) is float and parsed.counts[1] == 0.25
+    assert parsed.measured == date(2025, 1, 1)
+    for invalid in ({"quantity": str(number)}, {"counts": [True]}, {"measured": 20250101}):
+        with pytest.raises(ValidationError):
+            validate_model(Quantities, {**payload, **invalid})
 
 
 def test_replans_preserve_verifier_version_and_cumulative_actor_budget(db_runtime):
