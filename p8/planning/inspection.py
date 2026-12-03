@@ -50,10 +50,16 @@ def ref(step, field=None):
     return {"$ref": step + ("." + field if field else "")}
 
 
-def compile_proposal(mission, raw, registry, step_budget=MAX_STEPS):
+def compile_proposal(mission, raw, registry, step_budget=MAX_STEPS, *, serial=False):
     if Mission.parse(mission.objective, mission.scenario) != mission:
         raise InvalidPlan("Mission scope differs from the original objective")
-    if not isinstance(raw, str) or len(raw.encode()) > 2200:
+    if not isinstance(raw, str):
+        raise InvalidPlan("Expected a text plan")
+    try:
+        size = len(raw.encode("utf-8"))
+    except UnicodeEncodeError as exc:
+        raise InvalidPlan("Plan contains invalid Unicode") from exc
+    if size > 2200:
         raise InvalidPlan("Plan response exceeds budget")
     if type(step_budget) is not int or not 5 <= step_budget <= MAX_STEPS:
         raise InvalidPlan("Step budget outside operator policy")
@@ -69,7 +75,7 @@ def compile_proposal(mission, raw, registry, step_budget=MAX_STEPS):
     vocabulary = mission.vocabulary
     stages, schedule = [], {}
     for stage_no, group in enumerate(groups):
-        if not isinstance(group, list) or not 1 <= len(group) <= len(mission.locations):
+        if not isinstance(group, list) or not 1 <= len(group) <= (1 if serial else len(mission.locations)):
             raise InvalidPlan("Each stage requires a bounded nonempty operation group")
         for name in group:
             if not isinstance(name, str) or name not in vocabulary or name in schedule:

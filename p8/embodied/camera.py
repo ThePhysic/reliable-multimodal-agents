@@ -87,7 +87,7 @@ def capture(scenario, nav):
     observation = {"location": place, "requested": nav["destination"], "delivered_ms": delivered,
                    "capture_ms": None, "frame_id": "camera_optical", "map_xy": list(MAP[place]),
                    "sha256": None, "png_base64": None, "status": "unavailable"}
-    if nav["status"] != "arrived" or place != nav["destination"]:
+    if state["halted"] or nav["status"] != "arrived" or place != nav["destination"]:
         return observation
     faulty = SCENES[scenario].camera_fault == place
     if faulty and scenario == "camera_loss":

@@ -32,6 +32,8 @@ The operator can set a maximum of 14 steps, including intent and verification, o
 
 ## Reproduce
 
+A repeat run against the local SmolLM2-360M Q8 service generated the single-gallery detour plan in 1.734 seconds. PostgreSQL recorded six completed operations and the verifier confirmed the inspection. Additional regression cases require distinct waypoints, bind the mission before sending a model request, enforce the serial retry schema even when a provider returns a concurrent stage, and reject malformed provider envelopes. The CLI caps displayed proposal text at 2,200 characters and records a digest and truncation flag.
+
 Start the CPU model with the default configuration from the chat deployment guide. Set `P8_MODEL_BACKEND=chat`, `P8_MODEL_ID=smollm2-360m-q8`, `P8_MODEL_URL=http://127.0.0.1:18682`, and `P8_DSN` to a dedicated PostgreSQL demonstration database. The planner supplies its JSON schema with each request. The CLI creates an isolated workspace and writes its JSON receipt even when a proposal is rejected. [CPU model deployment](chat.md)
 
 ```sh

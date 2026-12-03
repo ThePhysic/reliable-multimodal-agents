@@ -59,8 +59,7 @@ def intention(objective, parameters):
     terms = " ".join(objective.casefold().strip().rstrip(".?!").split())
     if not _TASK.fullmatch(terms):
         raise ValueError("Specify an indoor inspection, e.g. 'Inspect the gallery and library for the red crate'")
-    locations = [p for p in PLACES if re.search(r"\b" + p + r"\b", terms)]
-    locations.sort(key=terms.index)
+    locations = re.findall(r"\b(?:gallery|library|studio)\b", terms)
     goals = [o for o in TARGETS if re.search(r"\b" + o + r"\b", terms)]
     explicit = parameters.get("locations", locations)
     target = parameters.get("target", goals[0] if len(goals) == 1 else None)

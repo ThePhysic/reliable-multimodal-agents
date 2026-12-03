@@ -60,9 +60,13 @@ python -m benchmarks.embodied.agent_compare --output benchmarks/embodied/qwen-re
 
 To rerun P3, include the P3 checkout on `PYTHONPATH` using its installed vision environment. Set `P8_P3_ENCODER` to its pinned TinyCLIP snapshot ending in `a2a8c6eaa2549ad66eb7c31b85022bf58273a26c`. Run `python -m benchmarks.embodied.evaluate --p3 --output benchmarks/embodied/tinyclip-results.json`. For worker dispatch, `P8_PERCEPTION_BACKEND=p3` selects this same adapter. We exercised the encoder implementation at P3 commit `a230a7e87325f2df19661039d3498c6892dd4661`. [P3 encoder](https://github.com/ThePhysic/multimodal-video-intelligence/blob/a230a7e87325f2df19661039d3498c6892dd4661/p3/vision_models.py)
 
+## Reference-scene regression
+
+The exhaustive reference-scene regression covers ten scenes, every ordered subset of the three rooms, and both targets. Under the bounded rerouting policy, 144 of 300 missions completed, 60 returned partial evidence and 96 remained unresolved. The 660 individual inspections matched their expected labels or abstentions. The test also checks the verified subset for each mission. Separate regression cases cover a halted checkpoint claiming arrival, a blocking event assigned to a different route, a broken checkpoint chain, withdrawn camera evidence, and a departure scheduled before capture. These measurements cover the named synthetic scenes. [Inspection tests](../tests/embodied/test_inspection.py)
+
 ## ROS 2 and P4 integration
 
-The optional ROS 2 Jazzy transport maps allowlisted commands to the immutable simulator. The controller validates expiry and checkpoint integrity, then publishes a receipt. Observations also publish `sensor_msgs/Image` and `geometry_msgs/PoseStamped`. The client requires matching capture stamps, position and RGB digest before accepting the pair. The gateway never emits velocity or actuator commands. Run the two-process probe in a ROS 2 Jazzy environment with the standard image, geometry and string messages. P4’s local ROS image furnished that environment for the recorded run.
+The optional ROS 2 Jazzy transport maps allowlisted commands to the immutable simulator. The controller validates expiry, checkpoint integrity and the status of the requested waypoint before publishing a receipt. Observations also publish `sensor_msgs/Image` and `geometry_msgs/PoseStamped`. The client requires matching capture stamps, position and RGB digest before accepting the pair. The gateway never emits velocity or actuator commands. Run the two-process probe in a ROS 2 Jazzy environment with the standard image, geometry and string messages. P4’s local ROS image furnished the environment for the original recorded run.
 
 ```sh
 docker run --rm --network none --read-only --tmpfs /tmp --tmpfs /root/.ros \

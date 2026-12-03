@@ -111,6 +111,23 @@ def test_expired_generation_never_submits(registry, monkeypatch):
                                Mission.parse("Inspect the gallery for a red crate","gallery"),
                                timeout=1,proposer=timeout)
     assert audit["status"] == "rejected"
+    assert audit["deadline_exhausted"]
+
+
+def test_retry_enforces_the_serial_schema_and_mission_is_bound_before_generation(registry):
+    mission = Mission.parse("Inspect the gallery and library for the red crate", "gallery")
+    stages = [["navigate gallery"], ["observe gallery"], ["perceive gallery", "navigate library"],
+              ["observe library"], ["perceive library"]]
+    calls = []
+    def suggest(gateway, mission, feedback, deadline):
+        calls.append(feedback)
+        return (proposal(stages) if feedback else "{}"), {"finish_reason": "stop"}
+    service = SimpleNamespace(registry=registry)
+    result = propose_and_submit(service, "ws", None, mission, proposer=suggest)
+    assert result["status"] == "rejected" and len(calls) == 2
+    with pytest.raises(InvalidPlan):
+        propose_and_submit(service, "ws", None, replace(mission, locations=("studio",)), proposer=suggest)
+    assert len(calls) == 2
 
 
 def test_registered_binding_and_mission_cannot_change_authority(registry):
@@ -126,6 +143,8 @@ def test_registered_binding_and_mission_cannot_change_authority(registry):
 
 @pytest.mark.parametrize("reply", [[], {"model": "unexpected-model"},
                                     {"model":"fixture","choices":[{"message":[]}]},
+                                    {"model":"fixture","choices":[{"message":{"content":"\ud800"}}]},
+                                    {"model":"fixture","choices":[{"message":{"content":"{}"}}], "usage":[]},
                                     {"model":"fixture","choices":[{"message":{"content":"{}"}}],
                                      "usage":{"completion_tokens":"unknown"}}])
 def test_invalid_provider_envelope_is_rejected_before_scheduling(monkeypatch, reply):

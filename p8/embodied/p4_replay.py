@@ -19,10 +19,13 @@ def recorded_observation(run: Path, query_ns: int):
     if camera and camera["rgb"]:
         captured = int(camera["capture_ns"])
         file = image_path(run / "observations", camera["rgb"])
+        delivered = int(camera["delivery_ns"])
         image = {"relative_path": camera["rgb"], "sha256": hashlib.sha256(file.read_bytes()).hexdigest(),
-                 "capture_ns": captured, "delivery_ns": int(camera["delivery_ns"]), "frame_id": "camera_optical"}
-        usable = (0 <= query_ns - captured <= MAX_SENSOR_AGE_MS * 10**6 and pose is not None
-                  and int(pose["capture_ns"]) == captured and tracking["state"] in {"tracking", "relocalized"})
+                 "capture_ns": captured, "delivery_ns": delivered, "frame_id": "camera_optical"}
+        usable = (captured <= delivered <= query_ns and query_ns - captured <= MAX_SENSOR_AGE_MS * 10**6
+                  and pose is not None and int(pose["capture_ns"]) == captured
+                  and tracking is not None and int(tracking["capture_ns"]) == captured
+                  and tracking["state"] in {"tracking", "relocalized"})
     return {"source": "P4 estimated camera/pose recording", "query_ns": query_ns, "image": image,
             "pose": pose, "tracking_state": tracking["state"] if tracking else None,
             "usable_observation": usable}

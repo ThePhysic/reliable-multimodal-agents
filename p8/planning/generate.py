@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 import httpx
 
 from p8.runtime import InvalidPlan
-from .inspection import MAX_STEPS, PERMISSIONS, compile_proposal
+from .inspection import MAX_STEPS, PERMISSIONS, Mission, compile_proposal, distinct_keys
 
 
 INSTRUCTIONS = (
@@ -58,19 +58,26 @@ def request_plan(gateway, mission, feedback, deadline):
                 if time.monotonic() >= deadline or len(chunk) + len(data) > 16384:
                     raise ValueError("Model response exceeded planning limits")
                 data.extend(chunk)
-    reply = json.loads(data)
+    try:
+        reply = json.loads(data, object_pairs_hook=distinct_keys)
+    except (ValueError, RecursionError) as exc:
+        raise ValueError("Invalid model response JSON") from exc
     if not isinstance(reply, dict) or reply.get("model") != gateway.model:
         raise ValueError("Planner model identity mismatch")
     choices = reply.get("choices")
     if not isinstance(choices, list) or len(choices) != 1 or not isinstance(choices[0], dict):
         raise ValueError("Expected one plan proposal")
     message = choices[0].get("message")
-    if not isinstance(message, dict):
+    if not isinstance(message, dict) or message.get("tool_calls") or message.get("refusal"):
         raise ValueError("Invalid planner message envelope")
     text = message.get("content")
     if not isinstance(text, str):
         raise ValueError("Expected textual JSON proposal")
-    usage = reply.get("usage") or {}
+    if any(0xD800 <= ord(char) <= 0xDFFF for char in text):
+        raise ValueError("Planner response contains invalid Unicode")
+    usage = reply.get("usage", {})
+    if usage is None:
+        usage = {}
     if not isinstance(usage, dict) or any(type(usage[key]) is not int or not 0 <= usage[key] <= 1000000
                                           for key in ("prompt_tokens", "completion_tokens") if key in usage):
         raise ValueError("Invalid planner usage record")
@@ -86,6 +93,8 @@ def propose_and_submit(engine, workspace, gateway, mission, *, timeout=90, step_
     if not (type(timeout) is int and 1 <= timeout <= 120 and type(attempts) is int and 1 <= attempts <= 3
             and type(step_budget) is int and 5 <= step_budget <= MAX_STEPS):
         raise ValueError("Planning budgets outside operator limits")
+    if Mission.parse(mission.objective, mission.scenario) != mission:
+        raise InvalidPlan("Mission scope differs from the original objective")
     deadline = time.monotonic() + timeout
     audit = {"planner_version": 1, "objective": mission.objective, "scenario": mission.scenario,
              "step_budget": step_budget, "timeout_seconds": timeout, "attempt_budget": attempts, "proposals": []}
@@ -98,13 +107,13 @@ def propose_and_submit(engine, workspace, gateway, mission, *, timeout=90, step_
         except (httpx.HTTPError, KeyError, TypeError, ValueError, TimeoutError) as exc:
             audit["provider_failure"] = type(exc).__name__
             break
-        entry = {**metadata, "raw": text[:1800], "truncated": len(text) > 1800,
+        entry = {**metadata, "raw": text[:2200], "truncated": len(text) > 2200,
                  "response_sha256": hashlib.sha256(text.encode()).hexdigest()}
         audit["proposals"].append(entry)
         try:
             if metadata["finish_reason"] != "stop":
                 raise InvalidPlan("Generation ended before a complete response")
-            plan = compile_proposal(mission, text, engine.registry, step_budget)
+            plan = compile_proposal(mission, text, engine.registry, step_budget, serial=bool(previous_error))
         except InvalidPlan as exc:
             previous_error = str(exc)
             entry["rejection"] = previous_error
@@ -123,4 +132,6 @@ def propose_and_submit(engine, workspace, gateway, mission, *, timeout=90, step_
         audit.update(task_id=task, status="accepted", executable_plan=plan.to_dict())
         return audit
     audit["status"] = "rejected"
+    if deadline - time.monotonic() < 1:
+        audit["deadline_exhausted"] = True
     return audit

@@ -24,7 +24,7 @@ def _encoder(directory):
 def infer(frame, target):
     if target not in TARGETS:
         raise ValueError("Unknown visual target")
-    if not frame.get("png_base64") or frame.get("capture_ms") is None:
+    if frame.get("status") != "available" or not frame.get("png_base64") or frame.get("capture_ms") is None:
         return {"decision": "unknown", "reason": "missing_frame", "pixels": 0}
     if not 0 <= frame["delivered_ms"] - frame["capture_ms"] <= MAX_SENSOR_AGE_MS:
         return {"decision": "unknown", "reason": "stale_frame", "pixels": 0}

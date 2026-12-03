@@ -169,13 +169,13 @@ def inspection_plan(kind, objective, parameters, mode="single"):
                   actor="coordinator" if multiple else "agent")]
     receipts, evidence_dependencies = [], ["plan"]
     previous = initial()
-    last_navigation = None
+    prior_dependencies = ("plan",)
     for number, destination in enumerate(intent["locations"]):
         nav, decision, recovered, frame, reading = [f"{prefix}_{number}" for prefix in
                                                     ("navigate", "decision", "recover", "observe", "perceive")]
         steps.append(Step(nav, "embodied.navigate", {"scenario": ref("plan", "scenario"), "previous": previous,
                                                      "destination": destination},
-                          ("plan", last_navigation) if last_navigation else ("plan",),
+                          prior_dependencies,
                           "navigator" if multiple else "agent"))
         choice = "reroute"
         deps = ["plan", nav]
@@ -209,7 +209,8 @@ def inspection_plan(kind, objective, parameters, mode="single"):
             reading = adjudicated
         receipts.append({"navigation": ref(recovered), "observation": ref(frame), "reading": ref(reading)})
         evidence_dependencies.extend((recovered, frame, reading))
-        previous, last_navigation = ref(recovered, "state"), recovered
+        previous = ref(recovered, "state")
+        prior_dependencies = ("plan", recovered, frame)
     steps.append(Step("verify", "embodied.verify", {"intent": ref("plan"), "legs": receipts},
                       tuple(evidence_dependencies), "verifier" if multiple else "agent"))
     return Plan(tuple(steps), "embodied.verify", mode)

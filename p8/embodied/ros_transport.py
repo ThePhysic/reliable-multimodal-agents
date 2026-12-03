@@ -8,33 +8,38 @@ import uuid
 from collections import deque
 
 from .camera import HEIGHT, WIDTH, capture, decode_frame, png
-from .environment import MAP, SCENES, navigate, recover
-from .verification import audit_trace
+from .environment import PLACES, SCENES, navigate, recover
+from .verification import audit_navigation, audit_trace
 
 PREFIX = "/p8/sim"
 
 
 def process_request(request, now):
-    if set(request) != {"id", "expires", "command", "args"} or not isinstance(request["id"], str):
+    if (not isinstance(request, dict) or set(request) != {"id", "expires", "command", "args"}
+            or not isinstance(request["id"], str) or type(request["expires"]) not in (int, float)):
         raise ValueError("Malformed request envelope")
     uuid.UUID(request["id"])
     if not 0 < request["expires"] - now <= 8:
         raise ValueError("Expired or future-dated command")
     args, command = request["args"], request["command"]
+    fields = {"navigate": {"scenario", "previous", "destination"},
+              "recover": {"scenario", "navigation", "decision"}, "observe": {"scenario", "navigation"}}
+    if (not isinstance(command, str) or command not in fields or not isinstance(args, dict)
+            or set(args) != fields[command] or not isinstance(args["scenario"], str)
+            or args["scenario"] not in SCENES):
+        raise ValueError("Unsupported simulated command or arguments")
     scene = SCENES[args["scenario"]]
-    state = args["previous"] if command == "navigate" else args["navigation"]["state"]
-    if not audit_trace(scene, {"state": state}):
-        raise ValueError("Invalid simulation checkpoint")
     if command == "navigate":
+        state = args["previous"]
+        if args["destination"] not in PLACES or not audit_trace(scene, {"state": state}):
+            raise ValueError("Invalid destination or simulation checkpoint")
         return navigate(args["scenario"], state, args["destination"])
+    nav = args["navigation"]
+    if not isinstance(nav, dict) or not audit_navigation(scene, nav):
+        raise ValueError("Invalid navigation receipt")
     if command == "recover":
-        return recover(args["scenario"], args["navigation"], args["decision"])
-    if command == "observe":
-        nav = args["navigation"]
-        if nav["status"] == "arrived" and nav["destination"] != state["position"]:
-            raise ValueError("Waypoint receipt mismatch")
-        return capture(args["scenario"], nav)
-    raise ValueError("Unsupported simulated command")
+        return recover(args["scenario"], nav, args["decision"])
+    return capture(args["scenario"], nav)
 
 
 def _types():
@@ -76,7 +81,7 @@ def server_node():
                 pose.publish(stamped)
                 result.pop("png_base64")
             response = {"id": request["id"], "result": result}
-        except (AttributeError, IndexError, KeyError, ValueError, TypeError, OverflowError) as error:
+        except (AttributeError, IndexError, KeyError, ValueError, TypeError, OverflowError, RecursionError) as error:
             if not isinstance(request, dict) or not isinstance(request.get("id"), str):
                 return
             response = {"id": request["id"], "error": str(error)[:160]}
@@ -109,7 +114,7 @@ def exchange(command, args, timeout=6):
             record = json.loads(msg.data)
             if isinstance(record, dict) and record.get("id") == ident:
                 receipts[:] = [record]
-        except ValueError:
+        except (ValueError, RecursionError):
             pass
 
     def picture(msg):
