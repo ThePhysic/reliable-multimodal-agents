@@ -18,18 +18,23 @@ class Artifacts:
         directory = self.root / hashlib.sha256(workspace.encode()).hexdigest()
         directory.mkdir(parents=True, exist_ok=True)
         target = directory / (digest + ".json")
-        if not target.exists():
-            with tempfile.NamedTemporaryFile(dir=directory, delete=False) as temp:
-                try:
-                    temp.write(payload)
-                    temp.flush()
-                    os.fsync(temp.fileno())
-                except BaseException:
-                    temp.close()
-                    Path(temp.name).unlink(missing_ok=True)
-                    raise
+        try:
+            with target.open("rb") as existing:
+                if hashlib.file_digest(existing, "sha256").hexdigest() == digest:
+                    return target, digest, len(payload)
+        except FileNotFoundError:
+            pass
+        with tempfile.NamedTemporaryFile(dir=directory, delete=False) as temp:
             try:
-                os.replace(temp.name, target)
-            finally:
+                temp.write(payload)
+                temp.flush()
+                os.fsync(temp.fileno())
+            except BaseException:
+                temp.close()
                 Path(temp.name).unlink(missing_ok=True)
+                raise
+        try:
+            os.replace(temp.name, target)
+        finally:
+            Path(temp.name).unlink(missing_ok=True)
         return target, digest, len(payload)

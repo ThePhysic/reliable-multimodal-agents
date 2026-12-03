@@ -82,7 +82,11 @@ def test_study_review_replay_and_workspace_boundaries(platform):
     assert client.get(path + "/export", headers=headers("other")).status_code == 404
     replay = client.get(path + "/replay", headers=headers("editor")).json()
     assert replay["operations"] == result["operations"]
-    assert "operation" in client.get(path + "/events", headers=headers("editor")).text
+    events = client.get(path + "/events", headers=headers("editor")).text
+    assert "operation" in events
+    ids = [int(line[4:]) for line in events.splitlines() if line.startswith("id: ")]
+    resumed = client.get(path + "/events", headers={**headers("editor"), "Last-Event-ID": str(ids[-2])})
+    assert [int(line[4:]) for line in resumed.text.splitlines() if line.startswith("id: ")] == ids[-1:]
 
 
 def test_simulation_and_inspection(platform):
@@ -166,14 +170,103 @@ def test_project_memory_has_workspace_source_and_expiration(platform):
         == tid
     )
 
-    def first_decision():
-        row = client.post("/api/tasks", json={**task, "use_project_memory": True}, headers=editor)
+    def first_decision(request_id):
+        row = client.post("/api/tasks", json={**task, "use_project_memory": True, "request_id": request_id}, headers=editor)
         assert row.status_code == 202, row.text
         plan = client.get("/api/tasks/" + row.json()["task_id"], headers=editor).json()["plan"]
-        return next(s for s in plan["steps"] if s["tool"] == "model.choose")["arguments"]["context"]
+        context = next(s for s in plan["steps"] if s["tool"] == "model.choose")["arguments"]["context"]
+        return row.json()["task_id"], context
 
-    assert note["text"] in first_decision()
+    original = first_decision("with-memory")
+    assert note["text"] in original[1]
     with engine.connect() as db:
         db.execute("UPDATE p8_note SET expires_at=clock_timestamp() WHERE id=%s", (note_id,))
-    assert first_decision() == ""
+    assert first_decision("with-memory") == original
+    assert first_decision("new-request")[1] == ""
+    assert client.post("/api/tasks", json={**task, "request_id": "with-memory"}, headers=editor).status_code == 409
     assert client.delete(url + "/" + note_id, headers=editor).status_code == 200
+
+
+def test_failed_inspection_keeps_diagnostics_out_of_the_verified_export(platform):
+    client, engine, workspace = platform
+    editor = headers("editor")
+    submitted = client.post("/api/tasks", headers=editor, json={
+        "kind": "inspection", "mode": "hybrid", "objective": "Inspect the library for the red crate.",
+        "parameters": {"scenario": "camera_loss"},
+    })
+    assert submitted.status_code == 202, submitted.text
+    task_id = submitted.json()["task_id"]
+    for _ in range(16):
+        if not engine.work_once("inspection-test", workspace=workspace):
+            break
+    path = "/api/tasks/" + task_id
+    result = client.get(path, headers=editor).json()
+    assert result["status"] == "failed"
+    assert result["artifact"] is None
+    assert result["diagnostic_artifact"]["unresolved"] == ["library"]
+    assert client.get(path + "/export", headers=editor).status_code == 409
+    row = engine.get(workspace, task_id)
+    assert set(row["permissions"]) == {s["tool"] for s in row["plan"]["steps"]}
+
+
+def test_export_repairs_damaged_cached_bytes(tmp_path):
+    storage = Artifacts(tmp_path)
+    artifact = {"result": "reviewed"}
+    path, digest, size = storage.export("project", artifact)
+    original = path.read_bytes()
+    path.write_bytes(b"x" * size)
+    assert storage.export("project", artifact) == (path, digest, size)
+    assert path.read_bytes() == original
+    assert hashlib.sha256(original).hexdigest() == digest
+
+
+def test_project_and_note_cursors_stay_within_the_collection(platform):
+    client, engine, workspace = platform
+    editor = headers("editor")
+    ids = [client.post("/api/projects", headers=editor, json={"name": name}).json()["project_id"]
+           for name in ("First", "Second", "Third")]
+    first = client.get("/api/projects?limit=2", headers=editor).json()
+    assert [p["project_id"] for p in first["projects"]] == [ids[2], ids[1]]
+    assert first["next_before"] == ids[1]
+    page = client.get("/api/projects", headers=editor, params={"before": ids[1], "limit": 2}).json()
+    assert [p["project_id"] for p in page["projects"]] == ids[:1]
+    assert page["next_before"] is None
+    assert client.get("/api/projects", headers=headers("other"), params={"before": ids[1]}).status_code == 404
+    response = client.post("/api/tasks", headers=editor, json={
+        "kind": "research", "mode": "deterministic", "objective": "Compare SPRINT and ACCORD.",
+        "project_id": ids[0],
+    })
+    tid = response.json()["task_id"]
+    assert client.get("/api/tasks", headers=editor, params={"project_id": ids[1], "before": tid}).status_code == 404
+    for _ in range(12):
+        if not engine.work_once("paging-test", workspace=workspace):
+            break
+    url = "/api/projects/" + ids[0] + "/memory"
+    for note in ("Earlier", "Later"):
+        assert client.post(url, headers=editor, json={"text": note, "source_task_id": tid}).status_code == 201
+    page = client.get(url + "?limit=1", headers=editor).json()
+    assert [n["text"] for n in page["records"]] == ["Later"]
+    cursor = page["next_before"]
+    rest = client.get(url, headers=editor, params={"before": cursor}).json()
+    assert [n["text"] for n in rest["records"]] == ["Earlier"] and rest["next_before"] is None
+    assert client.get("/api/projects/" + ids[1] + "/memory", headers=editor, params={"before": cursor}).status_code == 404
+
+
+def test_pre_receipt_memory_task_matches_its_original_context(platform):
+    from p8 import science
+    from p8.service import projects
+
+    client, engine, workspace = platform
+    editor = headers("editor")
+    pid = client.post("/api/projects", headers=editor, json={"name": "Legacy trial"}).json()["project_id"]
+    request = {"kind": "research", "mode": "single", "objective": "Compare SPRINT and ACCORD.",
+               "project_id": pid, "use_project_memory": True, "request_id": "older-client"}
+    plan = science.build_plan("research", request["objective"], {}, "single")
+    plan = projects.apply_memory(plan, [{"text": "Previously active note", "source_task_id": str(uuid4())}])
+    scope = {tool.permission for name, tool in engine.registry.tools.items()
+             if name.startswith("science.") or name == "model.choose"}
+    original = engine.submit(workspace, request["objective"], plan, scope, request_id="older-client",
+                             max_steps=64, application_context={"project_id": pid, "note_ids": [str(uuid4())]})
+    result = client.post("/api/tasks", headers=editor, json=request)
+    assert result.status_code == 202 and result.json()["task_id"] == original
+    assert client.post("/api/tasks", headers=editor, json={**request, "objective": "Different trial"}).status_code == 409

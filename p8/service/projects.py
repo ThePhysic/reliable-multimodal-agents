@@ -1,9 +1,10 @@
 """Workspace membership governs retrieval. Expired and deleted notes are excluded at submission."""
 
 from dataclasses import replace
+import json
 from uuid import UUID, uuid4
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field
 
 DDL = """
@@ -40,31 +41,38 @@ def project(db, workspace, pid):
     return row
 
 
-def notes(db, pid, limit):
+def notes(db, pid, limit, before=None):
+    cursor = ""
+    params = [pid]
+    if before:
+        row = db.execute("SELECT created_at,id FROM p8_note WHERE project_id=%s AND id=%s",
+                         (pid, before)).fetchone()
+        if row is None:
+            raise HTTPException(404, "Cursor unavailable")
+        cursor = " AND (created_at,id)<(%s,%s)"
+        params.extend((row["created_at"], row["id"]))
     return db.execute(
         "SELECT id,text,source_task_id,author,expires_at FROM p8_note WHERE project_id=%s "
-        "AND expires_at>clock_timestamp() ORDER BY created_at DESC,id LIMIT %s",
-        (pid, limit),
+        "AND expires_at>clock_timestamp()" + cursor + " ORDER BY created_at DESC,id DESC LIMIT %s",
+        [*params, limit],
     ).fetchall()
 
 
 def apply_memory(plan, notes):
     if not notes:
         return plan
+    return with_research_context(plan, json.dumps(
+        [{"source_task": n["source_task_id"], "researcher_annotation": n["text"]} for n in notes],
+        ensure_ascii=False,
+    ))
+
+
+def with_research_context(plan, context):
     # Only the first research planning decision can receive historical annotations.
     # Downstream extraction and verification still read pinned scientific sources.
     steps = list(plan.steps)
     for i, step in enumerate(steps):
         if step.tool == "model.choose" and not step.arguments.get("context"):
-            import json
-
-            context = json.dumps(
-                [
-                    {"source_task": n["source_task_id"], "researcher_annotation": n["text"]}
-                    for n in notes
-                ],
-                ensure_ascii=False,
-            )
             steps[i] = replace(step, arguments={**step.arguments, "context": context})
             break
     return replace(plan, steps=tuple(steps))
@@ -74,14 +82,23 @@ def router(engine, auth):
     routes = APIRouter(prefix="/api/projects")
 
     @routes.get("")
-    def projects(user=Depends(auth)):
+    def projects(limit: int = Query(200, ge=1, le=200), before: UUID | None = None, user=Depends(auth)):
         with engine.connect() as db:
+            cursor = ""
+            params = [user.workspace]
+            if before:
+                row = db.execute("SELECT created_at,id FROM p8_project WHERE workspace=%s AND id=%s",
+                                 (user.workspace, before)).fetchone()
+                if row is None:
+                    raise HTTPException(404, "Cursor unavailable")
+                cursor = " AND (created_at,id)<(%s,%s)"
+                params.extend((row["created_at"], row["id"]))
             items = db.execute(
                 "SELECT id AS project_id,name FROM p8_project WHERE workspace=%s "
-                "ORDER BY created_at DESC,id LIMIT 200",
-                (user.workspace,),
+                + cursor + " ORDER BY created_at DESC,id DESC LIMIT %s",
+                [*params, limit + 1],
             ).fetchall()
-        return {"projects": items}
+        return {"projects": items[:limit], "next_before": items[limit-1]["project_id"] if len(items) > limit else None}
 
     @routes.post("", status_code=201)
     def create(body: NewProject, user=Depends(auth)):
@@ -98,10 +115,11 @@ def router(engine, auth):
         return row
 
     @routes.get("/{pid}/memory")
-    def memory(pid: UUID, user=Depends(auth)):
+    def memory(pid: UUID, limit: int = Query(100, ge=1, le=100), before: UUID | None = None, user=Depends(auth)):
         with engine.connect() as db:
             project(db, user.workspace, pid)
-            return {"records": notes(db, pid, 100)}
+            items = notes(db, pid, limit + 1, before)
+            return {"records": items[:limit], "next_before": items[limit-1]["id"] if len(items) > limit else None}
 
     @routes.post("/{pid}/memory", status_code=201)
     def remember(pid: UUID, body: NewNote, user=Depends(auth)):
