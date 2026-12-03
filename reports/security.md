@@ -20,8 +20,8 @@ The API exposes operational health for probes. Aggregated metrics require a dedi
 
 The ROS 2 adapter is scoped to a simulated controller and exercised in an isolated DDS domain. Services publish simulation receipts, poses and images. Expiry, freshness, named waypoints and movement budgets apply to simulator commands. The project has no authorized low-level motor tool. Physical deployment would require a controlled environment, independent stop, controller interlocks, authenticated transport, monitoring of sensor and communication loss, and supervised hardware verification.
 
-## Reproduce the checks
-
 The application grants each new task the tool permissions used by its compiled plan. Only the completed task's designated verifier can publish an artifact for review or export. A failed inspection retains partial evidence under `diagnostic_artifact`. Export verifies a cached file against its content digest and can reconstruct a damaged file from the authoritative revision.
+
+## Reproduce the checks
 
 With `P8_TEST_DSN` pointing at the isolated PostgreSQL fixture, run `python -m pytest -q tests/security tests/embodied`. The recorded run passed all 21 tests, including separate observer credentials and cross-workspace project-note access. PostgreSQL-backed API tests skip when the test database is unavailable. The platform and runtime suites add review races, trace replay, memory isolation and lease-fencing coverage. These sampled regression tests establish behavior for the named controls. Clinical compliance and enterprise certification require separate validation. [Public-interface authority tests](../tests/security/test_authority.py) · [Embodied controls](../tests/embodied/test_inspection.py)
