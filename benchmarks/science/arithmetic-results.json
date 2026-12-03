@@ -1,0 +1,123 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+  "menu_seed": 29,
+  "method": "One next-token constrained four-choice decision per case; no calculator tool in model arm",
+  "rows": [
+    {
+      "case": "contrast",
+      "question": "Control observations are 1, 3, 4, 4. Intervention observations are 5, 5, 8, 10. What is the intervention-minus-control mean difference?",
+      "options": [
+        7.0,
+        3.5,
+        3.0,
+        4.0
+      ],
+      "reference": 4.0,
+      "tool": 4.0,
+      "tool_correct": true,
+      "tool_ms": 1.1575,
+      "model": 4.0,
+      "model_correct": true,
+      "inference_ms": 877.966,
+      "input_tokens": 131,
+      "output_tokens": 1
+    },
+    {
+      "case": "risk_difference",
+      "question": "Control had 8 events in 40 participants; intervention had 16 in 40. Select the intervention-minus-control risk difference expressed as a proportion.",
+      "options": [
+        0.4,
+        0.1,
+        2.0,
+        0.2
+      ],
+      "reference": 0.2,
+      "tool": 0.2,
+      "tool_correct": true,
+      "tool_ms": 4.1955,
+      "model": 2.0,
+      "model_correct": false,
+      "inference_ms": 656.908,
+      "input_tokens": 124,
+      "output_tokens": 1
+    },
+    {
+      "case": "null_power",
+      "question": "With equal true means, an exact two-sided z test has significance level 0.05. What is the theoretical rejection probability?",
+      "options": [
+        0.5,
+        0.05,
+        0.025,
+        0.95
+      ],
+      "reference": 0.05,
+      "tool": 0.05,
+      "tool_correct": true,
+      "tool_ms": 0.5267,
+      "model": 0.025,
+      "model_correct": false,
+      "inference_ms": 572.732,
+      "input_tokens": 118,
+      "output_tokens": 1
+    },
+    {
+      "case": "power",
+      "question": "For two independent arms each with 40 evaluable subjects, known common SD 1, a mean difference of 0.6 and two-sided alpha 0.05, what is normal-theory power?",
+      "options": [
+        0.88,
+        0.68,
+        0.95,
+        0.765
+      ],
+      "reference": 0.765,
+      "tool": 0.765,
+      "tool_correct": true,
+      "tool_ms": 0.5078,
+      "model": 0.95,
+      "model_correct": false,
+      "inference_ms": 592.191,
+      "input_tokens": 139,
+      "output_tokens": 1
+    },
+    {
+      "case": "sample_size",
+      "question": "Estimate per-arm enrollment for a two-arm normal trial. SD is 1, effect is 0.6, two-sided alpha is .05, desired power is .8, dropout is .1. First round required evaluable per-arm sample size up, then inflate by retention and round up.",
+      "options": [
+        45.0,
+        49.0,
+        55.0,
+        44.0
+      ],
+      "reference": 49.0,
+      "tool": 49.0,
+      "tool_correct": true,
+      "tool_ms": 0.4902,
+      "model": 45.0,
+      "model_correct": false,
+      "inference_ms": 603.094,
+      "input_tokens": 145,
+      "output_tokens": 1
+    },
+    {
+      "case": "mc_error",
+      "question": "Of 100 independent trial replicates, 68 reject the null. Select the lower bound of the two-sided 95% Wilson binomial interval for rejection probability.",
+      "options": [
+        0.583,
+        0.642,
+        0.489,
+        0.681
+      ],
+      "reference": 0.583,
+      "tool": 0.583,
+      "tool_correct": true,
+      "tool_ms": 1.6989,
+      "model": 0.489,
+      "model_correct": false,
+      "inference_ms": 619.925,
+      "input_tokens": 132,
+      "output_tokens": 1
+    }
+  ],
+  "tool_correct": 6,
+  "model_correct": 1
+}

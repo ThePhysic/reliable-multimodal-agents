@@ -1,0 +1,706 @@
+{
+  "schema": 1,
+  "corpus": "abaa50a2c1068be9eb6fdb56bafb12a8dd4e26f96a3fe865df1a48dff79b1a7c",
+  "k": 3,
+  "retrieval": {
+    "keyword": {
+      "precision": 0.4167,
+      "recall": 0.9375,
+      "mrr": 0.7292,
+      "ndcg": 0.7764,
+      "correct_abstentions": 2,
+      "negative_questions": 3,
+      "rows": [
+        {
+          "question": "What was the primary hazard ratio in ACCORD BP participants with type 2 diabetes?",
+          "relevant": [
+            "PMID:20228401"
+          ],
+          "retrieved": [
+            "PMID:20228401",
+            "NCT00000620",
+            "PMID:26551272"
+          ],
+          "latency_ms": 3.41,
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "question": "What was the cardiovascular treatment effect among elderly SPRINT participants?",
+          "relevant": [
+            "PMID:27195814"
+          ],
+          "retrieved": [
+            "PMID:26551272",
+            "PMID:27195814",
+            "NCT01206062"
+          ],
+          "latency_ms": 2.822,
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575
+        },
+        {
+          "question": "Compare SPRINT and ACCORD BP primary composite outcomes in the main trials.",
+          "relevant": [
+            "PMID:26551272",
+            "PMID:20228401"
+          ],
+          "retrieved": [
+            "PMID:27195814",
+            "PMID:20228401",
+            "NCT00000620"
+          ],
+          "latency_ms": 2.357,
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "mrr": 0.5,
+          "ndcg": 0.38685280723454163
+        },
+        {
+          "question": "How many participants were registered in NCT01206062?",
+          "relevant": [
+            "NCT01206062"
+          ],
+          "retrieved": [
+            "NCT01206062"
+          ],
+          "latency_ms": 2.629,
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "question": "Find the full ACCORD registry enrollment.",
+          "relevant": [
+            "NCT00000620"
+          ],
+          "retrieved": [
+            "NCT00000620",
+            "NCT01206062",
+            "PMID:20228401"
+          ],
+          "latency_ms": 2.792,
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "question": "Which reports describe intensive systolic targets without diabetes?",
+          "relevant": [
+            "PMID:26551272",
+            "PMID:27195814"
+          ],
+          "retrieved": [
+            "PMID:20228401",
+            "PMID:26551272",
+            "PMID:27195814"
+          ],
+          "latency_ms": 2.493,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6934264036172708
+        },
+        {
+          "question": "What is the reported effect of intensive SBP control for a geriatric population?",
+          "relevant": [
+            "PMID:27195814"
+          ],
+          "retrieved": [
+            "PMID:26551272",
+            "PMID:20228401",
+            "PMID:27195814"
+          ],
+          "latency_ms": 2.312,
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg": 0.5
+        },
+        {
+          "question": "Show study registrations for hypertension.",
+          "relevant": [
+            "NCT01206062",
+            "NCT00000620"
+          ],
+          "retrieved": [
+            "NCT01206062",
+            "NCT00000620"
+          ],
+          "latency_ms": 2.382,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "question": "What is the lunar thermal conductivity?",
+          "relevant": [],
+          "retrieved": [],
+          "latency_ms": 2.717,
+          "precision": 0.0,
+          "recall": null,
+          "mrr": 0,
+          "ndcg": null
+        },
+        {
+          "question": "How effective are migraine headache preventatives?",
+          "relevant": [],
+          "retrieved": [],
+          "latency_ms": 2.299,
+          "precision": 0.0,
+          "recall": null,
+          "mrr": 0,
+          "ndcg": null
+        },
+        {
+          "question": "Are long-term dementia outcomes reported for SPRINT?",
+          "relevant": [],
+          "retrieved": [
+            "PMID:27195814",
+            "NCT01206062",
+            "PMID:26551272"
+          ],
+          "latency_ms": 2.528,
+          "precision": 0.0,
+          "recall": null,
+          "mrr": 0,
+          "ndcg": null
+        }
+      ]
+    },
+    "concept": {
+      "precision": 0.4167,
+      "recall": 0.9375,
+      "mrr": 0.875,
+      "ndcg": 0.8672,
+      "correct_abstentions": 3,
+      "negative_questions": 3,
+      "rows": [
+        {
+          "question": "What was the primary hazard ratio in ACCORD BP participants with type 2 diabetes?",
+          "relevant": [
+            "PMID:20228401"
+          ],
+          "retrieved": [
+            "PMID:20228401",
+            "PMID:26551272",
+            "NCT00000620"
+          ],
+          "latency_ms": 3.177,
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "question": "What was the cardiovascular treatment effect among elderly SPRINT participants?",
+          "relevant": [
+            "PMID:27195814"
+          ],
+          "retrieved": [
+            "PMID:27195814",
+            "PMID:26551272",
+            "PMID:20228401"
+          ],
+          "latency_ms": 3.055,
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "question": "Compare SPRINT and ACCORD BP primary composite outcomes in the main trials.",
+          "relevant": [
+            "PMID:26551272",
+            "PMID:20228401"
+          ],
+          "retrieved": [
+            "PMID:26551272",
+            "PMID:20228401",
+            "PMID:27195814"
+          ],
+          "latency_ms": 3.382,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "question": "How many participants were registered in NCT01206062?",
+          "relevant": [
+            "NCT01206062"
+          ],
+          "retrieved": [
+            "NCT01206062",
+            "NCT00000620"
+          ],
+          "latency_ms": 2.64,
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "question": "Find the full ACCORD registry enrollment.",
+          "relevant": [
+            "NCT00000620"
+          ],
+          "retrieved": [
+            "NCT01206062",
+            "NCT00000620"
+          ],
+          "latency_ms": 5.628,
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575
+        },
+        {
+          "question": "Which reports describe intensive systolic targets without diabetes?",
+          "relevant": [
+            "PMID:26551272",
+            "PMID:27195814"
+          ],
+          "retrieved": [
+            "NCT01206062",
+            "PMID:26551272",
+            "NCT00000620"
+          ],
+          "latency_ms": 3.815,
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "mrr": 0.5,
+          "ndcg": 0.38685280723454163
+        },
+        {
+          "question": "What is the reported effect of intensive SBP control for a geriatric population?",
+          "relevant": [
+            "PMID:27195814"
+          ],
+          "retrieved": [
+            "PMID:27195814",
+            "NCT01206062",
+            "PMID:26551272"
+          ],
+          "latency_ms": 2.528,
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "question": "Show study registrations for hypertension.",
+          "relevant": [
+            "NCT01206062",
+            "NCT00000620"
+          ],
+          "retrieved": [
+            "NCT01206062",
+            "PMID:26551272",
+            "NCT00000620"
+          ],
+          "latency_ms": 2.497,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.9197207891481876
+        },
+        {
+          "question": "What is the lunar thermal conductivity?",
+          "relevant": [],
+          "retrieved": [],
+          "latency_ms": 2.457,
+          "precision": 0.0,
+          "recall": null,
+          "mrr": 0,
+          "ndcg": null
+        },
+        {
+          "question": "How effective are migraine headache preventatives?",
+          "relevant": [],
+          "retrieved": [],
+          "latency_ms": 2.685,
+          "precision": 0.0,
+          "recall": null,
+          "mrr": 0,
+          "ndcg": null
+        },
+        {
+          "question": "Are long-term dementia outcomes reported for SPRINT?",
+          "relevant": [],
+          "retrieved": [],
+          "latency_ms": 2.421,
+          "precision": 0.0,
+          "recall": null,
+          "mrr": 0,
+          "ndcg": null
+        }
+      ]
+    },
+    "hybrid": {
+      "precision": 0.4167,
+      "recall": 0.9375,
+      "mrr": 0.75,
+      "ndcg": 0.7928,
+      "correct_abstentions": 2,
+      "negative_questions": 3,
+      "rows": [
+        {
+          "question": "What was the primary hazard ratio in ACCORD BP participants with type 2 diabetes?",
+          "relevant": [
+            "PMID:20228401"
+          ],
+          "retrieved": [
+            "PMID:20228401",
+            "NCT00000620",
+            "PMID:26551272"
+          ],
+          "latency_ms": 3.37,
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "question": "What was the cardiovascular treatment effect among elderly SPRINT participants?",
+          "relevant": [
+            "PMID:27195814"
+          ],
+          "retrieved": [
+            "PMID:26551272",
+            "PMID:27195814",
+            "PMID:20228401"
+          ],
+          "latency_ms": 2.889,
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575
+        },
+        {
+          "question": "Compare SPRINT and ACCORD BP primary composite outcomes in the main trials.",
+          "relevant": [
+            "PMID:26551272",
+            "PMID:20228401"
+          ],
+          "retrieved": [
+            "PMID:27195814",
+            "PMID:20228401",
+            "PMID:26551272"
+          ],
+          "latency_ms": 2.815,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6934264036172708
+        },
+        {
+          "question": "How many participants were registered in NCT01206062?",
+          "relevant": [
+            "NCT01206062"
+          ],
+          "retrieved": [
+            "NCT01206062",
+            "NCT00000620"
+          ],
+          "latency_ms": 1.989,
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "question": "Find the full ACCORD registry enrollment.",
+          "relevant": [
+            "NCT00000620"
+          ],
+          "retrieved": [
+            "NCT00000620",
+            "NCT01206062",
+            "PMID:20228401"
+          ],
+          "latency_ms": 3.217,
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "question": "Which reports describe intensive systolic targets without diabetes?",
+          "relevant": [
+            "PMID:26551272",
+            "PMID:27195814"
+          ],
+          "retrieved": [
+            "PMID:20228401",
+            "PMID:26551272",
+            "NCT01206062"
+          ],
+          "latency_ms": 3.062,
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "mrr": 0.5,
+          "ndcg": 0.38685280723454163
+        },
+        {
+          "question": "What is the reported effect of intensive SBP control for a geriatric population?",
+          "relevant": [
+            "PMID:27195814"
+          ],
+          "retrieved": [
+            "PMID:26551272",
+            "PMID:27195814",
+            "PMID:20228401"
+          ],
+          "latency_ms": 3.222,
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575
+        },
+        {
+          "question": "Show study registrations for hypertension.",
+          "relevant": [
+            "NCT01206062",
+            "NCT00000620"
+          ],
+          "retrieved": [
+            "NCT01206062",
+            "NCT00000620",
+            "PMID:26551272"
+          ],
+          "latency_ms": 2.077,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "question": "What is the lunar thermal conductivity?",
+          "relevant": [],
+          "retrieved": [],
+          "latency_ms": 3.504,
+          "precision": 0.0,
+          "recall": null,
+          "mrr": 0,
+          "ndcg": null
+        },
+        {
+          "question": "How effective are migraine headache preventatives?",
+          "relevant": [],
+          "retrieved": [],
+          "latency_ms": 3.417,
+          "precision": 0.0,
+          "recall": null,
+          "mrr": 0,
+          "ndcg": null
+        },
+        {
+          "question": "Are long-term dementia outcomes reported for SPRINT?",
+          "relevant": [],
+          "retrieved": [
+            "PMID:27195814",
+            "NCT01206062",
+            "PMID:26551272"
+          ],
+          "latency_ms": 3.275,
+          "precision": 0.0,
+          "recall": null,
+          "mrr": 0,
+          "ndcg": null
+        }
+      ]
+    }
+  },
+  "citation_cases": [
+    {
+      "document": "PMID:26551272",
+      "case": "original",
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "document": "PMID:26551272",
+      "case": "quantity",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "document": "PMID:26551272",
+      "case": "wrong_source",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "document": "PMID:26551272",
+      "case": "unsupported_text",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "document": "PMID:26551272",
+      "case": "passage",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "document": "PMID:26551272",
+      "case": "population",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "document": "PMID:20228401",
+      "case": "original",
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "document": "PMID:20228401",
+      "case": "quantity",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "document": "PMID:20228401",
+      "case": "wrong_source",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "document": "PMID:20228401",
+      "case": "unsupported_text",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "document": "PMID:20228401",
+      "case": "passage",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "document": "PMID:20228401",
+      "case": "population",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "document": "PMID:27195814",
+      "case": "original",
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "document": "PMID:27195814",
+      "case": "quantity",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "document": "PMID:27195814",
+      "case": "wrong_source",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "document": "PMID:27195814",
+      "case": "unsupported_text",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "document": "PMID:27195814",
+      "case": "passage",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "document": "PMID:27195814",
+      "case": "population",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "document": "NCT01206062",
+      "case": "original",
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "document": "NCT01206062",
+      "case": "quantity",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "document": "NCT01206062",
+      "case": "wrong_source",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "document": "NCT01206062",
+      "case": "unsupported_text",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "document": "NCT01206062",
+      "case": "passage",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "document": "NCT01206062",
+      "case": "population",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "document": "NCT00000620",
+      "case": "original",
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "document": "NCT00000620",
+      "case": "quantity",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "document": "NCT00000620",
+      "case": "wrong_source",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "document": "NCT00000620",
+      "case": "unsupported_text",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "document": "NCT00000620",
+      "case": "passage",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "document": "NCT00000620",
+      "case": "population",
+      "accepted": false,
+      "expected": false
+    }
+  ],
+  "citation_correct": 30,
+  "citation_total": 30
+}

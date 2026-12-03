@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "corpus": "abaa50a2c1068be9eb6fdb56bafb12a8dd4e26f96a3fe865df1a48dff79b1a7c",
+  "k": 3,
+  "description": "Human-readable, preassigned relevance labels based on source identifiers and study scope. Each relevant paper or registry directly addresses the requested fact.",
+  "queries": [
+    [
+      "What was the primary hazard ratio in ACCORD BP participants with type 2 diabetes?",
+      [
+        "PMID:20228401"
+      ]
+    ],
+    [
+      "What was the cardiovascular treatment effect among elderly SPRINT participants?",
+      [
+        "PMID:27195814"
+      ]
+    ],
+    [
+      "Compare SPRINT and ACCORD BP primary composite outcomes in the main trials.",
+      [
+        "PMID:26551272",
+        "PMID:20228401"
+      ]
+    ],
+    [
+      "How many participants were registered in NCT01206062?",
+      [
+        "NCT01206062"
+      ]
+    ],
+    [
+      "Find the full ACCORD registry enrollment.",
+      [
+        "NCT00000620"
+      ]
+    ],
+    [
+      "Which reports describe intensive systolic targets without diabetes?",
+      [
+        "PMID:26551272",
+        "PMID:27195814"
+      ]
+    ],
+    [
+      "What is the reported effect of intensive SBP control for a geriatric population?",
+      [
+        "PMID:27195814"
+      ]
+    ],
+    [
+      "Show study registrations for hypertension.",
+      [
+        "NCT01206062",
+        "NCT00000620"
+      ]
+    ],
+    [
+      "What is the lunar thermal conductivity?",
+      []
+    ],
+    [
+      "How effective are migraine headache preventatives?",
+      []
+    ],
+    [
+      "Are long-term dementia outcomes reported for SPRINT?",
+      []
+    ]
+  ]
+}
