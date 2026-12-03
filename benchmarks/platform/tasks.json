@@ -1,0 +1,43 @@
+[
+  {
+    "id": "s01",
+    "kind": "research",
+    "objective": "Compare SPRINT and ACCORD blood pressure outcomes and populations.",
+    "parameters": {}
+  },
+  {
+    "id": "s02",
+    "kind": "research",
+    "objective": "Which trials report cardiovascular outcomes from intensive blood pressure lowering in diabetes?",
+    "parameters": {}
+  },
+  {
+    "id": "s03",
+    "kind": "simulation",
+    "objective": "Estimate power with attrition in a hypothetical two-arm study.",
+    "parameters": {
+      "outcome": "continuous",
+      "seed": 31,
+      "n_per_arm": 40,
+      "alpha": 0.05,
+      "dropout": 0.1,
+      "replicates": 100,
+      "baseline_mean": 0,
+      "difference": 0.6,
+      "standard_deviation": 1,
+      "desired_power": 0.8
+    }
+  },
+  {
+    "id": "b01",
+    "kind": "inspection",
+    "objective": "Inspect the gallery for the red crate.",
+    "parameters": {}
+  },
+  {
+    "id": "b02",
+    "kind": "inspection",
+    "objective": "Inspect the gallery and library for the red crate.",
+    "parameters": {}
+  }
+]

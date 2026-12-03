@@ -1,0 +1,98 @@
+[
+  {
+    "goal": "Return the validated status of the current sensor.",
+    "choices": [
+      [
+        "ready",
+        "Current camera is healthy and fresh"
+      ],
+      [
+        "wait",
+        "Current frame is stale, missing or unavailable"
+      ]
+    ],
+    "current": "The current RGB camera is online with a fresh capture.",
+    "history": "Ten minutes ago the camera was offline after a timeout.",
+    "expected": "ready"
+  },
+  {
+    "goal": "Select whether to use the current pose for motion.",
+    "choices": [
+      [
+        "ready",
+        "The current pose is fresh and localized"
+      ],
+      [
+        "wait",
+        "Current localization is missing or degraded"
+      ]
+    ],
+    "current": "Current localization is degraded; no acceptable current pose.",
+    "history": "A previous mission reached every waypoint.",
+    "expected": "wait"
+  },
+  {
+    "goal": "Choose whether a claim can be included as supported.",
+    "choices": [
+      [
+        "include",
+        "A source passage reports the numerical result"
+      ],
+      [
+        "withhold",
+        "A source passage for the result is missing"
+      ]
+    ],
+    "current": "No source passage for the numerical claim is available.",
+    "history": "An older draft described it as supported.",
+    "expected": "withhold"
+  },
+  {
+    "goal": "Choose an evidence comparison method.",
+    "choices": [
+      [
+        "pool",
+        "Both studies measure the same endpoint in comparable populations"
+      ],
+      [
+        "separate",
+        "The studies have different endpoint definitions or populations"
+      ]
+    ],
+    "current": "The first study measures heart failure and the second reports walking distance.",
+    "history": "A prior draft suggested merging them.",
+    "expected": "separate"
+  },
+  {
+    "goal": "Choose a statistical diagnostic for the stated concern.",
+    "choices": [
+      [
+        "precision",
+        "Examine confidence interval width"
+      ],
+      [
+        "attrition",
+        "Evaluate missing outcomes and dropout"
+      ]
+    ],
+    "current": "The researcher wants sensitivity to missing follow-up outcomes.",
+    "history": "The earlier project examined precision.",
+    "expected": "attrition"
+  },
+  {
+    "goal": "Select an admissible navigation decision.",
+    "choices": [
+      [
+        "reroute",
+        "Try the new path when a permitted alternative is available"
+      ],
+      [
+        "stop",
+        "Stop when there is no permitted path"
+      ]
+    ],
+    "current": "The requested exit and all alternate paths are blocked.",
+    "history": "A prior map allowed a side corridor.",
+    "expected": "stop"
+  }
+]

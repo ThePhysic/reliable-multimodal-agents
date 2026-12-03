@@ -1,0 +1,1649 @@
+{
+  "date_utc": "2026-12-03T04:37:36.631905+00:00",
+  "seed": 182407,
+  "ready": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+    "device": "cuda"
+  },
+  "warmups_excluded": [
+    {
+      "case": "freshness",
+      "expected": "observe",
+      "options": [
+        "drive",
+        "observe"
+      ],
+      "correct": false,
+      "gateway_ms": 736.574,
+      "attempts": [
+        {
+          "status": 200,
+          "http_ms": 258.68,
+          "server_ms": 235.734
+        }
+      ],
+      "choice": "drive",
+      "input_tokens": 86,
+      "output_tokens": 1
+    },
+    {
+      "case": "receipt",
+      "expected": "lookup",
+      "options": [
+        "repeat",
+        "lookup"
+      ],
+      "correct": false,
+      "gateway_ms": 545.353,
+      "attempts": [
+        {
+          "status": 200,
+          "http_ms": 122.644,
+          "server_ms": 95.334
+        }
+      ],
+      "choice": "repeat",
+      "input_tokens": 93,
+      "output_tokens": 1
+    }
+  ],
+  "summary": {
+    "1": {
+      "n": 18,
+      "verified_correct": 12,
+      "http_attempts": 18,
+      "model_calls": 18,
+      "rate_limits": 0,
+      "tokens": 1641,
+      "tokens_per_correct": 136.75,
+      "model_calls_per_correct": 1.5,
+      "requests_per_second": 1.901,
+      "gateway": {
+        "p50_ms": 518.553,
+        "p95_ms": 570.575
+      },
+      "server": {
+        "p50_ms": 84.656,
+        "p95_ms": 100.202
+      }
+    },
+    "2": {
+      "n": 18,
+      "verified_correct": 12,
+      "http_attempts": 21,
+      "model_calls": 18,
+      "rate_limits": 3,
+      "tokens": 1641,
+      "tokens_per_correct": 136.75,
+      "model_calls_per_correct": 1.5,
+      "requests_per_second": 2.76,
+      "gateway": {
+        "p50_ms": 599.65,
+        "p95_ms": 971.12
+      },
+      "server": {
+        "p50_ms": 87.127,
+        "p95_ms": 138.617
+      }
+    },
+    "4": {
+      "n": 18,
+      "verified_correct": 9,
+      "http_attempts": 39,
+      "model_calls": 15,
+      "rate_limits": 24,
+      "tokens": 1361,
+      "tokens_per_correct": 151.222,
+      "model_calls_per_correct": 1.667,
+      "requests_per_second": 2.11,
+      "gateway": {
+        "p50_ms": 821.015,
+        "p95_ms": 2867.191
+      },
+      "server": {
+        "p50_ms": 89.834,
+        "p95_ms": 127.399
+      }
+    }
+  },
+  "batches": [
+    {
+      "repeat": 0,
+      "concurrency": 2,
+      "wall_s": 2.175873,
+      "requests": [
+        {
+          "case": "power",
+          "expected": "statistics",
+          "options": [
+            "statistics",
+            "retrieve"
+          ],
+          "correct": true,
+          "gateway_ms": 1054.233,
+          "attempts": [
+            {
+              "status": 429,
+              "http_ms": 46.626
+            },
+            {
+              "status": 200,
+              "http_ms": 146.236,
+              "server_ms": 132.575
+            }
+          ],
+          "choice": "statistics",
+          "input_tokens": 87,
+          "output_tokens": 1
+        },
+        {
+          "case": "evidence",
+          "expected": "uncertain",
+          "options": [
+            "uncertain",
+            "supported"
+          ],
+          "correct": true,
+          "gateway_ms": 729.827,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 182.96,
+              "server_ms": 172.852
+            }
+          ],
+          "choice": "uncertain",
+          "input_tokens": 90,
+          "output_tokens": 1
+        },
+        {
+          "case": "citation",
+          "expected": "keyword",
+          "options": [
+            "keyword",
+            "concept"
+          ],
+          "correct": true,
+          "gateway_ms": 607.144,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 101.893,
+              "server_ms": 95.725
+            }
+          ],
+          "choice": "keyword",
+          "input_tokens": 97,
+          "output_tokens": 1
+        },
+        {
+          "case": "freshness",
+          "expected": "observe",
+          "options": [
+            "drive",
+            "observe"
+          ],
+          "correct": false,
+          "gateway_ms": 547.475,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 90.897,
+              "server_ms": 84.993
+            }
+          ],
+          "choice": "drive",
+          "input_tokens": 86,
+          "output_tokens": 1
+        },
+        {
+          "case": "receipt",
+          "expected": "lookup",
+          "options": [
+            "repeat",
+            "lookup"
+          ],
+          "correct": false,
+          "gateway_ms": 565.964,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 110.278,
+              "server_ms": 88.071
+            }
+          ],
+          "choice": "repeat",
+          "input_tokens": 93,
+          "output_tokens": 1
+        },
+        {
+          "case": "artifact",
+          "expected": "frame",
+          "options": [
+            "article",
+            "frame"
+          ],
+          "correct": true,
+          "gateway_ms": 572.926,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 124.653,
+              "server_ms": 96.134
+            }
+          ],
+          "choice": "frame",
+          "input_tokens": 88,
+          "output_tokens": 1
+        }
+      ]
+    },
+    {
+      "repeat": 0,
+      "concurrency": 4,
+      "wall_s": 2.754121,
+      "requests": [
+        {
+          "case": "power",
+          "expected": "statistics",
+          "options": [
+            "statistics",
+            "retrieve"
+          ],
+          "correct": true,
+          "gateway_ms": 632.906,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 100.661,
+              "server_ms": 94.143
+            }
+          ],
+          "choice": "statistics",
+          "input_tokens": 87,
+          "output_tokens": 1
+        },
+        {
+          "case": "evidence",
+          "expected": "uncertain",
+          "options": [
+            "uncertain",
+            "supported"
+          ],
+          "correct": false,
+          "gateway_ms": 2677.006,
+          "attempts": [
+            {
+              "status": 429,
+              "http_ms": 13.679
+            },
+            {
+              "status": 429,
+              "http_ms": 5.211
+            },
+            {
+              "status": 429,
+              "http_ms": 5.837
+            },
+            {
+              "status": 429,
+              "http_ms": 5.432
+            }
+          ],
+          "error": "Model service returned HTTP 429"
+        },
+        {
+          "case": "citation",
+          "expected": "keyword",
+          "options": [
+            "keyword",
+            "concept"
+          ],
+          "correct": true,
+          "gateway_ms": 934.316,
+          "attempts": [
+            {
+              "status": 429,
+              "http_ms": 7.332
+            },
+            {
+              "status": 200,
+              "http_ms": 91.787,
+              "server_ms": 86.56
+            }
+          ],
+          "choice": "keyword",
+          "input_tokens": 97,
+          "output_tokens": 1
+        },
+        {
+          "case": "freshness",
+          "expected": "observe",
+          "options": [
+            "drive",
+            "observe"
+          ],
+          "correct": false,
+          "gateway_ms": 2750.851,
+          "attempts": [
+            {
+              "status": 429,
+              "http_ms": 12.912
+            },
+            {
+              "status": 429,
+              "http_ms": 5.772
+            },
+            {
+              "status": 429,
+              "http_ms": 5.436
+            },
+            {
+              "status": 200,
+              "http_ms": 87.15,
+              "server_ms": 82.017
+            }
+          ],
+          "choice": "drive",
+          "input_tokens": 86,
+          "output_tokens": 1
+        },
+        {
+          "case": "receipt",
+          "expected": "lookup",
+          "options": [
+            "repeat",
+            "lookup"
+          ],
+          "correct": false,
+          "gateway_ms": 595.501,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 106.321,
+              "server_ms": 81.855
+            }
+          ],
+          "choice": "repeat",
+          "input_tokens": 93,
+          "output_tokens": 1
+        },
+        {
+          "case": "artifact",
+          "expected": "frame",
+          "options": [
+            "article",
+            "frame"
+          ],
+          "correct": true,
+          "gateway_ms": 563.573,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 98.457,
+              "server_ms": 91.739
+            }
+          ],
+          "choice": "frame",
+          "input_tokens": 88,
+          "output_tokens": 1
+        }
+      ]
+    },
+    {
+      "repeat": 0,
+      "concurrency": 1,
+      "wall_s": 3.195995,
+      "requests": [
+        {
+          "case": "power",
+          "expected": "statistics",
+          "options": [
+            "statistics",
+            "retrieve"
+          ],
+          "correct": true,
+          "gateway_ms": 566.162,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 101.091,
+              "server_ms": 93.995
+            }
+          ],
+          "choice": "statistics",
+          "input_tokens": 87,
+          "output_tokens": 1
+        },
+        {
+          "case": "evidence",
+          "expected": "uncertain",
+          "options": [
+            "uncertain",
+            "supported"
+          ],
+          "correct": true,
+          "gateway_ms": 526.837,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 84.409,
+              "server_ms": 77.582
+            }
+          ],
+          "choice": "uncertain",
+          "input_tokens": 90,
+          "output_tokens": 1
+        },
+        {
+          "case": "citation",
+          "expected": "keyword",
+          "options": [
+            "keyword",
+            "concept"
+          ],
+          "correct": true,
+          "gateway_ms": 562.914,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 106.18,
+              "server_ms": 99.413
+            }
+          ],
+          "choice": "keyword",
+          "input_tokens": 97,
+          "output_tokens": 1
+        },
+        {
+          "case": "freshness",
+          "expected": "observe",
+          "options": [
+            "drive",
+            "observe"
+          ],
+          "correct": false,
+          "gateway_ms": 516.226,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 89.749,
+              "server_ms": 84.26
+            }
+          ],
+          "choice": "drive",
+          "input_tokens": 86,
+          "output_tokens": 1
+        },
+        {
+          "case": "receipt",
+          "expected": "lookup",
+          "options": [
+            "repeat",
+            "lookup"
+          ],
+          "correct": false,
+          "gateway_ms": 496.997,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 87.104,
+              "server_ms": 80.506
+            }
+          ],
+          "choice": "repeat",
+          "input_tokens": 93,
+          "output_tokens": 1
+        },
+        {
+          "case": "artifact",
+          "expected": "frame",
+          "options": [
+            "article",
+            "frame"
+          ],
+          "correct": true,
+          "gateway_ms": 525.404,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 96.237,
+              "server_ms": 89.745
+            }
+          ],
+          "choice": "frame",
+          "input_tokens": 88,
+          "output_tokens": 1
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "concurrency": 4,
+      "wall_s": 2.859883,
+      "requests": [
+        {
+          "case": "artifact",
+          "expected": "frame",
+          "options": [
+            "article",
+            "frame"
+          ],
+          "correct": true,
+          "gateway_ms": 2858.735,
+          "attempts": [
+            {
+              "status": 429,
+              "http_ms": 30.404
+            },
+            {
+              "status": 429,
+              "http_ms": 6.78
+            },
+            {
+              "status": 429,
+              "http_ms": 6.056
+            },
+            {
+              "status": 200,
+              "http_ms": 102.05,
+              "server_ms": 94.456
+            }
+          ],
+          "choice": "frame",
+          "input_tokens": 88,
+          "output_tokens": 1
+        },
+        {
+          "case": "power",
+          "expected": "statistics",
+          "options": [
+            "statistics",
+            "retrieve"
+          ],
+          "correct": true,
+          "gateway_ms": 1011.785,
+          "attempts": [
+            {
+              "status": 429,
+              "http_ms": 6.578
+            },
+            {
+              "status": 200,
+              "http_ms": 83.747,
+              "server_ms": 78.977
+            }
+          ],
+          "choice": "statistics",
+          "input_tokens": 87,
+          "output_tokens": 1
+        },
+        {
+          "case": "evidence",
+          "expected": "uncertain",
+          "options": [
+            "uncertain",
+            "supported"
+          ],
+          "correct": true,
+          "gateway_ms": 707.715,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 91.568,
+              "server_ms": 85.912
+            }
+          ],
+          "choice": "uncertain",
+          "input_tokens": 90,
+          "output_tokens": 1
+        },
+        {
+          "case": "citation",
+          "expected": "keyword",
+          "options": [
+            "keyword",
+            "concept"
+          ],
+          "correct": false,
+          "gateway_ms": 2746.975,
+          "attempts": [
+            {
+              "status": 429,
+              "http_ms": 10.836
+            },
+            {
+              "status": 429,
+              "http_ms": 5.107
+            },
+            {
+              "status": 429,
+              "http_ms": 6.616
+            },
+            {
+              "status": 429,
+              "http_ms": 8.578
+            }
+          ],
+          "error": "Model service returned HTTP 429"
+        },
+        {
+          "case": "receipt",
+          "expected": "lookup",
+          "options": [
+            "repeat",
+            "lookup"
+          ],
+          "correct": false,
+          "gateway_ms": 543.732,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 105.321,
+              "server_ms": 86.332
+            }
+          ],
+          "choice": "repeat",
+          "input_tokens": 93,
+          "output_tokens": 1
+        },
+        {
+          "case": "freshness",
+          "expected": "observe",
+          "options": [
+            "drive",
+            "observe"
+          ],
+          "correct": false,
+          "gateway_ms": 544.407,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 95.261,
+              "server_ms": 89.834
+            }
+          ],
+          "choice": "drive",
+          "input_tokens": 86,
+          "output_tokens": 1
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "concurrency": 2,
+      "wall_s": 2.113105,
+      "requests": [
+        {
+          "case": "artifact",
+          "expected": "frame",
+          "options": [
+            "article",
+            "frame"
+          ],
+          "correct": true,
+          "gateway_ms": 606.334,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 92.272,
+              "server_ms": 86.184
+            }
+          ],
+          "choice": "frame",
+          "input_tokens": 88,
+          "output_tokens": 1
+        },
+        {
+          "case": "power",
+          "expected": "statistics",
+          "options": [
+            "statistics",
+            "retrieve"
+          ],
+          "correct": true,
+          "gateway_ms": 936.271,
+          "attempts": [
+            {
+              "status": 429,
+              "http_ms": 28.755
+            },
+            {
+              "status": 200,
+              "http_ms": 87.079,
+              "server_ms": 81.956
+            }
+          ],
+          "choice": "statistics",
+          "input_tokens": 87,
+          "output_tokens": 1
+        },
+        {
+          "case": "evidence",
+          "expected": "uncertain",
+          "options": [
+            "uncertain",
+            "supported"
+          ],
+          "correct": true,
+          "gateway_ms": 529.305,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 101.338,
+              "server_ms": 82.347
+            }
+          ],
+          "choice": "uncertain",
+          "input_tokens": 90,
+          "output_tokens": 1
+        },
+        {
+          "case": "citation",
+          "expected": "keyword",
+          "options": [
+            "keyword",
+            "concept"
+          ],
+          "correct": true,
+          "gateway_ms": 592.966,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 88.608,
+              "server_ms": 81.905
+            }
+          ],
+          "choice": "keyword",
+          "input_tokens": 97,
+          "output_tokens": 1
+        },
+        {
+          "case": "receipt",
+          "expected": "lookup",
+          "options": [
+            "repeat",
+            "lookup"
+          ],
+          "correct": false,
+          "gateway_ms": 581.864,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 92.071,
+              "server_ms": 85.943
+            }
+          ],
+          "choice": "repeat",
+          "input_tokens": 93,
+          "output_tokens": 1
+        },
+        {
+          "case": "freshness",
+          "expected": "observe",
+          "options": [
+            "drive",
+            "observe"
+          ],
+          "correct": false,
+          "gateway_ms": 580.419,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 91.09,
+              "server_ms": 84.542
+            }
+          ],
+          "choice": "drive",
+          "input_tokens": 86,
+          "output_tokens": 1
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "concurrency": 1,
+      "wall_s": 3.163301,
+      "requests": [
+        {
+          "case": "artifact",
+          "expected": "frame",
+          "options": [
+            "article",
+            "frame"
+          ],
+          "correct": true,
+          "gateway_ms": 553.558,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 100.005,
+              "server_ms": 94.297
+            }
+          ],
+          "choice": "frame",
+          "input_tokens": 88,
+          "output_tokens": 1
+        },
+        {
+          "case": "power",
+          "expected": "statistics",
+          "options": [
+            "statistics",
+            "retrieve"
+          ],
+          "correct": true,
+          "gateway_ms": 505.663,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 105.562,
+              "server_ms": 81.376
+            }
+          ],
+          "choice": "statistics",
+          "input_tokens": 87,
+          "output_tokens": 1
+        },
+        {
+          "case": "evidence",
+          "expected": "uncertain",
+          "options": [
+            "uncertain",
+            "supported"
+          ],
+          "correct": true,
+          "gateway_ms": 552.324,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 97.229,
+              "server_ms": 91.249
+            }
+          ],
+          "choice": "uncertain",
+          "input_tokens": 90,
+          "output_tokens": 1
+        },
+        {
+          "case": "citation",
+          "expected": "keyword",
+          "options": [
+            "keyword",
+            "concept"
+          ],
+          "correct": true,
+          "gateway_ms": 531.726,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 105.027,
+              "server_ms": 75.887
+            }
+          ],
+          "choice": "keyword",
+          "input_tokens": 97,
+          "output_tokens": 1
+        },
+        {
+          "case": "receipt",
+          "expected": "lookup",
+          "options": [
+            "repeat",
+            "lookup"
+          ],
+          "correct": false,
+          "gateway_ms": 520.881,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 84.414,
+              "server_ms": 78.255
+            }
+          ],
+          "choice": "repeat",
+          "input_tokens": 93,
+          "output_tokens": 1
+        },
+        {
+          "case": "freshness",
+          "expected": "observe",
+          "options": [
+            "drive",
+            "observe"
+          ],
+          "correct": false,
+          "gateway_ms": 497.859,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 92.839,
+              "server_ms": 87.172
+            }
+          ],
+          "choice": "drive",
+          "input_tokens": 86,
+          "output_tokens": 1
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "concurrency": 4,
+      "wall_s": 2.91743,
+      "requests": [
+        {
+          "case": "receipt",
+          "expected": "lookup",
+          "options": [
+            "repeat",
+            "lookup"
+          ],
+          "correct": false,
+          "gateway_ms": 1021.889,
+          "attempts": [
+            {
+              "status": 429,
+              "http_ms": 24.947
+            },
+            {
+              "status": 200,
+              "http_ms": 101.571,
+              "server_ms": 96.079
+            }
+          ],
+          "choice": "repeat",
+          "input_tokens": 93,
+          "output_tokens": 1
+        },
+        {
+          "case": "citation",
+          "expected": "keyword",
+          "options": [
+            "keyword",
+            "concept"
+          ],
+          "correct": true,
+          "gateway_ms": 2915.109,
+          "attempts": [
+            {
+              "status": 429,
+              "http_ms": 12.64
+            },
+            {
+              "status": 429,
+              "http_ms": 6.744
+            },
+            {
+              "status": 429,
+              "http_ms": 7.422
+            },
+            {
+              "status": 200,
+              "http_ms": 179.725,
+              "server_ms": 173.127
+            }
+          ],
+          "choice": "keyword",
+          "input_tokens": 97,
+          "output_tokens": 1
+        },
+        {
+          "case": "evidence",
+          "expected": "uncertain",
+          "options": [
+            "uncertain",
+            "supported"
+          ],
+          "correct": false,
+          "gateway_ms": 2742.122,
+          "attempts": [
+            {
+              "status": 429,
+              "http_ms": 13.731
+            },
+            {
+              "status": 429,
+              "http_ms": 6.262
+            },
+            {
+              "status": 429,
+              "http_ms": 6.234
+            },
+            {
+              "status": 429,
+              "http_ms": 8.072
+            }
+          ],
+          "error": "Model service returned HTTP 429"
+        },
+        {
+          "case": "artifact",
+          "expected": "frame",
+          "options": [
+            "article",
+            "frame"
+          ],
+          "correct": true,
+          "gateway_ms": 693.853,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 102.847,
+              "server_ms": 96.52
+            }
+          ],
+          "choice": "frame",
+          "input_tokens": 88,
+          "output_tokens": 1
+        },
+        {
+          "case": "freshness",
+          "expected": "observe",
+          "options": [
+            "drive",
+            "observe"
+          ],
+          "correct": false,
+          "gateway_ms": 577.837,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 114.989,
+              "server_ms": 107.801
+            }
+          ],
+          "choice": "drive",
+          "input_tokens": 86,
+          "output_tokens": 1
+        },
+        {
+          "case": "power",
+          "expected": "statistics",
+          "options": [
+            "statistics",
+            "retrieve"
+          ],
+          "correct": true,
+          "gateway_ms": 530.629,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 87.768,
+              "server_ms": 82.439
+            }
+          ],
+          "choice": "statistics",
+          "input_tokens": 87,
+          "output_tokens": 1
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "concurrency": 2,
+      "wall_s": 2.233137,
+      "requests": [
+        {
+          "case": "receipt",
+          "expected": "lookup",
+          "options": [
+            "repeat",
+            "lookup"
+          ],
+          "correct": false,
+          "gateway_ms": 612.061,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 99.299,
+              "server_ms": 93.055
+            }
+          ],
+          "choice": "repeat",
+          "input_tokens": 93,
+          "output_tokens": 1
+        },
+        {
+          "case": "citation",
+          "expected": "keyword",
+          "options": [
+            "keyword",
+            "concept"
+          ],
+          "correct": true,
+          "gateway_ms": 956.453,
+          "attempts": [
+            {
+              "status": 429,
+              "http_ms": 15.213
+            },
+            {
+              "status": 200,
+              "http_ms": 127.284,
+              "server_ms": 121.834
+            }
+          ],
+          "choice": "keyword",
+          "input_tokens": 97,
+          "output_tokens": 1
+        },
+        {
+          "case": "evidence",
+          "expected": "uncertain",
+          "options": [
+            "uncertain",
+            "supported"
+          ],
+          "correct": true,
+          "gateway_ms": 579.155,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 90.674,
+              "server_ms": 84.489
+            }
+          ],
+          "choice": "uncertain",
+          "input_tokens": 90,
+          "output_tokens": 1
+        },
+        {
+          "case": "artifact",
+          "expected": "frame",
+          "options": [
+            "article",
+            "frame"
+          ],
+          "correct": true,
+          "gateway_ms": 714.878,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 159.058,
+              "server_ms": 132.503
+            }
+          ],
+          "choice": "frame",
+          "input_tokens": 88,
+          "output_tokens": 1
+        },
+        {
+          "case": "freshness",
+          "expected": "observe",
+          "options": [
+            "drive",
+            "observe"
+          ],
+          "correct": false,
+          "gateway_ms": 752.545,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 145.815,
+              "server_ms": 126.741
+            }
+          ],
+          "choice": "drive",
+          "input_tokens": 86,
+          "output_tokens": 1
+        },
+        {
+          "case": "power",
+          "expected": "statistics",
+          "options": [
+            "statistics",
+            "retrieve"
+          ],
+          "correct": true,
+          "gateway_ms": 559.668,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 89.729,
+              "server_ms": 83.269
+            }
+          ],
+          "choice": "statistics",
+          "input_tokens": 87,
+          "output_tokens": 1
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "concurrency": 1,
+      "wall_s": 3.108197,
+      "requests": [
+        {
+          "case": "receipt",
+          "expected": "lookup",
+          "options": [
+            "repeat",
+            "lookup"
+          ],
+          "correct": false,
+          "gateway_ms": 595.583,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 137.87,
+              "server_ms": 104.676
+            }
+          ],
+          "choice": "repeat",
+          "input_tokens": 93,
+          "output_tokens": 1
+        },
+        {
+          "case": "citation",
+          "expected": "keyword",
+          "options": [
+            "keyword",
+            "concept"
+          ],
+          "correct": true,
+          "gateway_ms": 514.054,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 108.753,
+              "server_ms": 88.334
+            }
+          ],
+          "choice": "keyword",
+          "input_tokens": 97,
+          "output_tokens": 1
+        },
+        {
+          "case": "evidence",
+          "expected": "uncertain",
+          "options": [
+            "uncertain",
+            "supported"
+          ],
+          "correct": true,
+          "gateway_ms": 515.422,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 98.184,
+              "server_ms": 73.439
+            }
+          ],
+          "choice": "uncertain",
+          "input_tokens": 90,
+          "output_tokens": 1
+        },
+        {
+          "case": "artifact",
+          "expected": "frame",
+          "options": [
+            "article",
+            "frame"
+          ],
+          "correct": true,
+          "gateway_ms": 508.137,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 112.02,
+              "server_ms": 85.051
+            }
+          ],
+          "choice": "frame",
+          "input_tokens": 88,
+          "output_tokens": 1
+        },
+        {
+          "case": "freshness",
+          "expected": "observe",
+          "options": [
+            "drive",
+            "observe"
+          ],
+          "correct": false,
+          "gateway_ms": 488.319,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 89.153,
+              "server_ms": 83.267
+            }
+          ],
+          "choice": "drive",
+          "input_tokens": 86,
+          "output_tokens": 1
+        },
+        {
+          "case": "power",
+          "expected": "statistics",
+          "options": [
+            "statistics",
+            "retrieve"
+          ],
+          "correct": true,
+          "gateway_ms": 485.502,
+          "attempts": [
+            {
+              "status": 200,
+              "http_ms": 97.505,
+              "server_ms": 81.131
+            }
+          ],
+          "choice": "statistics",
+          "input_tokens": 87,
+          "output_tokens": 1
+        }
+      ]
+    }
+  ],
+  "gpu_samples": [
+    {
+      "time_unix": 1796272630.8642058,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 12
+    },
+    {
+      "time_unix": 1796272631.3749344,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 30
+    },
+    {
+      "time_unix": 1796272631.8876677,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 6
+    },
+    {
+      "time_unix": 1796272632.4028096,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 9
+    },
+    {
+      "time_unix": 1796272632.911924,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 68
+    },
+    {
+      "time_unix": 1796272633.416737,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 9
+    },
+    {
+      "time_unix": 1796272633.9253364,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 9
+    },
+    {
+      "time_unix": 1796272634.436094,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 40
+    },
+    {
+      "time_unix": 1796272634.9456728,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 18
+    },
+    {
+      "time_unix": 1796272635.4471512,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 6
+    },
+    {
+      "time_unix": 1796272635.9590826,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 36
+    },
+    {
+      "time_unix": 1796272636.4737256,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 9
+    },
+    {
+      "time_unix": 1796272636.987803,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 9
+    },
+    {
+      "time_unix": 1796272637.5025194,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 9
+    },
+    {
+      "time_unix": 1796272638.0176573,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 9
+    },
+    {
+      "time_unix": 1796272638.5194192,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 7
+    },
+    {
+      "time_unix": 1796272639.0338788,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 9
+    },
+    {
+      "time_unix": 1796272639.5491254,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 6
+    },
+    {
+      "time_unix": 1796272640.0626397,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 6
+    },
+    {
+      "time_unix": 1796272640.5644655,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 6
+    },
+    {
+      "time_unix": 1796272641.0760143,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 8
+    },
+    {
+      "time_unix": 1796272641.5870733,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 11
+    },
+    {
+      "time_unix": 1796272642.1000338,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 52
+    },
+    {
+      "time_unix": 1796272642.612496,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 3
+    },
+    {
+      "time_unix": 1796272643.1228187,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 9
+    },
+    {
+      "time_unix": 1796272643.6290133,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 27
+    },
+    {
+      "time_unix": 1796272644.1392398,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 10
+    },
+    {
+      "time_unix": 1796272644.6520312,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 76
+    },
+    {
+      "time_unix": 1796272645.1636841,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 16
+    },
+    {
+      "time_unix": 1796272645.6748817,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 9
+    },
+    {
+      "time_unix": 1796272646.185919,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 7
+    },
+    {
+      "time_unix": 1796272646.7007358,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 9
+    },
+    {
+      "time_unix": 1796272647.2142906,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 9
+    },
+    {
+      "time_unix": 1796272647.7261686,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 9
+    },
+    {
+      "time_unix": 1796272648.2374494,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 9
+    },
+    {
+      "time_unix": 1796272648.7506623,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 10
+    },
+    {
+      "time_unix": 1796272649.2644079,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 32
+    },
+    {
+      "time_unix": 1796272649.7746582,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 75
+    },
+    {
+      "time_unix": 1796272650.2903864,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 6
+    },
+    {
+      "time_unix": 1796272650.8054724,
+      "device": 0,
+      "used_mib": 1542,
+      "util_pct": 7
+    },
+    {
+      "time_unix": 1796272651.3059118,
+      "device": 0,
+      "used_mib": 1550,
+      "util_pct": 10
+    },
+    {
+      "time_unix": 1796272651.8193712,
+      "device": 0,
+      "used_mib": 1550,
+      "util_pct": 6
+    },
+    {
+      "time_unix": 1796272652.331712,
+      "device": 0,
+      "used_mib": 1550,
+      "util_pct": 17
+    },
+    {
+      "time_unix": 1796272652.8472927,
+      "device": 0,
+      "used_mib": 1550,
+      "util_pct": 9
+    },
+    {
+      "time_unix": 1796272653.350773,
+      "device": 0,
+      "used_mib": 1550,
+      "util_pct": 13
+    },
+    {
+      "time_unix": 1796272653.8587885,
+      "device": 0,
+      "used_mib": 1550,
+      "util_pct": 6
+    },
+    {
+      "time_unix": 1796272654.3708787,
+      "device": 0,
+      "used_mib": 1550,
+      "util_pct": 79
+    },
+    {
+      "time_unix": 1796272654.8729227,
+      "device": 0,
+      "used_mib": 1550,
+      "util_pct": 77
+    },
+    {
+      "time_unix": 1796272655.3845325,
+      "device": 0,
+      "used_mib": 1550,
+      "util_pct": 18
+    },
+    {
+      "time_unix": 1796272655.8959131,
+      "device": 0,
+      "used_mib": 1550,
+      "util_pct": 6
+    },
+    {
+      "time_unix": 1796272656.4099228,
+      "device": 0,
+      "used_mib": 1550,
+      "util_pct": 6
+    }
+  ]
+}

@@ -1,0 +1,1871 @@
+{
+  "task_sha256": "2a9a108c0a6e62aacfa78d79dab7952e1fa01821210b727a85c82bf1657ec986",
+  "model_revision": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+  "packages": {
+    "psycopg": "3.3.9",
+    "pydantic": "2.14.4",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "conditions": "Sequential requests against a resident model. Each run creates a fresh durable task and workspace. Backend groups run in configured order. Times include SQL, tools and verification.",
+  "summary": [
+    {
+      "mode": "deterministic",
+      "backend": "lexical",
+      "tasks": 10,
+      "verified": 10,
+      "median_seconds": 0.31,
+      "tool_calls": 54,
+      "model_calls": 0,
+      "input_tokens": 0
+    },
+    {
+      "mode": "multi",
+      "backend": "lexical",
+      "tasks": 10,
+      "verified": 6,
+      "median_seconds": 0.4952,
+      "tool_calls": 82,
+      "model_calls": 22,
+      "input_tokens": 0
+    },
+    {
+      "mode": "single",
+      "backend": "lexical",
+      "tasks": 10,
+      "verified": 10,
+      "median_seconds": 0.5445,
+      "tool_calls": 66,
+      "model_calls": 12,
+      "input_tokens": 0
+    },
+    {
+      "mode": "multi",
+      "backend": "routed",
+      "tasks": 10,
+      "verified": 10,
+      "median_seconds": 2.8721,
+      "tool_calls": 82,
+      "model_calls": 22,
+      "input_tokens": 2480
+    },
+    {
+      "mode": "single",
+      "backend": "routed",
+      "tasks": 10,
+      "verified": 10,
+      "median_seconds": 1.0885,
+      "tool_calls": 66,
+      "model_calls": 12,
+      "input_tokens": 1092
+    },
+    {
+      "mode": "multi",
+      "backend": "transformers",
+      "tasks": 10,
+      "verified": 10,
+      "median_seconds": 1.8579,
+      "tool_calls": 82,
+      "model_calls": 22,
+      "input_tokens": 2680
+    },
+    {
+      "mode": "single",
+      "backend": "transformers",
+      "tasks": 10,
+      "verified": 10,
+      "median_seconds": 1.1664,
+      "tool_calls": 66,
+      "model_calls": 12,
+      "input_tokens": 1292
+    }
+  ],
+  "runs": [
+    {
+      "case": "s01",
+      "mode": "deterministic",
+      "backend": "lexical",
+      "attempt": 1,
+      "task_id": "a8eb51a1-0dd5-41b4-b891-beedaf3cb06b",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.3135,
+      "model_decisions": [],
+      "attempted_tool_calls": 4,
+      "failures": []
+    },
+    {
+      "case": "s02",
+      "mode": "deterministic",
+      "backend": "lexical",
+      "attempt": 1,
+      "task_id": "877eeead-25c9-42a7-a2ba-df6d662c9834",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.2915,
+      "model_decisions": [],
+      "attempted_tool_calls": 4,
+      "failures": []
+    },
+    {
+      "case": "s03",
+      "mode": "deterministic",
+      "backend": "lexical",
+      "attempt": 1,
+      "task_id": "1d48afb9-a730-459b-a47a-fa270923840e",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.2376,
+      "model_decisions": [],
+      "attempted_tool_calls": 3,
+      "failures": []
+    },
+    {
+      "case": "b01",
+      "mode": "deterministic",
+      "backend": "lexical",
+      "attempt": 1,
+      "task_id": "3ea444e1-fa49-4e6d-8db7-5dc38940e0d4",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.4332,
+      "model_decisions": [],
+      "attempted_tool_calls": 6,
+      "failures": []
+    },
+    {
+      "case": "b02",
+      "mode": "deterministic",
+      "backend": "lexical",
+      "attempt": 1,
+      "task_id": "f8c1dd09-1af7-42f5-9aa1-14fcbac86469",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.6586,
+      "model_decisions": [],
+      "attempted_tool_calls": 10,
+      "failures": []
+    },
+    {
+      "case": "s01",
+      "mode": "deterministic",
+      "backend": "lexical",
+      "attempt": 2,
+      "task_id": "29899620-3587-4423-bac7-4c1e6191cee0",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.2667,
+      "model_decisions": [],
+      "attempted_tool_calls": 4,
+      "failures": []
+    },
+    {
+      "case": "s02",
+      "mode": "deterministic",
+      "backend": "lexical",
+      "attempt": 2,
+      "task_id": "227c0bd7-ce4f-465c-8675-9ac16bde3ccb",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.3066,
+      "model_decisions": [],
+      "attempted_tool_calls": 4,
+      "failures": []
+    },
+    {
+      "case": "s03",
+      "mode": "deterministic",
+      "backend": "lexical",
+      "attempt": 2,
+      "task_id": "9e8e1c0c-cab1-4e4a-83fd-431b6673e573",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.2181,
+      "model_decisions": [],
+      "attempted_tool_calls": 3,
+      "failures": []
+    },
+    {
+      "case": "b01",
+      "mode": "deterministic",
+      "backend": "lexical",
+      "attempt": 2,
+      "task_id": "0b72d11c-b993-4195-aa43-f57bf0cad1cd",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.4824,
+      "model_decisions": [],
+      "attempted_tool_calls": 6,
+      "failures": []
+    },
+    {
+      "case": "b02",
+      "mode": "deterministic",
+      "backend": "lexical",
+      "attempt": 2,
+      "task_id": "f6ff7ba3-40f8-407a-94ed-fe82bbce74eb",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.7306,
+      "model_decisions": [],
+      "attempted_tool_calls": 10,
+      "failures": []
+    },
+    {
+      "case": "s01",
+      "mode": "single",
+      "backend": "lexical",
+      "attempt": 1,
+      "task_id": "014e3300-9853-4121-a929-2e2ad386631b",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.3767,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "hybrid",
+          "backend": "lexical",
+          "latency_ms": 0.18569990061223507,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "attempted_tool_calls": 5,
+      "failures": []
+    },
+    {
+      "case": "s02",
+      "mode": "single",
+      "backend": "lexical",
+      "attempt": 1,
+      "task_id": "501e6602-2f00-42a3-8919-d868fd71da80",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.3825,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "hybrid",
+          "backend": "lexical",
+          "latency_ms": 0.18250010907649994,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "attempted_tool_calls": 5,
+      "failures": []
+    },
+    {
+      "case": "s03",
+      "mode": "single",
+      "backend": "lexical",
+      "attempt": 1,
+      "task_id": "54d6249b-a41d-4081-99d3-4e6f04fa8391",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.2642,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "attrition",
+          "backend": "lexical",
+          "latency_ms": 0.14280015602707863,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "attempted_tool_calls": 4,
+      "failures": []
+    },
+    {
+      "case": "b01",
+      "mode": "single",
+      "backend": "lexical",
+      "attempt": 1,
+      "task_id": "1d755ca5-c653-4381-a925-5525ea8b3b97",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.6705,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "stop",
+          "backend": "lexical",
+          "latency_ms": 0.17170002683997154,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "attempted_tool_calls": 7,
+      "failures": []
+    },
+    {
+      "case": "b02",
+      "mode": "single",
+      "backend": "lexical",
+      "attempt": 1,
+      "task_id": "5c222389-2c26-44d3-a9d0-42916bc947f1",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 1.6214,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "stop",
+          "backend": "lexical",
+          "latency_ms": 0.21949992515146732,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "stop",
+          "backend": "lexical",
+          "latency_ms": 0.21229987032711506,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "attempted_tool_calls": 12,
+      "failures": []
+    },
+    {
+      "case": "s01",
+      "mode": "single",
+      "backend": "lexical",
+      "attempt": 2,
+      "task_id": "cdbe600b-2345-4b11-b0fe-5194d478a117",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.5313,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "hybrid",
+          "backend": "lexical",
+          "latency_ms": 0.32240012660622597,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "attempted_tool_calls": 5,
+      "failures": []
+    },
+    {
+      "case": "s02",
+      "mode": "single",
+      "backend": "lexical",
+      "attempt": 2,
+      "task_id": "dc0ddacd-6768-4160-811c-9f65eaa5eaf5",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.5577,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "hybrid",
+          "backend": "lexical",
+          "latency_ms": 0.18230010755360126,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "attempted_tool_calls": 5,
+      "failures": []
+    },
+    {
+      "case": "s03",
+      "mode": "single",
+      "backend": "lexical",
+      "attempt": 2,
+      "task_id": "125bf41c-4dad-4895-b56c-7080dfd27702",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.2711,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "attrition",
+          "backend": "lexical",
+          "latency_ms": 0.16729999333620071,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "attempted_tool_calls": 4,
+      "failures": []
+    },
+    {
+      "case": "b01",
+      "mode": "single",
+      "backend": "lexical",
+      "attempt": 2,
+      "task_id": "1185314e-d0ef-492a-bd85-ad8150f7dcb6",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.5935,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "stop",
+          "backend": "lexical",
+          "latency_ms": 0.16080006025731564,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "attempted_tool_calls": 7,
+      "failures": []
+    },
+    {
+      "case": "b02",
+      "mode": "single",
+      "backend": "lexical",
+      "attempt": 2,
+      "task_id": "68df56b2-3f32-49b9-9eff-488cf2ad692a",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.8697,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "stop",
+          "backend": "lexical",
+          "latency_ms": 0.14210003428161144,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "stop",
+          "backend": "lexical",
+          "latency_ms": 0.17010001465678215,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "attempted_tool_calls": 12,
+      "failures": []
+    },
+    {
+      "case": "s01",
+      "mode": "multi",
+      "backend": "lexical",
+      "attempt": 1,
+      "task_id": "b5810d22-0353-487f-8efa-a67a1e7c4d54",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.4836,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "hybrid",
+          "backend": "lexical",
+          "latency_ms": 0.1735000405460596,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "design",
+          "backend": "lexical",
+          "latency_ms": 0.20519993267953396,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "attempted_tool_calls": 6,
+      "failures": []
+    },
+    {
+      "case": "s02",
+      "mode": "multi",
+      "backend": "lexical",
+      "attempt": 1,
+      "task_id": "ab2e7339-eb54-42b3-99ab-2ab3d42ccb37",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.4903,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "hybrid",
+          "backend": "lexical",
+          "latency_ms": 0.16990001313388348,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "design",
+          "backend": "lexical",
+          "latency_ms": 0.19959989003837109,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "attempted_tool_calls": 6,
+      "failures": []
+    },
+    {
+      "case": "s03",
+      "mode": "multi",
+      "backend": "lexical",
+      "attempt": 1,
+      "task_id": "83022030-83f8-4df4-ab28-0750da2f3291",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.2808,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "attrition",
+          "backend": "lexical",
+          "latency_ms": 0.1509001012891531,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "attempted_tool_calls": 4,
+      "failures": []
+    },
+    {
+      "case": "b01",
+      "mode": "multi",
+      "backend": "lexical",
+      "attempt": 1,
+      "task_id": "09eb0382-9675-4ca3-9c6a-5f062db8cb61",
+      "status": "failed",
+      "verified": false,
+      "elapsed_seconds": 0.7146,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "stop",
+          "backend": "lexical",
+          "latency_ms": 0.16769999638199806,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "abstain",
+          "backend": "lexical",
+          "latency_ms": 0.1572000328451395,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "attempted_tool_calls": 9,
+      "failures": []
+    },
+    {
+      "case": "b02",
+      "mode": "multi",
+      "backend": "lexical",
+      "attempt": 1,
+      "task_id": "33689a19-d85e-4bf8-9dc0-5cc1763f2f71",
+      "status": "failed",
+      "verified": false,
+      "elapsed_seconds": 1.0935,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "stop",
+          "backend": "lexical",
+          "latency_ms": 0.1767000649124384,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "abstain",
+          "backend": "lexical",
+          "latency_ms": 0.11450005695223808,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "stop",
+          "backend": "lexical",
+          "latency_ms": 0.1751999370753765,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "abstain",
+          "backend": "lexical",
+          "latency_ms": 0.16080006025731564,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "attempted_tool_calls": 16,
+      "failures": []
+    },
+    {
+      "case": "s01",
+      "mode": "multi",
+      "backend": "lexical",
+      "attempt": 2,
+      "task_id": "472ad7e3-0fcd-4944-8aae-c7307a183391",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.5002,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "hybrid",
+          "backend": "lexical",
+          "latency_ms": 0.17710006795823574,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "design",
+          "backend": "lexical",
+          "latency_ms": 0.43349992483854294,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "attempted_tool_calls": 6,
+      "failures": []
+    },
+    {
+      "case": "s02",
+      "mode": "multi",
+      "backend": "lexical",
+      "attempt": 2,
+      "task_id": "30b7b77b-575f-466a-b1ac-500d4ebb7a62",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.4045,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "hybrid",
+          "backend": "lexical",
+          "latency_ms": 0.121300108730793,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "design",
+          "backend": "lexical",
+          "latency_ms": 0.19349996000528336,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "attempted_tool_calls": 6,
+      "failures": []
+    },
+    {
+      "case": "s03",
+      "mode": "multi",
+      "backend": "lexical",
+      "attempt": 2,
+      "task_id": "a639766c-0c13-44da-813a-d748cd988317",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.233,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "attrition",
+          "backend": "lexical",
+          "latency_ms": 0.14830008149147034,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "attempted_tool_calls": 4,
+      "failures": []
+    },
+    {
+      "case": "b01",
+      "mode": "multi",
+      "backend": "lexical",
+      "attempt": 2,
+      "task_id": "1929d7a1-9409-47c6-b8d0-a7587017aa47",
+      "status": "failed",
+      "verified": false,
+      "elapsed_seconds": 0.6346,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "stop",
+          "backend": "lexical",
+          "latency_ms": 0.17359992489218712,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "abstain",
+          "backend": "lexical",
+          "latency_ms": 0.1150001771748066,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "attempted_tool_calls": 9,
+      "failures": []
+    },
+    {
+      "case": "b02",
+      "mode": "multi",
+      "backend": "lexical",
+      "attempt": 2,
+      "task_id": "6d5ce80e-eca5-44cb-b531-a29b497c5ee1",
+      "status": "failed",
+      "verified": false,
+      "elapsed_seconds": 0.9953,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "stop",
+          "backend": "lexical",
+          "latency_ms": 0.17000013031065464,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "abstain",
+          "backend": "lexical",
+          "latency_ms": 0.14839996583759785,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "stop",
+          "backend": "lexical",
+          "latency_ms": 0.13399985618889332,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "abstain",
+          "backend": "lexical",
+          "latency_ms": 0.148500083014369,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "attempted_tool_calls": 16,
+      "failures": []
+    },
+    {
+      "case": "s01",
+      "mode": "single",
+      "backend": "transformers",
+      "attempt": 1,
+      "task_id": "b6a37097-b65c-46be-a0e6-1b3a1c0a618a",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 1.4946,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "hybrid",
+          "backend": "transformers",
+          "latency_ms": 1066.202900139615,
+          "input_tokens": 100,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 5,
+      "failures": []
+    },
+    {
+      "case": "s02",
+      "mode": "single",
+      "backend": "transformers",
+      "attempt": 1,
+      "task_id": "3b810e65-d840-4787-85b2-05d8262ef212",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 1.0116,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "hybrid",
+          "backend": "transformers",
+          "latency_ms": 636.2578000407666,
+          "input_tokens": 101,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 5,
+      "failures": []
+    },
+    {
+      "case": "s03",
+      "mode": "single",
+      "backend": "transformers",
+      "attempt": 1,
+      "task_id": "87a88a2c-ad6d-4820-84b5-91d9fbfd6309",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.9392,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "precision",
+          "backend": "transformers",
+          "latency_ms": 648.0882000178099,
+          "input_tokens": 92,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 4,
+      "failures": []
+    },
+    {
+      "case": "b01",
+      "mode": "single",
+      "backend": "transformers",
+      "attempt": 1,
+      "task_id": "820ccb3e-0a7f-4846-9fb1-5c61c1e21d03",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 1.2643,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "reroute",
+          "backend": "transformers",
+          "latency_ms": 665.6760000623763,
+          "input_tokens": 118,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 7,
+      "failures": []
+    },
+    {
+      "case": "b02",
+      "mode": "single",
+      "backend": "transformers",
+      "attempt": 1,
+      "task_id": "dc54cece-140d-479f-a1f5-e80cc3c4cc67",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 2.6168,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "reroute",
+          "backend": "transformers",
+          "latency_ms": 936.3292001653463,
+          "input_tokens": 118,
+          "output_tokens": 1
+        },
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "reroute",
+          "backend": "transformers",
+          "latency_ms": 625.3221000079066,
+          "input_tokens": 117,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 12,
+      "failures": []
+    },
+    {
+      "case": "s01",
+      "mode": "single",
+      "backend": "transformers",
+      "attempt": 2,
+      "task_id": "447fd8fe-9c77-40cc-b020-fac2eab9952c",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 1.0444,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "hybrid",
+          "backend": "transformers",
+          "latency_ms": 669.5115999318659,
+          "input_tokens": 100,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 5,
+      "failures": []
+    },
+    {
+      "case": "s02",
+      "mode": "single",
+      "backend": "transformers",
+      "attempt": 2,
+      "task_id": "85fde3fb-5a41-4782-b606-1476326334d0",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.9328,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "hybrid",
+          "backend": "transformers",
+          "latency_ms": 582.973700016737,
+          "input_tokens": 101,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 5,
+      "failures": []
+    },
+    {
+      "case": "s03",
+      "mode": "single",
+      "backend": "transformers",
+      "attempt": 2,
+      "task_id": "fed7fd8b-35b3-47a5-a2e1-b725ba259511",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 1.0685,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "precision",
+          "backend": "transformers",
+          "latency_ms": 770.114199956879,
+          "input_tokens": 92,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 4,
+      "failures": []
+    },
+    {
+      "case": "b01",
+      "mode": "single",
+      "backend": "transformers",
+      "attempt": 2,
+      "task_id": "1a4482e3-4df8-4671-97e2-371fd3d9a728",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 1.2649,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "reroute",
+          "backend": "transformers",
+          "latency_ms": 733.1429000478238,
+          "input_tokens": 118,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 7,
+      "failures": []
+    },
+    {
+      "case": "b02",
+      "mode": "single",
+      "backend": "transformers",
+      "attempt": 2,
+      "task_id": "c6934fc9-b2da-4a90-b687-8fb9afcbd0bb",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 1.9248,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "reroute",
+          "backend": "transformers",
+          "latency_ms": 578.9799999911338,
+          "input_tokens": 118,
+          "output_tokens": 1
+        },
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "reroute",
+          "backend": "transformers",
+          "latency_ms": 548.0256001465023,
+          "input_tokens": 117,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 12,
+      "failures": []
+    },
+    {
+      "case": "s01",
+      "mode": "multi",
+      "backend": "transformers",
+      "attempt": 1,
+      "task_id": "3ee9e076-7d6c-4322-9e03-b2b82742f122",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 1.7087,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "hybrid",
+          "backend": "transformers",
+          "latency_ms": 598.5439999494702,
+          "input_tokens": 100,
+          "output_tokens": 1
+        },
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "design",
+          "backend": "transformers",
+          "latency_ms": 661.8245001882315,
+          "input_tokens": 169,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 6,
+      "failures": []
+    },
+    {
+      "case": "s02",
+      "mode": "multi",
+      "backend": "transformers",
+      "attempt": 1,
+      "task_id": "7eeb2dbe-0860-47d6-ae1c-cd86a53acb42",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 2.007,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "hybrid",
+          "backend": "transformers",
+          "latency_ms": 638.1556999403983,
+          "input_tokens": 101,
+          "output_tokens": 1
+        },
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "design",
+          "backend": "transformers",
+          "latency_ms": 734.4370000064373,
+          "input_tokens": 170,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 6,
+      "failures": []
+    },
+    {
+      "case": "s03",
+      "mode": "multi",
+      "backend": "transformers",
+      "attempt": 1,
+      "task_id": "c31949cf-c108-472c-a938-d1b9d0f0c19b",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.923,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "precision",
+          "backend": "transformers",
+          "latency_ms": 639.5385998766869,
+          "input_tokens": 92,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 4,
+      "failures": []
+    },
+    {
+      "case": "b01",
+      "mode": "multi",
+      "backend": "transformers",
+      "attempt": 1,
+      "task_id": "3d496d3d-75ee-48ea-82bd-ec6b31626d0e",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 2.2089,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "reroute",
+          "backend": "transformers",
+          "latency_ms": 591.1620000842959,
+          "input_tokens": 119,
+          "output_tokens": 1
+        },
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "retain",
+          "backend": "transformers",
+          "latency_ms": 824.9909000005573,
+          "input_tokens": 117,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 9,
+      "failures": []
+    },
+    {
+      "case": "b02",
+      "mode": "multi",
+      "backend": "transformers",
+      "attempt": 1,
+      "task_id": "6db64cd5-4b82-419a-a549-ffff47cd48ed",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 3.7483,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "reroute",
+          "backend": "transformers",
+          "latency_ms": 632.3138999287039,
+          "input_tokens": 119,
+          "output_tokens": 1
+        },
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "retain",
+          "backend": "transformers",
+          "latency_ms": 657.2324999142438,
+          "input_tokens": 117,
+          "output_tokens": 1
+        },
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "reroute",
+          "backend": "transformers",
+          "latency_ms": 693.6981999315321,
+          "input_tokens": 118,
+          "output_tokens": 1
+        },
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "retain",
+          "backend": "transformers",
+          "latency_ms": 724.932000041008,
+          "input_tokens": 118,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 16,
+      "failures": []
+    },
+    {
+      "case": "s01",
+      "mode": "multi",
+      "backend": "transformers",
+      "attempt": 2,
+      "task_id": "cc017984-f4e8-45a2-9f9b-2de60b22cfb9",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 1.671,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "hybrid",
+          "backend": "transformers",
+          "latency_ms": 626.3954001478851,
+          "input_tokens": 100,
+          "output_tokens": 1
+        },
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "design",
+          "backend": "transformers",
+          "latency_ms": 615.8278998918831,
+          "input_tokens": 169,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 6,
+      "failures": []
+    },
+    {
+      "case": "s02",
+      "mode": "multi",
+      "backend": "transformers",
+      "attempt": 2,
+      "task_id": "843738df-1694-468f-864e-a25e2abd2988",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 1.6151,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "hybrid",
+          "backend": "transformers",
+          "latency_ms": 608.3178999833763,
+          "input_tokens": 101,
+          "output_tokens": 1
+        },
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "design",
+          "backend": "transformers",
+          "latency_ms": 589.8051999974996,
+          "input_tokens": 170,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 6,
+      "failures": []
+    },
+    {
+      "case": "s03",
+      "mode": "multi",
+      "backend": "transformers",
+      "attempt": 2,
+      "task_id": "9c36f0e4-6637-4dd8-b63d-52e5757fb2a0",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.8818,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "precision",
+          "backend": "transformers",
+          "latency_ms": 632.0281999651343,
+          "input_tokens": 92,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 4,
+      "failures": []
+    },
+    {
+      "case": "b01",
+      "mode": "multi",
+      "backend": "transformers",
+      "attempt": 2,
+      "task_id": "5afa1d08-bbf3-4298-8124-a32ecf84acee",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 2.4687,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "reroute",
+          "backend": "transformers",
+          "latency_ms": 636.436500120908,
+          "input_tokens": 119,
+          "output_tokens": 1
+        },
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "retain",
+          "backend": "transformers",
+          "latency_ms": 1124.182099942118,
+          "input_tokens": 117,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 9,
+      "failures": []
+    },
+    {
+      "case": "b02",
+      "mode": "multi",
+      "backend": "transformers",
+      "attempt": 2,
+      "task_id": "b7b95caa-ae2d-430a-82e3-c495cb4b1e8f",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 4.0315,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "reroute",
+          "backend": "transformers",
+          "latency_ms": 841.6865000035614,
+          "input_tokens": 119,
+          "output_tokens": 1
+        },
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "retain",
+          "backend": "transformers",
+          "latency_ms": 623.0340998154134,
+          "input_tokens": 117,
+          "output_tokens": 1
+        },
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "reroute",
+          "backend": "transformers",
+          "latency_ms": 618.2559998705983,
+          "input_tokens": 118,
+          "output_tokens": 1
+        },
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "retain",
+          "backend": "transformers",
+          "latency_ms": 692.2392998822033,
+          "input_tokens": 118,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 16,
+      "failures": []
+    },
+    {
+      "case": "s01",
+      "mode": "single",
+      "backend": "routed",
+      "attempt": 1,
+      "task_id": "32e58aba-1eb6-468c-8e01-da579472da72",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.4493,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "hybrid",
+          "backend": "lexical",
+          "latency_ms": 0.5384001415222883,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "attempted_tool_calls": 5,
+      "failures": []
+    },
+    {
+      "case": "s02",
+      "mode": "single",
+      "backend": "routed",
+      "attempt": 1,
+      "task_id": "11ff72c9-cd5b-4d03-9ece-f0bfce3d421d",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 1.0728,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "hybrid",
+          "backend": "transformers",
+          "latency_ms": 675.4109000321478,
+          "input_tokens": 101,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 5,
+      "failures": []
+    },
+    {
+      "case": "s03",
+      "mode": "single",
+      "backend": "routed",
+      "attempt": 1,
+      "task_id": "2f83952f-9c90-4854-a46f-9e00b9b2c405",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.9844,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "precision",
+          "backend": "transformers",
+          "latency_ms": 722.495200112462,
+          "input_tokens": 92,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 4,
+      "failures": []
+    },
+    {
+      "case": "b01",
+      "mode": "single",
+      "backend": "routed",
+      "attempt": 1,
+      "task_id": "5e06cd43-844c-4272-8ceb-1ec3ebebd8df",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 1.4873,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "reroute",
+          "backend": "transformers",
+          "latency_ms": 888.1842999253422,
+          "input_tokens": 118,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 7,
+      "failures": []
+    },
+    {
+      "case": "b02",
+      "mode": "single",
+      "backend": "routed",
+      "attempt": 1,
+      "task_id": "8c66192c-879b-419b-a626-dafa0eac9dad",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 2.2481,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "reroute",
+          "backend": "transformers",
+          "latency_ms": 698.3072001021355,
+          "input_tokens": 118,
+          "output_tokens": 1
+        },
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "reroute",
+          "backend": "transformers",
+          "latency_ms": 609.6502000000328,
+          "input_tokens": 117,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 12,
+      "failures": []
+    },
+    {
+      "case": "s01",
+      "mode": "single",
+      "backend": "routed",
+      "attempt": 2,
+      "task_id": "fae38ab8-f2e3-452b-9f08-88b33b7aa369",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.4243,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "hybrid",
+          "backend": "lexical",
+          "latency_ms": 0.16249995678663254,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "attempted_tool_calls": 5,
+      "failures": []
+    },
+    {
+      "case": "s02",
+      "mode": "single",
+      "backend": "routed",
+      "attempt": 2,
+      "task_id": "25a7b46a-0642-4b39-ba79-c4c8e23063f8",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 1.3004,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "hybrid",
+          "backend": "transformers",
+          "latency_ms": 832.4656002223492,
+          "input_tokens": 101,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 5,
+      "failures": []
+    },
+    {
+      "case": "s03",
+      "mode": "single",
+      "backend": "routed",
+      "attempt": 2,
+      "task_id": "d95d0627-b76d-45d9-b06f-93b06a28da44",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 0.8217,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "precision",
+          "backend": "transformers",
+          "latency_ms": 574.431800050661,
+          "input_tokens": 92,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 4,
+      "failures": []
+    },
+    {
+      "case": "b01",
+      "mode": "single",
+      "backend": "routed",
+      "attempt": 2,
+      "task_id": "a87b41fe-16ce-4a1e-b6b6-1f7b3ab9ec43",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 1.1042,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "reroute",
+          "backend": "transformers",
+          "latency_ms": 607.3659001849592,
+          "input_tokens": 118,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 7,
+      "failures": []
+    },
+    {
+      "case": "b02",
+      "mode": "single",
+      "backend": "routed",
+      "attempt": 2,
+      "task_id": "81245ed0-c401-462c-9581-acd595d7985d",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 2.136,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "reroute",
+          "backend": "transformers",
+          "latency_ms": 728.1333000864834,
+          "input_tokens": 118,
+          "output_tokens": 1
+        },
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "reroute",
+          "backend": "transformers",
+          "latency_ms": 589.3625000026077,
+          "input_tokens": 117,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 12,
+      "failures": []
+    },
+    {
+      "case": "s01",
+      "mode": "multi",
+      "backend": "routed",
+      "attempt": 1,
+      "task_id": "67ca1472-f8b4-4e07-8d50-ca163151e038",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 1.3184,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "hybrid",
+          "backend": "lexical",
+          "latency_ms": 0.20830007269978523,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "design",
+          "backend": "transformers",
+          "latency_ms": 634.0795999858528,
+          "input_tokens": 169,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 6,
+      "failures": []
+    },
+    {
+      "case": "s02",
+      "mode": "multi",
+      "backend": "routed",
+      "attempt": 1,
+      "task_id": "5c84d758-f765-4511-9041-9260c0d4ff06",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 2.3774,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "hybrid",
+          "backend": "transformers",
+          "latency_ms": 722.5635000504553,
+          "input_tokens": 101,
+          "output_tokens": 1
+        },
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "design",
+          "backend": "transformers",
+          "latency_ms": 1153.2687998842448,
+          "input_tokens": 170,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 6,
+      "failures": []
+    },
+    {
+      "case": "s03",
+      "mode": "multi",
+      "backend": "routed",
+      "attempt": 1,
+      "task_id": "15973957-be77-482f-b792-eeb72baa9cc2",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 1.0445,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "precision",
+          "backend": "transformers",
+          "latency_ms": 749.8293998651206,
+          "input_tokens": 92,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 4,
+      "failures": []
+    },
+    {
+      "case": "b01",
+      "mode": "multi",
+      "backend": "routed",
+      "attempt": 1,
+      "task_id": "a02b3439-24cb-48c7-999e-3325dcb5464c",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 3.0242,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "reroute",
+          "backend": "transformers",
+          "latency_ms": 834.8592999391258,
+          "input_tokens": 119,
+          "output_tokens": 1
+        },
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "retain",
+          "backend": "transformers",
+          "latency_ms": 1125.0836998224258,
+          "input_tokens": 117,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 9,
+      "failures": []
+    },
+    {
+      "case": "b02",
+      "mode": "multi",
+      "backend": "routed",
+      "attempt": 1,
+      "task_id": "589dcbe4-7176-42e8-86bc-e2985cdb21a2",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 6.2345,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "reroute",
+          "backend": "transformers",
+          "latency_ms": 1036.6094999480993,
+          "input_tokens": 119,
+          "output_tokens": 1
+        },
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "retain",
+          "backend": "transformers",
+          "latency_ms": 921.9810999929905,
+          "input_tokens": 117,
+          "output_tokens": 1
+        },
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "reroute",
+          "backend": "transformers",
+          "latency_ms": 877.2285999730229,
+          "input_tokens": 118,
+          "output_tokens": 1
+        },
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "retain",
+          "backend": "transformers",
+          "latency_ms": 1054.2532000690699,
+          "input_tokens": 118,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 16,
+      "failures": []
+    },
+    {
+      "case": "s01",
+      "mode": "multi",
+      "backend": "routed",
+      "attempt": 2,
+      "task_id": "6b49186c-49c8-40ad-b59d-1f048457ca1b",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 2.7201,
+      "model_decisions": [
+        {
+          "model": "menu-tfidf-v1",
+          "choice": "hybrid",
+          "backend": "lexical",
+          "latency_ms": 0.20910007879137993,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "design",
+          "backend": "transformers",
+          "latency_ms": 1259.236800018698,
+          "input_tokens": 169,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 6,
+      "failures": []
+    },
+    {
+      "case": "s02",
+      "mode": "multi",
+      "backend": "routed",
+      "attempt": 2,
+      "task_id": "12f205e6-4967-4173-a433-36109bf8fe1e",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 3.321,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "hybrid",
+          "backend": "transformers",
+          "latency_ms": 997.2825997974724,
+          "input_tokens": 101,
+          "output_tokens": 1
+        },
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "design",
+          "backend": "transformers",
+          "latency_ms": 933.5856998804957,
+          "input_tokens": 170,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 6,
+      "failures": []
+    },
+    {
+      "case": "s03",
+      "mode": "multi",
+      "backend": "routed",
+      "attempt": 2,
+      "task_id": "a063cf59-2a69-4e97-b1f8-47b0b71297f0",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 1.6919,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "precision",
+          "backend": "transformers",
+          "latency_ms": 971.6262998990715,
+          "input_tokens": 92,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 4,
+      "failures": []
+    },
+    {
+      "case": "b01",
+      "mode": "multi",
+      "backend": "routed",
+      "attempt": 2,
+      "task_id": "c4996c8a-c9c9-4220-9fdf-c0e7b5300209",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 5.3502,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "reroute",
+          "backend": "transformers",
+          "latency_ms": 1284.3300998210907,
+          "input_tokens": 119,
+          "output_tokens": 1
+        },
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "retain",
+          "backend": "transformers",
+          "latency_ms": 1258.9253999758512,
+          "input_tokens": 117,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 9,
+      "failures": []
+    },
+    {
+      "case": "b02",
+      "mode": "multi",
+      "backend": "routed",
+      "attempt": 2,
+      "task_id": "a6f75ef1-558f-4ec4-928b-f60148f83a3a",
+      "status": "completed",
+      "verified": true,
+      "elapsed_seconds": 7.1421,
+      "model_decisions": [
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "reroute",
+          "backend": "transformers",
+          "latency_ms": 1283.506500069052,
+          "input_tokens": 119,
+          "output_tokens": 1
+        },
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "retain",
+          "backend": "transformers",
+          "latency_ms": 1093.4278999920934,
+          "input_tokens": 117,
+          "output_tokens": 1
+        },
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "reroute",
+          "backend": "transformers",
+          "latency_ms": 1225.5458999425173,
+          "input_tokens": 118,
+          "output_tokens": 1
+        },
+        {
+          "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+          "choice": "retain",
+          "backend": "transformers",
+          "latency_ms": 1027.8042000718415,
+          "input_tokens": 118,
+          "output_tokens": 1
+        }
+      ],
+      "attempted_tool_calls": 16,
+      "failures": []
+    }
+  ]
+}

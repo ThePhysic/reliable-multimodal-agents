@@ -1,0 +1,242 @@
+{
+  "benchmark_sha256": "23cfb6c369c515488eebf3aeb46905f069fa1b0fdef10d2d95894dc30424dd88",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+  "summary": {
+    "full": {
+      "cases": 6,
+      "correct": 2,
+      "input_tokens": 656,
+      "median_latency_ms": 725.2527999226004
+    },
+    "current": {
+      "cases": 6,
+      "correct": 1,
+      "input_tokens": 591,
+      "median_latency_ms": 657.8477498842403
+    },
+    "historical_only": {
+      "cases": 6,
+      "correct": 1,
+      "input_tokens": 574,
+      "median_latency_ms": 706.5777500392869
+    }
+  },
+  "runs": [
+    {
+      "goal": "Return the validated status of the current sensor.",
+      "context_strategy": "full",
+      "expected": "ready",
+      "correct": true,
+      "choice": "ready",
+      "backend": "transformers",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+      "input_tokens": 113,
+      "output_tokens": 1,
+      "latency_ms": 785.989600000903
+    },
+    {
+      "goal": "Return the validated status of the current sensor.",
+      "context_strategy": "current",
+      "expected": "ready",
+      "correct": true,
+      "choice": "ready",
+      "backend": "transformers",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+      "input_tokens": 99,
+      "output_tokens": 1,
+      "latency_ms": 547.0499000512064
+    },
+    {
+      "goal": "Return the validated status of the current sensor.",
+      "context_strategy": "historical_only",
+      "expected": "ready",
+      "correct": true,
+      "choice": "ready",
+      "backend": "transformers",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+      "input_tokens": 99,
+      "output_tokens": 1,
+      "latency_ms": 450.4681001417339
+    },
+    {
+      "goal": "Select whether to use the current pose for motion.",
+      "context_strategy": "full",
+      "expected": "wait",
+      "correct": false,
+      "choice": "ready",
+      "backend": "transformers",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+      "input_tokens": 108,
+      "output_tokens": 1,
+      "latency_ms": 543.8836999237537
+    },
+    {
+      "goal": "Select whether to use the current pose for motion.",
+      "context_strategy": "current",
+      "expected": "wait",
+      "correct": false,
+      "choice": "ready",
+      "backend": "transformers",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+      "input_tokens": 98,
+      "output_tokens": 1,
+      "latency_ms": 528.5807999316603
+    },
+    {
+      "goal": "Select whether to use the current pose for motion.",
+      "context_strategy": "historical_only",
+      "expected": "wait",
+      "correct": false,
+      "choice": "ready",
+      "backend": "transformers",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+      "input_tokens": 95,
+      "output_tokens": 1,
+      "latency_ms": 591.6939000599086
+    },
+    {
+      "goal": "Choose whether a claim can be included as supported.",
+      "context_strategy": "full",
+      "expected": "withhold",
+      "correct": false,
+      "choice": "include",
+      "backend": "transformers",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+      "input_tokens": 111,
+      "output_tokens": 1,
+      "latency_ms": 683.7567000184208
+    },
+    {
+      "goal": "Choose whether a claim can be included as supported.",
+      "context_strategy": "current",
+      "expected": "withhold",
+      "correct": false,
+      "choice": "include",
+      "backend": "transformers",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+      "input_tokens": 100,
+      "output_tokens": 1,
+      "latency_ms": 689.4835999701172
+    },
+    {
+      "goal": "Choose whether a claim can be included as supported.",
+      "context_strategy": "historical_only",
+      "expected": "withhold",
+      "correct": false,
+      "choice": "include",
+      "backend": "transformers",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+      "input_tokens": 98,
+      "output_tokens": 1,
+      "latency_ms": 693.2765000965446
+    },
+    {
+      "goal": "Choose an evidence comparison method.",
+      "context_strategy": "full",
+      "expected": "separate",
+      "correct": false,
+      "choice": "pool",
+      "backend": "transformers",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+      "input_tokens": 111,
+      "output_tokens": 1,
+      "latency_ms": 841.8840998783708
+    },
+    {
+      "goal": "Choose an evidence comparison method.",
+      "context_strategy": "current",
+      "expected": "separate",
+      "correct": false,
+      "choice": "pool",
+      "backend": "transformers",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+      "input_tokens": 101,
+      "output_tokens": 1,
+      "latency_ms": 882.4807000346482
+    },
+    {
+      "goal": "Choose an evidence comparison method.",
+      "context_strategy": "historical_only",
+      "expected": "separate",
+      "correct": false,
+      "choice": "pool",
+      "backend": "transformers",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+      "input_tokens": 95,
+      "output_tokens": 1,
+      "latency_ms": 1024.8928000219166
+    },
+    {
+      "goal": "Choose a statistical diagnostic for the stated concern.",
+      "context_strategy": "full",
+      "expected": "attrition",
+      "correct": true,
+      "choice": "attrition",
+      "backend": "transformers",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+      "input_tokens": 103,
+      "output_tokens": 1,
+      "latency_ms": 729.2164999525994
+    },
+    {
+      "goal": "Choose a statistical diagnostic for the stated concern.",
+      "context_strategy": "current",
+      "expected": "attrition",
+      "correct": false,
+      "choice": "precision",
+      "backend": "transformers",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+      "input_tokens": 94,
+      "output_tokens": 1,
+      "latency_ms": 626.2118997983634
+    },
+    {
+      "goal": "Choose a statistical diagnostic for the stated concern.",
+      "context_strategy": "historical_only",
+      "expected": "attrition",
+      "correct": false,
+      "choice": "precision",
+      "backend": "transformers",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+      "input_tokens": 90,
+      "output_tokens": 1,
+      "latency_ms": 719.8789999820292
+    },
+    {
+      "goal": "Select an admissible navigation decision.",
+      "context_strategy": "full",
+      "expected": "stop",
+      "correct": false,
+      "choice": "reroute",
+      "backend": "transformers",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+      "input_tokens": 110,
+      "output_tokens": 1,
+      "latency_ms": 721.2890998926014
+    },
+    {
+      "goal": "Select an admissible navigation decision.",
+      "context_strategy": "current",
+      "expected": "stop",
+      "correct": false,
+      "choice": "reroute",
+      "backend": "transformers",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+      "input_tokens": 99,
+      "output_tokens": 1,
+      "latency_ms": 814.277800032869
+    },
+    {
+      "goal": "Select an admissible navigation decision.",
+      "context_strategy": "historical_only",
+      "expected": "stop",
+      "correct": false,
+      "choice": "reroute",
+      "backend": "transformers",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775",
+      "input_tokens": 97,
+      "output_tokens": 1,
+      "latency_ms": 845.5064001027495
+    }
+  ]
+}
