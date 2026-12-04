@@ -1,0 +1,1817 @@
+{
+  "task_id": "44b45e23-aaca-4e4c-884c-d81986b253af",
+  "objective": "Compare SPRINT and ACCORD blood pressure outcomes and populations.",
+  "status": "completed",
+  "source_operation_id": "33ac3c99-eff3-5a88-8f73-c6e0ec0d40eb",
+  "verification": {
+    "verified": true,
+    "errors": []
+  },
+  "snapshots": [
+    {
+      "revision": 0,
+      "original_export_sha256": "241192513a988628a7840784be0f96718ef63969b403c36c0934bd465bc8d7df",
+      "artifact": {
+        "corpus_version": "abaa50a2c1068be9eb6fdb56bafb12a8dd4e26f96a3fe865df1a48dff79b1a7c",
+        "source_retrieved_at": "2026-12-03T04:19:13.109098+00:00",
+        "question": "Compare SPRINT and ACCORD blood pressure outcomes and populations.",
+        "finding": "source_evidence",
+        "sources": [
+          {
+            "id": "NCT01206062",
+            "title": "Systolic Blood Pressure Intervention Trial",
+            "url": "https://clinicaltrials.gov/study/NCT01206062",
+            "section": "protocolSection.designModule.enrollmentInfo.count",
+            "rights": "Selected factual registration fields from ClinicalTrials.gov. https://clinicaltrials.gov/terms-conditions",
+            "date": "2021-01-08",
+            "kind": "registration"
+          },
+          {
+            "id": "PMID:27195814",
+            "title": "Intensive vs Standard Blood Pressure Control and Cardiovascular Disease Outcomes in Adults Aged \u226575 Years: A Randomized Clinical Trial.",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27195814/",
+            "section": "Abstract / Results",
+            "rights": "Bibliographic metadata, original factual annotations and a short evidence excerpt. Publisher retains rights.",
+            "date": "2016-06-01",
+            "kind": "publication"
+          },
+          {
+            "id": "NCT00000620",
+            "title": "Action to Control Cardiovascular Risk in Diabetes (ACCORD)",
+            "url": "https://clinicaltrials.gov/study/NCT00000620",
+            "section": "protocolSection.designModule.enrollmentInfo.count",
+            "rights": "Selected factual registration fields from ClinicalTrials.gov. https://clinicaltrials.gov/terms-conditions",
+            "date": "2016-11-22",
+            "kind": "registration"
+          },
+          {
+            "id": "PMID:26551272",
+            "title": "A Randomized Trial of Intensive versus Standard Blood-Pressure Control.",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26551272/",
+            "section": "Abstract / Results",
+            "rights": "Bibliographic metadata, original factual annotations and a short evidence excerpt. Publisher retains rights.",
+            "date": "2015-11-09",
+            "kind": "publication"
+          },
+          {
+            "id": "PMID:20228401",
+            "title": "Effects of intensive blood-pressure control in type 2 diabetes mellitus.",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20228401/",
+            "section": "Abstract / Results",
+            "rights": "Bibliographic metadata, original factual annotations and a short evidence excerpt. Publisher retains rights.",
+            "date": "2010-03-14",
+            "kind": "publication"
+          }
+        ],
+        "claims": [
+          {
+            "id": "NCT01206062:primary",
+            "document_id": "NCT01206062",
+            "section": "protocolSection.designModule.enrollmentInfo.count",
+            "quantities": {
+              "measure": "registered enrollment",
+              "value": 9361
+            },
+            "passage_sha256": "cf115dcd0d1b4a120abb71fdeb5eb9e569e0b3a672063be51e4c7d183d8e61f0"
+          },
+          {
+            "id": "PMID:27195814:primary",
+            "document_id": "PMID:27195814",
+            "section": "Abstract / Results",
+            "quantities": {
+              "lower": 0.51,
+              "measure": "hazard ratio",
+              "upper": 0.85,
+              "value": 0.66
+            },
+            "passage_sha256": "277616704a1f07ddb500758c906ee86e5e4dc504540e874cd3fdad7942c0555d"
+          },
+          {
+            "id": "NCT00000620:primary",
+            "document_id": "NCT00000620",
+            "section": "protocolSection.designModule.enrollmentInfo.count",
+            "quantities": {
+              "measure": "registered enrollment",
+              "value": 10251
+            },
+            "passage_sha256": "3b12f5a91eabca9e99941df459e0a6a26fce8d4c9a7232c55afeb953881c2aeb"
+          },
+          {
+            "id": "PMID:26551272:primary",
+            "document_id": "PMID:26551272",
+            "section": "Abstract / Results",
+            "quantities": {
+              "lower": 0.64,
+              "measure": "hazard ratio",
+              "upper": 0.89,
+              "value": 0.75
+            },
+            "passage_sha256": "72ce87852f11dc2edaa54dacbda52429c0874504b9ac88fc3a5f84bad2b08754"
+          },
+          {
+            "id": "PMID:20228401:primary",
+            "document_id": "PMID:20228401",
+            "section": "Abstract / Results",
+            "quantities": {
+              "lower": 0.73,
+              "measure": "hazard ratio",
+              "upper": 1.06,
+              "value": 0.88
+            },
+            "passage_sha256": "683ad90440e8a09d48639395e912b510863ce5af9b7b7cbbe8e21b502dccd1db"
+          }
+        ],
+        "reviews": [],
+        "simulation": {
+          "analysis": {
+            "conditional_power": 0.7088497448927078,
+            "control_mean": -0.13672057874872473,
+            "effect": 1.0049545671412632,
+            "estimable": true,
+            "interval": [
+              0.536433561623802,
+              1.4734755726587245
+            ],
+            "intervention_mean": 0.8682339883925385,
+            "method": "Two-sided normal test with known common SD",
+            "p": 2.6220813291639295e-05,
+            "sample_size_per_arm_normal_approximation": 49,
+            "sample_size_status": "estimated",
+            "standardized_effect": 1.0049545671412632
+          },
+          "config": {
+            "alpha": 0.05,
+            "baseline_mean": 0.0,
+            "desired_power": 0.8,
+            "difference": 0.6,
+            "dropout": 0.1,
+            "n_per_arm": 40,
+            "outcome": "continuous",
+            "replicates": 100,
+            "seed": 17,
+            "standard_deviation": 1.0
+          },
+          "dataset_sha256": "65ea089f39ac4a55f5494010fcb759db65ef196d096238a508545cd98c666f0e",
+          "diagnostic": {
+            "measure": "Monte Carlo interval width",
+            "value": 0.179934712854533
+          },
+          "evaluable": {
+            "control": 35,
+            "intervention": 35
+          },
+          "focus": "precision",
+          "limitations": [
+            "Equal allocation, independent observations and missing-completely-at-random dropout.",
+            "Synthetic outcomes describe the entered assumptions. Power estimates carry Monte Carlo error."
+          ],
+          "monte_carlo": {
+            "estimated_power": 0.68,
+            "indeterminate": 0,
+            "mc_interval_95": [
+              0.583373813895476,
+              0.763308526750009
+            ],
+            "rejections": 68,
+            "replicates": 100
+          },
+          "rows": [
+            {
+              "arm": "control",
+              "participant": 1,
+              "value": 1.101262453505847
+            },
+            {
+              "arm": "control",
+              "participant": 2,
+              "value": 0.3384312766461778
+            },
+            {
+              "arm": "control",
+              "participant": 3,
+              "value": -0.5399715152535035
+            },
+            {
+              "arm": "control",
+              "participant": 4,
+              "value": null
+            },
+            {
+              "arm": "control",
+              "participant": 5,
+              "value": -1.8946212698392553
+            },
+            {
+              "arm": "control",
+              "participant": 6,
+              "value": 0.018638290983285614
+            },
+            {
+              "arm": "control",
+              "participant": 7,
+              "value": -0.8105670995116028
+            },
+            {
+              "arm": "control",
+              "participant": 8,
+              "value": -0.8721559599345132
+            },
+            {
+              "arm": "control",
+              "participant": 9,
+              "value": -0.22196950708389104
+            },
+            {
+              "arm": "control",
+              "participant": 10,
+              "value": -0.05184602813201771
+            },
+            {
+              "arm": "control",
+              "participant": 11,
+              "value": -2.2767828157758307
+            },
+            {
+              "arm": "control",
+              "participant": 12,
+              "value": 0.9251465905764266
+            },
+            {
+              "arm": "control",
+              "participant": 13,
+              "value": -2.026845605910026
+            },
+            {
+              "arm": "control",
+              "participant": 14,
+              "value": 1.8596241085543468
+            },
+            {
+              "arm": "control",
+              "participant": 15,
+              "value": 0.5905681115998624
+            },
+            {
+              "arm": "control",
+              "participant": 16,
+              "value": null
+            },
+            {
+              "arm": "control",
+              "participant": 17,
+              "value": 1.342996537380774
+            },
+            {
+              "arm": "control",
+              "participant": 18,
+              "value": null
+            },
+            {
+              "arm": "control",
+              "participant": 19,
+              "value": 0.6909209676232841
+            },
+            {
+              "arm": "control",
+              "participant": 20,
+              "value": null
+            },
+            {
+              "arm": "control",
+              "participant": 21,
+              "value": 1.096531380130275
+            },
+            {
+              "arm": "control",
+              "participant": 22,
+              "value": 1.0614224543758295
+            },
+            {
+              "arm": "control",
+              "participant": 23,
+              "value": -0.9073341413930657
+            },
+            {
+              "arm": "control",
+              "participant": 24,
+              "value": -0.6124917784436158
+            },
+            {
+              "arm": "control",
+              "participant": 25,
+              "value": 0.3432270521124315
+            },
+            {
+              "arm": "control",
+              "participant": 26,
+              "value": -0.21001015163517062
+            },
+            {
+              "arm": "control",
+              "participant": 27,
+              "value": -2.284914216554451
+            },
+            {
+              "arm": "control",
+              "participant": 28,
+              "value": 2.0261175349217764
+            },
+            {
+              "arm": "control",
+              "participant": 29,
+              "value": -2.174977373868806
+            },
+            {
+              "arm": "control",
+              "participant": 30,
+              "value": -2.081542853744764
+            },
+            {
+              "arm": "control",
+              "participant": 31,
+              "value": -1.2761124197329383
+            },
+            {
+              "arm": "control",
+              "participant": 32,
+              "value": 0.5648512404463458
+            },
+            {
+              "arm": "control",
+              "participant": 33,
+              "value": 1.7960125066302708
+            },
+            {
+              "arm": "control",
+              "participant": 34,
+              "value": -0.2354150525900867
+            },
+            {
+              "arm": "control",
+              "participant": 35,
+              "value": -0.3910773505445041
+            },
+            {
+              "arm": "control",
+              "participant": 36,
+              "value": 0.17390146428778722
+            },
+            {
+              "arm": "control",
+              "participant": 37,
+              "value": -0.3668597432540227
+            },
+            {
+              "arm": "control",
+              "participant": 38,
+              "value": 0.08236522460221347
+            },
+            {
+              "arm": "control",
+              "participant": 39,
+              "value": null
+            },
+            {
+              "arm": "control",
+              "participant": 40,
+              "value": 0.438257432619766
+            },
+            {
+              "arm": "intervention",
+              "participant": 41,
+              "value": 2.828392634822386
+            },
+            {
+              "arm": "intervention",
+              "participant": 42,
+              "value": 0.694915346158277
+            },
+            {
+              "arm": "intervention",
+              "participant": 43,
+              "value": -0.7210737429953537
+            },
+            {
+              "arm": "intervention",
+              "participant": 44,
+              "value": 1.2465603079512944
+            },
+            {
+              "arm": "intervention",
+              "participant": 45,
+              "value": 1.3124017466131326
+            },
+            {
+              "arm": "intervention",
+              "participant": 46,
+              "value": null
+            },
+            {
+              "arm": "intervention",
+              "participant": 47,
+              "value": 1.1356130419751398
+            },
+            {
+              "arm": "intervention",
+              "participant": 48,
+              "value": 0.6689557879287737
+            },
+            {
+              "arm": "intervention",
+              "participant": 49,
+              "value": 1.4203356602681025
+            },
+            {
+              "arm": "intervention",
+              "participant": 50,
+              "value": 1.3121954717945739
+            },
+            {
+              "arm": "intervention",
+              "participant": 51,
+              "value": null
+            },
+            {
+              "arm": "intervention",
+              "participant": 52,
+              "value": 0.1917171319725951
+            },
+            {
+              "arm": "intervention",
+              "participant": 53,
+              "value": 1.5103726831466016
+            },
+            {
+              "arm": "intervention",
+              "participant": 54,
+              "value": 0.9131992040260024
+            },
+            {
+              "arm": "intervention",
+              "participant": 55,
+              "value": -0.8892773731328215
+            },
+            {
+              "arm": "intervention",
+              "participant": 56,
+              "value": 0.05513082624180232
+            },
+            {
+              "arm": "intervention",
+              "participant": 57,
+              "value": 0.11668760139154288
+            },
+            {
+              "arm": "intervention",
+              "participant": 58,
+              "value": 0.3378454940841189
+            },
+            {
+              "arm": "intervention",
+              "participant": 59,
+              "value": 2.884292064543674
+            },
+            {
+              "arm": "intervention",
+              "participant": 60,
+              "value": null
+            },
+            {
+              "arm": "intervention",
+              "participant": 61,
+              "value": 1.0773366654260694
+            },
+            {
+              "arm": "intervention",
+              "participant": 62,
+              "value": 2.2553333534166313
+            },
+            {
+              "arm": "intervention",
+              "participant": 63,
+              "value": 1.1036535334860686
+            },
+            {
+              "arm": "intervention",
+              "participant": 64,
+              "value": 1.0318775724044342
+            },
+            {
+              "arm": "intervention",
+              "participant": 65,
+              "value": 1.8979587079303477
+            },
+            {
+              "arm": "intervention",
+              "participant": 66,
+              "value": 0.7973106897882642
+            },
+            {
+              "arm": "intervention",
+              "participant": 67,
+              "value": 0.7859823808866371
+            },
+            {
+              "arm": "intervention",
+              "participant": 68,
+              "value": 1.2887385438254648
+            },
+            {
+              "arm": "intervention",
+              "participant": 69,
+              "value": 1.0120768860796876
+            },
+            {
+              "arm": "intervention",
+              "participant": 70,
+              "value": -0.08035752563429677
+            },
+            {
+              "arm": "intervention",
+              "participant": 71,
+              "value": null
+            },
+            {
+              "arm": "intervention",
+              "participant": 72,
+              "value": 0.48662750428899765
+            },
+            {
+              "arm": "intervention",
+              "participant": 73,
+              "value": 1.998012033385506
+            },
+            {
+              "arm": "intervention",
+              "participant": 74,
+              "value": 0.3735842440011383
+            },
+            {
+              "arm": "intervention",
+              "participant": 75,
+              "value": 1.7484294919148469
+            },
+            {
+              "arm": "intervention",
+              "participant": 76,
+              "value": 1.0125987091203514
+            },
+            {
+              "arm": "intervention",
+              "participant": 77,
+              "value": 0.2911029699617261
+            },
+            {
+              "arm": "intervention",
+              "participant": 78,
+              "value": -2.0333949121689954
+            },
+            {
+              "arm": "intervention",
+              "participant": 79,
+              "value": null
+            },
+            {
+              "arm": "intervention",
+              "participant": 80,
+              "value": 0.3230548588361263
+            }
+          ],
+          "schema": 1,
+          "sensitivity": [
+            {
+              "difference": 0.44999999999999996,
+              "power": 0.4798067442743074
+            },
+            {
+              "difference": 0.6,
+              "power": 0.7209380012345314
+            },
+            {
+              "difference": 0.75,
+              "power": 0.8891494480876032
+            }
+          ],
+          "tool_versions": {
+            "numpy": "2.2.5",
+            "protocol": "2",
+            "scipy": "1.15.3"
+          },
+          "type": "simulation"
+        }
+      }
+    },
+    {
+      "revision": 1,
+      "original_export_sha256": "acbc9321d6175e758168b042f3efea04767e9ac6951bf16ed6efd148c3a08e91",
+      "artifact": {
+        "corpus_version": "abaa50a2c1068be9eb6fdb56bafb12a8dd4e26f96a3fe865df1a48dff79b1a7c",
+        "source_retrieved_at": "2026-12-03T04:19:13.109098+00:00",
+        "question": "Compare SPRINT and ACCORD blood pressure outcomes and populations.",
+        "finding": "source_evidence",
+        "sources": [
+          {
+            "id": "NCT01206062",
+            "title": "Systolic Blood Pressure Intervention Trial",
+            "url": "https://clinicaltrials.gov/study/NCT01206062",
+            "section": "protocolSection.designModule.enrollmentInfo.count",
+            "rights": "Selected factual registration fields from ClinicalTrials.gov. https://clinicaltrials.gov/terms-conditions",
+            "date": "2021-01-08",
+            "kind": "registration"
+          },
+          {
+            "id": "PMID:27195814",
+            "title": "Intensive vs Standard Blood Pressure Control and Cardiovascular Disease Outcomes in Adults Aged \u226575 Years: A Randomized Clinical Trial.",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27195814/",
+            "section": "Abstract / Results",
+            "rights": "Bibliographic metadata, original factual annotations and a short evidence excerpt. Publisher retains rights.",
+            "date": "2016-06-01",
+            "kind": "publication"
+          },
+          {
+            "id": "NCT00000620",
+            "title": "Action to Control Cardiovascular Risk in Diabetes (ACCORD)",
+            "url": "https://clinicaltrials.gov/study/NCT00000620",
+            "section": "protocolSection.designModule.enrollmentInfo.count",
+            "rights": "Selected factual registration fields from ClinicalTrials.gov. https://clinicaltrials.gov/terms-conditions",
+            "date": "2016-11-22",
+            "kind": "registration"
+          },
+          {
+            "id": "PMID:26551272",
+            "title": "A Randomized Trial of Intensive versus Standard Blood-Pressure Control.",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26551272/",
+            "section": "Abstract / Results",
+            "rights": "Bibliographic metadata, original factual annotations and a short evidence excerpt. Publisher retains rights.",
+            "date": "2015-11-09",
+            "kind": "publication"
+          },
+          {
+            "id": "PMID:20228401",
+            "title": "Effects of intensive blood-pressure control in type 2 diabetes mellitus.",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20228401/",
+            "section": "Abstract / Results",
+            "rights": "Bibliographic metadata, original factual annotations and a short evidence excerpt. Publisher retains rights.",
+            "date": "2010-03-14",
+            "kind": "publication"
+          }
+        ],
+        "claims": [
+          {
+            "id": "NCT01206062:primary",
+            "document_id": "NCT01206062",
+            "section": "protocolSection.designModule.enrollmentInfo.count",
+            "quantities": {
+              "measure": "registered enrollment",
+              "value": 9361
+            },
+            "passage_sha256": "cf115dcd0d1b4a120abb71fdeb5eb9e569e0b3a672063be51e4c7d183d8e61f0"
+          },
+          {
+            "id": "PMID:27195814:primary",
+            "document_id": "PMID:27195814",
+            "section": "Abstract / Results",
+            "quantities": {
+              "lower": 0.51,
+              "measure": "hazard ratio",
+              "upper": 0.85,
+              "value": 0.66
+            },
+            "passage_sha256": "277616704a1f07ddb500758c906ee86e5e4dc504540e874cd3fdad7942c0555d"
+          },
+          {
+            "id": "NCT00000620:primary",
+            "document_id": "NCT00000620",
+            "section": "protocolSection.designModule.enrollmentInfo.count",
+            "quantities": {
+              "measure": "registered enrollment",
+              "value": 10251
+            },
+            "passage_sha256": "3b12f5a91eabca9e99941df459e0a6a26fce8d4c9a7232c55afeb953881c2aeb"
+          },
+          {
+            "id": "PMID:26551272:primary",
+            "document_id": "PMID:26551272",
+            "section": "Abstract / Results",
+            "quantities": {
+              "lower": 0.64,
+              "measure": "hazard ratio",
+              "upper": 0.89,
+              "value": 0.75
+            },
+            "passage_sha256": "72ce87852f11dc2edaa54dacbda52429c0874504b9ac88fc3a5f84bad2b08754"
+          },
+          {
+            "id": "PMID:20228401:primary",
+            "document_id": "PMID:20228401",
+            "section": "Abstract / Results",
+            "quantities": {
+              "lower": 0.73,
+              "measure": "hazard ratio",
+              "upper": 1.06,
+              "value": 0.88
+            },
+            "passage_sha256": "683ad90440e8a09d48639395e912b510863ce5af9b7b7cbbe8e21b502dccd1db"
+          }
+        ],
+        "reviews": [
+          {
+            "revision": 1,
+            "claim_id": "NCT01206062:primary",
+            "decision": "accept",
+            "reviewer": "demo-reviewer",
+            "note": "Checked the structured fields against the source record.",
+            "at": "2026-12-04T06:25:32.787874+00:00"
+          }
+        ],
+        "simulation": {
+          "analysis": {
+            "conditional_power": 0.7088497448927078,
+            "control_mean": -0.13672057874872473,
+            "effect": 1.0049545671412632,
+            "estimable": true,
+            "interval": [
+              0.536433561623802,
+              1.4734755726587245
+            ],
+            "intervention_mean": 0.8682339883925385,
+            "method": "Two-sided normal test with known common SD",
+            "p": 2.6220813291639295e-05,
+            "sample_size_per_arm_normal_approximation": 49,
+            "sample_size_status": "estimated",
+            "standardized_effect": 1.0049545671412632
+          },
+          "config": {
+            "alpha": 0.05,
+            "baseline_mean": 0.0,
+            "desired_power": 0.8,
+            "difference": 0.6,
+            "dropout": 0.1,
+            "n_per_arm": 40,
+            "outcome": "continuous",
+            "replicates": 100,
+            "seed": 17,
+            "standard_deviation": 1.0
+          },
+          "dataset_sha256": "65ea089f39ac4a55f5494010fcb759db65ef196d096238a508545cd98c666f0e",
+          "diagnostic": {
+            "measure": "Monte Carlo interval width",
+            "value": 0.179934712854533
+          },
+          "evaluable": {
+            "control": 35,
+            "intervention": 35
+          },
+          "focus": "precision",
+          "limitations": [
+            "Equal allocation, independent observations and missing-completely-at-random dropout.",
+            "Synthetic outcomes describe the entered assumptions. Power estimates carry Monte Carlo error."
+          ],
+          "monte_carlo": {
+            "estimated_power": 0.68,
+            "indeterminate": 0,
+            "mc_interval_95": [
+              0.583373813895476,
+              0.763308526750009
+            ],
+            "rejections": 68,
+            "replicates": 100
+          },
+          "rows": [
+            {
+              "arm": "control",
+              "participant": 1,
+              "value": 1.101262453505847
+            },
+            {
+              "arm": "control",
+              "participant": 2,
+              "value": 0.3384312766461778
+            },
+            {
+              "arm": "control",
+              "participant": 3,
+              "value": -0.5399715152535035
+            },
+            {
+              "arm": "control",
+              "participant": 4,
+              "value": null
+            },
+            {
+              "arm": "control",
+              "participant": 5,
+              "value": -1.8946212698392553
+            },
+            {
+              "arm": "control",
+              "participant": 6,
+              "value": 0.018638290983285614
+            },
+            {
+              "arm": "control",
+              "participant": 7,
+              "value": -0.8105670995116028
+            },
+            {
+              "arm": "control",
+              "participant": 8,
+              "value": -0.8721559599345132
+            },
+            {
+              "arm": "control",
+              "participant": 9,
+              "value": -0.22196950708389104
+            },
+            {
+              "arm": "control",
+              "participant": 10,
+              "value": -0.05184602813201771
+            },
+            {
+              "arm": "control",
+              "participant": 11,
+              "value": -2.2767828157758307
+            },
+            {
+              "arm": "control",
+              "participant": 12,
+              "value": 0.9251465905764266
+            },
+            {
+              "arm": "control",
+              "participant": 13,
+              "value": -2.026845605910026
+            },
+            {
+              "arm": "control",
+              "participant": 14,
+              "value": 1.8596241085543468
+            },
+            {
+              "arm": "control",
+              "participant": 15,
+              "value": 0.5905681115998624
+            },
+            {
+              "arm": "control",
+              "participant": 16,
+              "value": null
+            },
+            {
+              "arm": "control",
+              "participant": 17,
+              "value": 1.342996537380774
+            },
+            {
+              "arm": "control",
+              "participant": 18,
+              "value": null
+            },
+            {
+              "arm": "control",
+              "participant": 19,
+              "value": 0.6909209676232841
+            },
+            {
+              "arm": "control",
+              "participant": 20,
+              "value": null
+            },
+            {
+              "arm": "control",
+              "participant": 21,
+              "value": 1.096531380130275
+            },
+            {
+              "arm": "control",
+              "participant": 22,
+              "value": 1.0614224543758295
+            },
+            {
+              "arm": "control",
+              "participant": 23,
+              "value": -0.9073341413930657
+            },
+            {
+              "arm": "control",
+              "participant": 24,
+              "value": -0.6124917784436158
+            },
+            {
+              "arm": "control",
+              "participant": 25,
+              "value": 0.3432270521124315
+            },
+            {
+              "arm": "control",
+              "participant": 26,
+              "value": -0.21001015163517062
+            },
+            {
+              "arm": "control",
+              "participant": 27,
+              "value": -2.284914216554451
+            },
+            {
+              "arm": "control",
+              "participant": 28,
+              "value": 2.0261175349217764
+            },
+            {
+              "arm": "control",
+              "participant": 29,
+              "value": -2.174977373868806
+            },
+            {
+              "arm": "control",
+              "participant": 30,
+              "value": -2.081542853744764
+            },
+            {
+              "arm": "control",
+              "participant": 31,
+              "value": -1.2761124197329383
+            },
+            {
+              "arm": "control",
+              "participant": 32,
+              "value": 0.5648512404463458
+            },
+            {
+              "arm": "control",
+              "participant": 33,
+              "value": 1.7960125066302708
+            },
+            {
+              "arm": "control",
+              "participant": 34,
+              "value": -0.2354150525900867
+            },
+            {
+              "arm": "control",
+              "participant": 35,
+              "value": -0.3910773505445041
+            },
+            {
+              "arm": "control",
+              "participant": 36,
+              "value": 0.17390146428778722
+            },
+            {
+              "arm": "control",
+              "participant": 37,
+              "value": -0.3668597432540227
+            },
+            {
+              "arm": "control",
+              "participant": 38,
+              "value": 0.08236522460221347
+            },
+            {
+              "arm": "control",
+              "participant": 39,
+              "value": null
+            },
+            {
+              "arm": "control",
+              "participant": 40,
+              "value": 0.438257432619766
+            },
+            {
+              "arm": "intervention",
+              "participant": 41,
+              "value": 2.828392634822386
+            },
+            {
+              "arm": "intervention",
+              "participant": 42,
+              "value": 0.694915346158277
+            },
+            {
+              "arm": "intervention",
+              "participant": 43,
+              "value": -0.7210737429953537
+            },
+            {
+              "arm": "intervention",
+              "participant": 44,
+              "value": 1.2465603079512944
+            },
+            {
+              "arm": "intervention",
+              "participant": 45,
+              "value": 1.3124017466131326
+            },
+            {
+              "arm": "intervention",
+              "participant": 46,
+              "value": null
+            },
+            {
+              "arm": "intervention",
+              "participant": 47,
+              "value": 1.1356130419751398
+            },
+            {
+              "arm": "intervention",
+              "participant": 48,
+              "value": 0.6689557879287737
+            },
+            {
+              "arm": "intervention",
+              "participant": 49,
+              "value": 1.4203356602681025
+            },
+            {
+              "arm": "intervention",
+              "participant": 50,
+              "value": 1.3121954717945739
+            },
+            {
+              "arm": "intervention",
+              "participant": 51,
+              "value": null
+            },
+            {
+              "arm": "intervention",
+              "participant": 52,
+              "value": 0.1917171319725951
+            },
+            {
+              "arm": "intervention",
+              "participant": 53,
+              "value": 1.5103726831466016
+            },
+            {
+              "arm": "intervention",
+              "participant": 54,
+              "value": 0.9131992040260024
+            },
+            {
+              "arm": "intervention",
+              "participant": 55,
+              "value": -0.8892773731328215
+            },
+            {
+              "arm": "intervention",
+              "participant": 56,
+              "value": 0.05513082624180232
+            },
+            {
+              "arm": "intervention",
+              "participant": 57,
+              "value": 0.11668760139154288
+            },
+            {
+              "arm": "intervention",
+              "participant": 58,
+              "value": 0.3378454940841189
+            },
+            {
+              "arm": "intervention",
+              "participant": 59,
+              "value": 2.884292064543674
+            },
+            {
+              "arm": "intervention",
+              "participant": 60,
+              "value": null
+            },
+            {
+              "arm": "intervention",
+              "participant": 61,
+              "value": 1.0773366654260694
+            },
+            {
+              "arm": "intervention",
+              "participant": 62,
+              "value": 2.2553333534166313
+            },
+            {
+              "arm": "intervention",
+              "participant": 63,
+              "value": 1.1036535334860686
+            },
+            {
+              "arm": "intervention",
+              "participant": 64,
+              "value": 1.0318775724044342
+            },
+            {
+              "arm": "intervention",
+              "participant": 65,
+              "value": 1.8979587079303477
+            },
+            {
+              "arm": "intervention",
+              "participant": 66,
+              "value": 0.7973106897882642
+            },
+            {
+              "arm": "intervention",
+              "participant": 67,
+              "value": 0.7859823808866371
+            },
+            {
+              "arm": "intervention",
+              "participant": 68,
+              "value": 1.2887385438254648
+            },
+            {
+              "arm": "intervention",
+              "participant": 69,
+              "value": 1.0120768860796876
+            },
+            {
+              "arm": "intervention",
+              "participant": 70,
+              "value": -0.08035752563429677
+            },
+            {
+              "arm": "intervention",
+              "participant": 71,
+              "value": null
+            },
+            {
+              "arm": "intervention",
+              "participant": 72,
+              "value": 0.48662750428899765
+            },
+            {
+              "arm": "intervention",
+              "participant": 73,
+              "value": 1.998012033385506
+            },
+            {
+              "arm": "intervention",
+              "participant": 74,
+              "value": 0.3735842440011383
+            },
+            {
+              "arm": "intervention",
+              "participant": 75,
+              "value": 1.7484294919148469
+            },
+            {
+              "arm": "intervention",
+              "participant": 76,
+              "value": 1.0125987091203514
+            },
+            {
+              "arm": "intervention",
+              "participant": 77,
+              "value": 0.2911029699617261
+            },
+            {
+              "arm": "intervention",
+              "participant": 78,
+              "value": -2.0333949121689954
+            },
+            {
+              "arm": "intervention",
+              "participant": 79,
+              "value": null
+            },
+            {
+              "arm": "intervention",
+              "participant": 80,
+              "value": 0.3230548588361263
+            }
+          ],
+          "schema": 1,
+          "sensitivity": [
+            {
+              "difference": 0.44999999999999996,
+              "power": 0.4798067442743074
+            },
+            {
+              "difference": 0.6,
+              "power": 0.7209380012345314
+            },
+            {
+              "difference": 0.75,
+              "power": 0.8891494480876032
+            }
+          ],
+          "tool_versions": {
+            "numpy": "2.2.5",
+            "protocol": "2",
+            "scipy": "1.15.3"
+          },
+          "type": "simulation"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "original_export_sha256": "b1ba694d958e6780d8a6a64a324d1e640a9f1f201b0b034fb1dc5635d13e0d10",
+      "artifact": {
+        "corpus_version": "abaa50a2c1068be9eb6fdb56bafb12a8dd4e26f96a3fe865df1a48dff79b1a7c",
+        "source_retrieved_at": "2026-12-03T04:19:13.109098+00:00",
+        "question": "Compare SPRINT and ACCORD blood pressure outcomes and populations.",
+        "finding": "source_evidence",
+        "sources": [
+          {
+            "id": "NCT01206062",
+            "title": "Systolic Blood Pressure Intervention Trial",
+            "url": "https://clinicaltrials.gov/study/NCT01206062",
+            "section": "protocolSection.designModule.enrollmentInfo.count",
+            "rights": "Selected factual registration fields from ClinicalTrials.gov. https://clinicaltrials.gov/terms-conditions",
+            "date": "2021-01-08",
+            "kind": "registration"
+          },
+          {
+            "id": "PMID:27195814",
+            "title": "Intensive vs Standard Blood Pressure Control and Cardiovascular Disease Outcomes in Adults Aged \u226575 Years: A Randomized Clinical Trial.",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27195814/",
+            "section": "Abstract / Results",
+            "rights": "Bibliographic metadata, original factual annotations and a short evidence excerpt. Publisher retains rights.",
+            "date": "2016-06-01",
+            "kind": "publication"
+          },
+          {
+            "id": "NCT00000620",
+            "title": "Action to Control Cardiovascular Risk in Diabetes (ACCORD)",
+            "url": "https://clinicaltrials.gov/study/NCT00000620",
+            "section": "protocolSection.designModule.enrollmentInfo.count",
+            "rights": "Selected factual registration fields from ClinicalTrials.gov. https://clinicaltrials.gov/terms-conditions",
+            "date": "2016-11-22",
+            "kind": "registration"
+          },
+          {
+            "id": "PMID:26551272",
+            "title": "A Randomized Trial of Intensive versus Standard Blood-Pressure Control.",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26551272/",
+            "section": "Abstract / Results",
+            "rights": "Bibliographic metadata, original factual annotations and a short evidence excerpt. Publisher retains rights.",
+            "date": "2015-11-09",
+            "kind": "publication"
+          },
+          {
+            "id": "PMID:20228401",
+            "title": "Effects of intensive blood-pressure control in type 2 diabetes mellitus.",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20228401/",
+            "section": "Abstract / Results",
+            "rights": "Bibliographic metadata, original factual annotations and a short evidence excerpt. Publisher retains rights.",
+            "date": "2010-03-14",
+            "kind": "publication"
+          }
+        ],
+        "claims": [
+          {
+            "id": "NCT01206062:primary",
+            "document_id": "NCT01206062",
+            "section": "protocolSection.designModule.enrollmentInfo.count",
+            "quantities": {
+              "measure": "registered enrollment",
+              "value": 9361
+            },
+            "passage_sha256": "cf115dcd0d1b4a120abb71fdeb5eb9e569e0b3a672063be51e4c7d183d8e61f0"
+          },
+          {
+            "id": "PMID:27195814:primary",
+            "document_id": "PMID:27195814",
+            "section": "Abstract / Results",
+            "quantities": {
+              "lower": 0.51,
+              "measure": "hazard ratio",
+              "upper": 0.85,
+              "value": 0.66
+            },
+            "passage_sha256": "277616704a1f07ddb500758c906ee86e5e4dc504540e874cd3fdad7942c0555d"
+          },
+          {
+            "id": "NCT00000620:primary",
+            "document_id": "NCT00000620",
+            "section": "protocolSection.designModule.enrollmentInfo.count",
+            "quantities": {
+              "measure": "registered enrollment",
+              "value": 10251
+            },
+            "passage_sha256": "3b12f5a91eabca9e99941df459e0a6a26fce8d4c9a7232c55afeb953881c2aeb"
+          },
+          {
+            "id": "PMID:26551272:primary",
+            "document_id": "PMID:26551272",
+            "section": "Abstract / Results",
+            "quantities": {
+              "lower": 0.64,
+              "measure": "hazard ratio",
+              "upper": 0.89,
+              "value": 0.75
+            },
+            "passage_sha256": "72ce87852f11dc2edaa54dacbda52429c0874504b9ac88fc3a5f84bad2b08754"
+          },
+          {
+            "id": "PMID:20228401:primary",
+            "document_id": "PMID:20228401",
+            "section": "Abstract / Results",
+            "quantities": {
+              "lower": 0.73,
+              "measure": "hazard ratio",
+              "upper": 1.06,
+              "value": 0.88
+            },
+            "passage_sha256": "683ad90440e8a09d48639395e912b510863ce5af9b7b7cbbe8e21b502dccd1db"
+          }
+        ],
+        "reviews": [
+          {
+            "revision": 1,
+            "claim_id": "NCT01206062:primary",
+            "decision": "accept",
+            "reviewer": "demo-reviewer",
+            "note": "Checked the structured fields against the source record.",
+            "at": "2026-12-04T06:25:32.787874+00:00"
+          },
+          {
+            "revision": 2,
+            "claim_id": "NCT01206062:primary",
+            "decision": "accept",
+            "reviewer": "demo-reviewer",
+            "note": "Reviewed the endpoint and population fields for this demonstration.",
+            "at": "2026-12-04T06:25:32.912255+00:00"
+          }
+        ],
+        "simulation": {
+          "analysis": {
+            "conditional_power": 0.7088497448927078,
+            "control_mean": -0.13672057874872473,
+            "effect": 1.0049545671412632,
+            "estimable": true,
+            "interval": [
+              0.536433561623802,
+              1.4734755726587245
+            ],
+            "intervention_mean": 0.8682339883925385,
+            "method": "Two-sided normal test with known common SD",
+            "p": 2.6220813291639295e-05,
+            "sample_size_per_arm_normal_approximation": 49,
+            "sample_size_status": "estimated",
+            "standardized_effect": 1.0049545671412632
+          },
+          "config": {
+            "alpha": 0.05,
+            "baseline_mean": 0.0,
+            "desired_power": 0.8,
+            "difference": 0.6,
+            "dropout": 0.1,
+            "n_per_arm": 40,
+            "outcome": "continuous",
+            "replicates": 100,
+            "seed": 17,
+            "standard_deviation": 1.0
+          },
+          "dataset_sha256": "65ea089f39ac4a55f5494010fcb759db65ef196d096238a508545cd98c666f0e",
+          "diagnostic": {
+            "measure": "Monte Carlo interval width",
+            "value": 0.179934712854533
+          },
+          "evaluable": {
+            "control": 35,
+            "intervention": 35
+          },
+          "focus": "precision",
+          "limitations": [
+            "Equal allocation, independent observations and missing-completely-at-random dropout.",
+            "Synthetic outcomes describe the entered assumptions. Power estimates carry Monte Carlo error."
+          ],
+          "monte_carlo": {
+            "estimated_power": 0.68,
+            "indeterminate": 0,
+            "mc_interval_95": [
+              0.583373813895476,
+              0.763308526750009
+            ],
+            "rejections": 68,
+            "replicates": 100
+          },
+          "rows": [
+            {
+              "arm": "control",
+              "participant": 1,
+              "value": 1.101262453505847
+            },
+            {
+              "arm": "control",
+              "participant": 2,
+              "value": 0.3384312766461778
+            },
+            {
+              "arm": "control",
+              "participant": 3,
+              "value": -0.5399715152535035
+            },
+            {
+              "arm": "control",
+              "participant": 4,
+              "value": null
+            },
+            {
+              "arm": "control",
+              "participant": 5,
+              "value": -1.8946212698392553
+            },
+            {
+              "arm": "control",
+              "participant": 6,
+              "value": 0.018638290983285614
+            },
+            {
+              "arm": "control",
+              "participant": 7,
+              "value": -0.8105670995116028
+            },
+            {
+              "arm": "control",
+              "participant": 8,
+              "value": -0.8721559599345132
+            },
+            {
+              "arm": "control",
+              "participant": 9,
+              "value": -0.22196950708389104
+            },
+            {
+              "arm": "control",
+              "participant": 10,
+              "value": -0.05184602813201771
+            },
+            {
+              "arm": "control",
+              "participant": 11,
+              "value": -2.2767828157758307
+            },
+            {
+              "arm": "control",
+              "participant": 12,
+              "value": 0.9251465905764266
+            },
+            {
+              "arm": "control",
+              "participant": 13,
+              "value": -2.026845605910026
+            },
+            {
+              "arm": "control",
+              "participant": 14,
+              "value": 1.8596241085543468
+            },
+            {
+              "arm": "control",
+              "participant": 15,
+              "value": 0.5905681115998624
+            },
+            {
+              "arm": "control",
+              "participant": 16,
+              "value": null
+            },
+            {
+              "arm": "control",
+              "participant": 17,
+              "value": 1.342996537380774
+            },
+            {
+              "arm": "control",
+              "participant": 18,
+              "value": null
+            },
+            {
+              "arm": "control",
+              "participant": 19,
+              "value": 0.6909209676232841
+            },
+            {
+              "arm": "control",
+              "participant": 20,
+              "value": null
+            },
+            {
+              "arm": "control",
+              "participant": 21,
+              "value": 1.096531380130275
+            },
+            {
+              "arm": "control",
+              "participant": 22,
+              "value": 1.0614224543758295
+            },
+            {
+              "arm": "control",
+              "participant": 23,
+              "value": -0.9073341413930657
+            },
+            {
+              "arm": "control",
+              "participant": 24,
+              "value": -0.6124917784436158
+            },
+            {
+              "arm": "control",
+              "participant": 25,
+              "value": 0.3432270521124315
+            },
+            {
+              "arm": "control",
+              "participant": 26,
+              "value": -0.21001015163517062
+            },
+            {
+              "arm": "control",
+              "participant": 27,
+              "value": -2.284914216554451
+            },
+            {
+              "arm": "control",
+              "participant": 28,
+              "value": 2.0261175349217764
+            },
+            {
+              "arm": "control",
+              "participant": 29,
+              "value": -2.174977373868806
+            },
+            {
+              "arm": "control",
+              "participant": 30,
+              "value": -2.081542853744764
+            },
+            {
+              "arm": "control",
+              "participant": 31,
+              "value": -1.2761124197329383
+            },
+            {
+              "arm": "control",
+              "participant": 32,
+              "value": 0.5648512404463458
+            },
+            {
+              "arm": "control",
+              "participant": 33,
+              "value": 1.7960125066302708
+            },
+            {
+              "arm": "control",
+              "participant": 34,
+              "value": -0.2354150525900867
+            },
+            {
+              "arm": "control",
+              "participant": 35,
+              "value": -0.3910773505445041
+            },
+            {
+              "arm": "control",
+              "participant": 36,
+              "value": 0.17390146428778722
+            },
+            {
+              "arm": "control",
+              "participant": 37,
+              "value": -0.3668597432540227
+            },
+            {
+              "arm": "control",
+              "participant": 38,
+              "value": 0.08236522460221347
+            },
+            {
+              "arm": "control",
+              "participant": 39,
+              "value": null
+            },
+            {
+              "arm": "control",
+              "participant": 40,
+              "value": 0.438257432619766
+            },
+            {
+              "arm": "intervention",
+              "participant": 41,
+              "value": 2.828392634822386
+            },
+            {
+              "arm": "intervention",
+              "participant": 42,
+              "value": 0.694915346158277
+            },
+            {
+              "arm": "intervention",
+              "participant": 43,
+              "value": -0.7210737429953537
+            },
+            {
+              "arm": "intervention",
+              "participant": 44,
+              "value": 1.2465603079512944
+            },
+            {
+              "arm": "intervention",
+              "participant": 45,
+              "value": 1.3124017466131326
+            },
+            {
+              "arm": "intervention",
+              "participant": 46,
+              "value": null
+            },
+            {
+              "arm": "intervention",
+              "participant": 47,
+              "value": 1.1356130419751398
+            },
+            {
+              "arm": "intervention",
+              "participant": 48,
+              "value": 0.6689557879287737
+            },
+            {
+              "arm": "intervention",
+              "participant": 49,
+              "value": 1.4203356602681025
+            },
+            {
+              "arm": "intervention",
+              "participant": 50,
+              "value": 1.3121954717945739
+            },
+            {
+              "arm": "intervention",
+              "participant": 51,
+              "value": null
+            },
+            {
+              "arm": "intervention",
+              "participant": 52,
+              "value": 0.1917171319725951
+            },
+            {
+              "arm": "intervention",
+              "participant": 53,
+              "value": 1.5103726831466016
+            },
+            {
+              "arm": "intervention",
+              "participant": 54,
+              "value": 0.9131992040260024
+            },
+            {
+              "arm": "intervention",
+              "participant": 55,
+              "value": -0.8892773731328215
+            },
+            {
+              "arm": "intervention",
+              "participant": 56,
+              "value": 0.05513082624180232
+            },
+            {
+              "arm": "intervention",
+              "participant": 57,
+              "value": 0.11668760139154288
+            },
+            {
+              "arm": "intervention",
+              "participant": 58,
+              "value": 0.3378454940841189
+            },
+            {
+              "arm": "intervention",
+              "participant": 59,
+              "value": 2.884292064543674
+            },
+            {
+              "arm": "intervention",
+              "participant": 60,
+              "value": null
+            },
+            {
+              "arm": "intervention",
+              "participant": 61,
+              "value": 1.0773366654260694
+            },
+            {
+              "arm": "intervention",
+              "participant": 62,
+              "value": 2.2553333534166313
+            },
+            {
+              "arm": "intervention",
+              "participant": 63,
+              "value": 1.1036535334860686
+            },
+            {
+              "arm": "intervention",
+              "participant": 64,
+              "value": 1.0318775724044342
+            },
+            {
+              "arm": "intervention",
+              "participant": 65,
+              "value": 1.8979587079303477
+            },
+            {
+              "arm": "intervention",
+              "participant": 66,
+              "value": 0.7973106897882642
+            },
+            {
+              "arm": "intervention",
+              "participant": 67,
+              "value": 0.7859823808866371
+            },
+            {
+              "arm": "intervention",
+              "participant": 68,
+              "value": 1.2887385438254648
+            },
+            {
+              "arm": "intervention",
+              "participant": 69,
+              "value": 1.0120768860796876
+            },
+            {
+              "arm": "intervention",
+              "participant": 70,
+              "value": -0.08035752563429677
+            },
+            {
+              "arm": "intervention",
+              "participant": 71,
+              "value": null
+            },
+            {
+              "arm": "intervention",
+              "participant": 72,
+              "value": 0.48662750428899765
+            },
+            {
+              "arm": "intervention",
+              "participant": 73,
+              "value": 1.998012033385506
+            },
+            {
+              "arm": "intervention",
+              "participant": 74,
+              "value": 0.3735842440011383
+            },
+            {
+              "arm": "intervention",
+              "participant": 75,
+              "value": 1.7484294919148469
+            },
+            {
+              "arm": "intervention",
+              "participant": 76,
+              "value": 1.0125987091203514
+            },
+            {
+              "arm": "intervention",
+              "participant": 77,
+              "value": 0.2911029699617261
+            },
+            {
+              "arm": "intervention",
+              "participant": 78,
+              "value": -2.0333949121689954
+            },
+            {
+              "arm": "intervention",
+              "participant": 79,
+              "value": null
+            },
+            {
+              "arm": "intervention",
+              "participant": 80,
+              "value": 0.3230548588361263
+            }
+          ],
+          "schema": 1,
+          "sensitivity": [
+            {
+              "difference": 0.44999999999999996,
+              "power": 0.4798067442743074
+            },
+            {
+              "difference": 0.6,
+              "power": 0.7209380012345314
+            },
+            {
+              "difference": 0.75,
+              "power": 0.8891494480876032
+            }
+          ],
+          "tool_versions": {
+            "numpy": "2.2.5",
+            "protocol": "2",
+            "scipy": "1.15.3"
+          },
+          "type": "simulation"
+        }
+      }
+    }
+  ]
+}

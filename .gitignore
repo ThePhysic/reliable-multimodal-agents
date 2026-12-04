@@ -6,6 +6,11 @@ __pycache__/
 .ruff_cache/
 node_modules/
 frontend/dist/
+frontend/explorer/dist/
+frontend/explorer/generated/
+frontend/test-results/
+.coverage
+coverage.xml
 *.egg-info/
 /build/
 .env

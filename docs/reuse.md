@@ -1,12 +1,14 @@
-# Portfolio integration decisions
+# Engineering lineage
 
-P8 is a companion repository to [Computer-use capability discovery and replay](https://github.com/ThePhysic/interface-ai-computer-use). Its compiled capability is specific to a fictional banking UI. P8 carries forward the split between discovery and recorded replay, typed actions and independent checkpoints.
+Reliable Multimodal Agents implements its own PostgreSQL journal, lease and fencing rules, plan validation, typed dispatch, effect reconciliation and domain verification. It adds reviewed research artifacts, bounded simulator missions and matched evaluations. Both applications deploy independently of the related repositories.
 
-| Existing project | Inspected boundary | P8 decision |
-| --- | --- | --- |
-| AI Security Engineering Platform | Job ownership, worker fencing, PostgreSQL migrations and isolated runners | Adopt durable ownership and stable operation identity for tools with external effects. |
-| LLM Fine-Tuning & Serving | OpenAI-compatible chat completion endpoint, Hugging Face Qwen snapshot and adapter registry | Reuse the model cache and support the existing serving API. Model training and adapter release stay upstream. |
-| Robotics Simulation & Visual SLAM (P4) | RGB-D replay over ROS 2 and time-stamped spatial diagnostics | Use ROS 2 observations as an integration boundary. The reference simulator supplies an interactive environment with independent outcome checks. |
-| Multimodal Video Intelligence (P3) | Native inference and structured observations | Keep perception behind a tool contract so alternative implementations can provide comparable observations. |
-| Visual Inspection Platform | Asynchronous jobs, revision handling and client status updates | Use task IDs and optimistic revision checks for human review. |
-| P1, P2 and P7 | Versioned evaluation records, provenance-aware retrieval and governed data respectively | Integrate through model, tool and artifact interfaces as needed. Each application runs on its own. |
+| Existing project | Relationship |
+| --- | --- |
+| [Computer-Use Automation](https://github.com/ThePhysic/interface-ai-computer-use) | The distinction between compiled workflows and recorded replay carries over. The new runtime adds typed dynamic plans, leases and independent domain verification. |
+| AI Security Engineering Platform | Job ownership, lease fencing and isolation patterns informed the journal and worker design. The recovery drill exercises this runtime's operation reconciliation. |
+| LLM Fine-Tuning & Serving | The gateway supports compatible chat endpoints. The local inference setup reuses compatible cached snapshots. Model training and adapter releases remain upstream. |
+| [Robotics Spatial Intelligence](https://github.com/ThePhysic/robotics-spatial-intelligence) | The replay adapter reads timed image and pose diagnostics. This repository contains the interactive reference simulator and waypoint controller. |
+| [Multimodal Video Intelligence](https://github.com/ThePhysic/multimodal-video-intelligence) | An optional adapter uses the upstream TinyCLIP encoder. The reference simulator also has a structured RGB baseline. |
+| [Visual Inspection Deep Learning](https://github.com/ThePhysic/visual-inspection-dl) | The deployment portfolio exercises its separately released PCB model. Revision-aware asynchronous UX informed the research workspace. |
+
+The [deployment portfolio](../reports/portfolio.md) records separate deployments of the video and industrial inspection models. Their model releases, original media and source code retain upstream ownership and license terms.

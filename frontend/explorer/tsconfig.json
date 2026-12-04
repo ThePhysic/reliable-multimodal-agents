@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "resolveJsonModule": true },
+  "include": ["main.tsx", "../src/types.ts", "../src/results.tsx"]
+}

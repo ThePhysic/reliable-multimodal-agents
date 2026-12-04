@@ -1,0 +1,130 @@
+{
+  "task_id": "b7a66da2-310f-44ba-bff9-2269c548ca21",
+  "objective": "Inspect the gallery and library for the red crate.",
+  "status": "completed",
+  "source_operation_id": "c17f6b23-42ce-55f7-b160-d88b8c1e420a",
+  "verification": {
+    "verified": true
+  },
+  "snapshots": [
+    {
+      "revision": 0,
+      "original_export_sha256": "0393bba85673c21ee3bd0e6a459c6d18cdd0e94fa50fc955428ac452b98cd845",
+      "artifact": {
+        "clock": "simulation milliseconds",
+        "environment": "indoor visual simulation",
+        "events": [
+          {
+            "at_ms": 2500,
+            "from": "dock",
+            "to": "hall",
+            "type": "move"
+          },
+          {
+            "at_ms": 2600,
+            "edge": [
+              "hall",
+              "gallery"
+            ],
+            "type": "obstacle"
+          },
+          {
+            "at_ms": 5100,
+            "from": "hall",
+            "to": "library",
+            "type": "move"
+          },
+          {
+            "at_ms": 7600,
+            "from": "library",
+            "to": "studio",
+            "type": "move"
+          },
+          {
+            "at_ms": 10100,
+            "from": "studio",
+            "to": "gallery",
+            "type": "move"
+          },
+          {
+            "at_ms": 12600,
+            "from": "gallery",
+            "to": "studio",
+            "type": "move"
+          },
+          {
+            "at_ms": 15100,
+            "from": "studio",
+            "to": "library",
+            "type": "move"
+          }
+        ],
+        "inspections": [
+          {
+            "location": "gallery",
+            "navigation_status": "arrived",
+            "observation": {
+              "capture_ms": 10160,
+              "delivered_ms": 10200,
+              "frame_id": "camera_optical",
+              "location": "gallery",
+              "map_xy": [
+                2,
+                0
+              ],
+              "png_base64": "iVBORw0KGgoAAAANSUhEUgAAAGgAAABICAIAAACV0ifAAAACtklEQVR4nO3XWU4cMRAG4LoKN+AkPOUp50BACMuwh0XcIgsJEiSsSS7BkWIyEmq5p738rrLL7pZ+jXpsl7v6U0/PDJ3OVr25v/ls5eH2C5DHn1+BPP36BuT57grI7/vv83hNCIBrXk0EbgxqbHBvdpMaAjcSNWa48agxwwF2DasJwlWqVhiuXjURuEC7Majxw1WtVgyudjVBOIfdqNTY4BpQKwDXhpo4nGU3TrVUuGbUssK1pJYJzmTkalnh1KqphtOslhUuyq49tRxwytWUwulX+/PwIzec165hNUG4KtTUwdWipguuIjVFcHWplYFrQC3Fjg2uUrXCcPWq5YZrRg22S4VrQK0AXBtq+eAS1V6Wly6Xl15iMl8vpIbZgXAp99rlfwggcmqZ4BI/oRnuuFi1HHDpzzVpOEDN5O/jtTo46zEvCgerqYPrfz/KPeNS1KLh3r9byRz4jsvfqiO0v7Vm5W2uP8USGE6oH3eGNGy47opAu9hl7HAZeu6XTB9V9KN6sL3ejRmyXtkDw0k0445Dg/rrFhY79o3tQw4O6yd8qjtIhzsb3Zg5a2RhhpaFlMNwsc0w9txfRtao44Ar7HAS8YJMXw7ol8PR7oehmOnAwagq+J+D+7zSbVshazrkODHwHcfVQLig49iGA3YEGlJbEk5Bx7NNd8wi3qk29qehpe63QqmoB+JtTnQ3Vc3Qyd5HEzM6PxiKdwFQomEBvCd5y0JGWFLXqW24gtdW1+avz7hP+1veTMuskLcmfDAl1Z2aivddaQMF/uS3ETo92O7GDFkj2HhUajwpwRsVBNLQKp0d7pg35jUqUwkB2wFnwvrW3MMCON6ehHSymQ7tSedHu92YFdZIyFRKIbYnXMh1FZS+oxyN5pPad5yqiy81G5LXH8AXx7OhuGe9C7zlKZsnlide2j8X2Y5jgeOmxgAAAABJRU5ErkJggg==",
+              "requested": "gallery",
+              "sha256": "bcf3c11854d87e66d9d98b0a56af7c11c50d3871972e17cf50737da7441fc9d5",
+              "status": "available"
+            },
+            "reading": {
+              "decision": "present",
+              "pixels": 323,
+              "reason": "matching_geometry"
+            },
+            "verified": true
+          },
+          {
+            "location": "library",
+            "navigation_status": "arrived",
+            "observation": {
+              "capture_ms": 15160,
+              "delivered_ms": 15200,
+              "frame_id": "camera_optical",
+              "location": "library",
+              "map_xy": [
+                1,
+                1
+              ],
+              "png_base64": "iVBORw0KGgoAAAANSUhEUgAAAGgAAABICAIAAACV0ifAAAACX0lEQVR4nO3X6U4CMRAH8HlCP/nJ5zCeHCuXor6Gt4kX4PVylmDIprDb7vSamW7yD4G2Mzv7C4jAtNg3ZvZyo2X+eovI4u0Okc/3e0S+Ph4Q+Z49rmI0AQSceLUgcDmoeYNb27VqGLhM1DzD5aPmGQ5hJ1gtIBxTtcRwfNWCwFna5aDmH461WjI47moB4WrsslLzBidALQGcDLXgcJpdnmqucGLUosJJUosEp5K5WlQ4smqk4SirRYVrZCdPLQYccTWicPTVfuZPseGMdoLVAsKxUCMHx0WNFhwjNUJwvNTSwAlQc7HzBsdULTEcX7XYcGLU0HaucALUEsDJUIsHJ0wNZ4eEE6YWCU6eWgw4kWoqv4tncnAs1MjBcVFrDLe3u9MGERh0DrSs9za3Yob4GDpc+YTl0IhjAjq3H1XsR3XYPSxHLWmPSUJ/DNg8t7W4pm/TOVicN1LAqHdUjtrTVram6phjeZJjuHLQVmueRAvxGVZP2i8H7JfDuH9cFbVtueheZd8KV+V9bNC2bZ4HDYsB/t9xljM53gaLEnsKmBQn9VGH/G7J6A9VR+tfBgqjGcDvcEG7kRoGzs9OVdTq6klVjAcQJRQOoHuCscxmxUt4XVqHS3hvvJov/8ZdDDrGtMe0gLHGftEl7C4NyedmOkD7Ix/7I3867JajlrQV3HqjcLwooBslBKIwKlyOeuqFemyUtgQQ7RBXws1NeYYtcH5nCqQTzbSqJ1yN++WoE9qKzZZLIa4nutDXXYB7x3A0lC+qv+NI3XyqXZss/wG+nhRVqd81HjCWuzR3LHe8tT9jgTPcX4O/hwAAAABJRU5ErkJggg==",
+              "requested": "library",
+              "sha256": "ffad2d37b39dc7141249341e93acf2a549ec267c58bcdc63834d9b63159f5021",
+              "status": "available"
+            },
+            "reading": {
+              "decision": "absent",
+              "pixels": 0,
+              "reason": "no_matching_marker"
+            },
+            "verified": true
+          }
+        ],
+        "issues": [],
+        "outcome": "complete",
+        "path": [
+          "dock",
+          "hall",
+          "library",
+          "studio",
+          "gallery",
+          "studio",
+          "library"
+        ],
+        "safe_stop": false,
+        "scenario": "detour",
+        "target": "red crate",
+        "unresolved": []
+      }
+    }
+  ]
+}

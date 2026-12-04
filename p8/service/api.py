@@ -67,7 +67,7 @@ def api(engine=None, principals=None, storage=None):
         finally:
             engine.close()
 
-    app = FastAPI(title="P8 research and embodied workflows", version="0.1.2", lifespan=lifespan)
+    app = FastAPI(title="P8 research and embodied workflows", version="0.1.3", lifespan=lifespan)
     app.include_router(projects.router(engine, auth))
 
     @app.exception_handler(psycopg.OperationalError)

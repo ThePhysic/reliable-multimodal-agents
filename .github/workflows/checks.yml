@@ -1,5 +1,5 @@
 name: Platform checks
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-24.04
     services:
       postgres:
-        image: postgres:17-alpine
+        image: postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
         env:
           POSTGRES_PASSWORD: ci-local-only
         ports: ['5432:5432']
@@ -18,22 +18,54 @@ jobs:
       P8_TEST_DSN: postgresql://postgres:ci-local-only@127.0.0.1:5432/postgres
       P8_DSN: postgresql://postgres:ci-local-only@127.0.0.1:5432/postgres
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-python@v5
+    - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      with: {persist-credentials: false}
+    - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
       with: {python-version: '3.12'}
-    - run: python -m pip install -r deployment/requirements.txt pytest
-    - run: python -m pytest -q
-    - uses: actions/setup-node@v4
+    - name: Install pinned CI tools and runtime
+      run: python -m pip install -r deployment/requirements.txt pytest==9.2.0 pytest-cov==7.0.0 ruff==0.15.7 pip-audit==2.10.0
+    - run: python -m pip check
+    - run: ruff check --select E9,F63,F7,F82 p8 scripts benchmarks tests
+    - run: mkdir -p .work/ci
+    - run: python -m pytest -q --cov=p8 --cov-report=term --cov-report=xml:.work/ci/coverage.xml
+    - name: Audit Python deployment dependencies
+      run: python -m pip_audit --requirement deployment/requirements.txt --format json --output .work/ci/python-audit.json
+    - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
       with: {node-version: '24', cache: npm, cache-dependency-path: frontend/package-lock.json}
     - run: npm ci && npm run build
+      working-directory: frontend
+    - run: python scripts/build-evidence.py
+    - run: npm run format:check && npm audit --audit-level=high && npm run build:explorer
       working-directory: frontend
     - run: npx playwright install --with-deps chromium
       working-directory: frontend
     - run: npm test -- --grep-invert 'live scientific'
       working-directory: frontend
-    - run: python -m tests.science.live_browser
+    - name: Exercise the live scientific workflow
+      run: python -m tests.science.live_browser
+    - name: Check recorded explorer on desktop and mobile
+      run: npm run test:explorer -- --reporter=list,junit
+      working-directory: frontend
+      env:
+        PLAYWRIGHT_JUNIT_OUTPUT_FILE: ../.work/ci/explorer-browser.xml
     - run: helm lint deployment/helm/p8
     - run: docker build --provenance=false -t p8-platform:ci .
+    - name: Package the recorded evidence and reports
+      run: |
+        cp frontend/explorer/generated/evidence.json .work/ci/recorded-evidence.json
+        cp docs/media/benchmarks.svg .work/ci/
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      with:
+        name: platform-evidence
+        path: .work/ci/
+        include-hidden-files: true
+    - name: Assemble the Pages artifact
+      if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+      run: cp docs/media/social-preview.png frontend/explorer/dist/
+    - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+      if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+      with:
+        path: frontend/explorer/dist/
     - name: Package versioned release artifacts
       if: startsWith(github.ref, 'refs/tags/v')
       run: |
@@ -41,10 +73,30 @@ jobs:
         python -m pip wheel --no-deps --wheel-dir release .
         helm package deployment/helm/p8 --destination release
         tar -czf release/workspace-dist.tar.gz -C frontend/dist .
+        cp docs/media/social-preview.png frontend/explorer/dist/
+        tar -czf release/evidence-explorer.tar.gz -C frontend/explorer/dist .
+        tar -czf release/validation-evidence.tar.gz -C .work/ci .
+        python scripts/check-wheel.py release/*.whl
         cd release
-        sha256sum *.whl *.tgz workspace-dist.tar.gz > SHA256SUMS
-    - uses: actions/upload-artifact@v4
+        sha256sum *.whl *.tgz *.tar.gz > SHA256SUMS
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
       if: startsWith(github.ref, 'refs/tags/v')
       with:
         name: p8-release
         path: release/
+  pages:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: exercise
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+    - id: publish
+      uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

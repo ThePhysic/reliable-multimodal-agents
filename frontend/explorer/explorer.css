@@ -1,0 +1,214 @@
+.explorer {
+  --ink: #183234;
+  --deep: #102d32;
+  --accent: #c2ebd1;
+  --muted: #4e6867;
+  color: var(--ink);
+  background: #f2f5f2;
+  min-height: 100vh;
+}
+.explorer a {
+  color: #195f58;
+  text-underline-offset: 0.22em;
+}
+.explorer .hero {
+  background: var(--deep);
+  color: #f8fbf6;
+}
+.hero-inner {
+  max-width: 1200px;
+  padding: 2.1rem clamp(1.25rem, 5vw, 4rem) 3rem;
+  margin: auto;
+}
+.explorer .repo-link {
+  color: var(--accent);
+  font-weight: 650;
+}
+.explorer h1 {
+  font:
+    500 clamp(2.5rem, 6vw, 4.9rem) / 1.08 Georgia,
+    serif;
+  margin: 1.6rem 0 0.45rem;
+  letter-spacing: -0.035em;
+}
+.explorer .hero p {
+  max-width: 59ch;
+  color: #e5efe9;
+  font-size: 1.1rem;
+  margin-bottom: 1.4rem;
+}
+.replay-badge {
+  display: inline-block;
+  color: #eefaf0;
+  border: 1px solid #6c9e91;
+  border-radius: 5px;
+  padding: 0.32rem 0.66rem;
+  font-size: 0.86rem;
+}
+.evidence-layout {
+  display: grid;
+  grid-template-columns: 12.2rem minmax(0, 1fr);
+  max-width: 1200px;
+  margin: auto;
+  padding: 2.2rem clamp(1.25rem, 5vw, 4rem) 3.5rem;
+  gap: 2rem;
+}
+.evidence-layout nav {
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+}
+.evidence-layout nav a {
+  padding: 0.62rem 0.75rem;
+  text-decoration: none;
+  border-radius: 5px;
+  color: var(--ink);
+}
+.evidence-layout nav a:hover,
+.evidence-layout nav [aria-current] {
+  background: #dcebe1;
+  color: #12423a;
+}
+.evidence-layout nav [aria-current] {
+  font-weight: 700;
+}
+.explorer main {
+  min-width: 0;
+  padding: 0;
+}
+.explorer h2 {
+  font:
+    500 clamp(1.65rem, 4vw, 2.5rem) / 1.14 Georgia,
+    serif;
+  margin: 0 0 0.6rem;
+}
+.explorer main p {
+  line-height: 1.58;
+}
+.explorer main > p {
+  max-width: 75ch;
+}
+.explorer .metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin: 1.4rem 0;
+}
+.explorer .metrics div {
+  background: #e3eee6;
+  padding: 0.85rem;
+  border-radius: 6px;
+}
+.explorer .metrics strong,
+.explorer .metrics span {
+  display: block;
+}
+.explorer .metrics strong {
+  font-size: clamp(1.05rem, 3vw, 1.62rem);
+  margin-bottom: 0.28em;
+}
+.explorer .metrics span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.explorer .choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1rem 0;
+}
+.explorer .choices button {
+  color: var(--ink);
+  background: #fcfdfa;
+  border: 1px solid #8da9a0;
+  border-radius: 5px;
+  padding: 0.56rem 0.75rem;
+}
+.explorer .choices [aria-pressed="true"] {
+  background: #1a514b;
+  color: #f6f9f4;
+  border-color: #1a514b;
+}
+.explorer .panel {
+  margin-top: 1rem;
+}
+.explorer table {
+  min-width: 0;
+}
+.explorer .table-scroll table {
+  min-width: 31rem;
+}
+.explorer .identity {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+.explorer .identity dt {
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: var(--muted);
+}
+.explorer .identity dd {
+  margin: 0.12rem 0;
+}
+.explorer code,
+.explorer .event-list small {
+  overflow-wrap: anywhere;
+}
+.explorer .event-list small {
+  display: block;
+}
+.explorer .event-list li {
+  padding: 0.4rem 0.2rem;
+}
+.explorer .stages {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  padding-left: 1.5rem;
+}
+.explorer .stages > li {
+  padding: 0.5rem 0.7rem;
+  border: 1px solid #a7beb8;
+  border-radius: 5px;
+  margin-left: 0.65rem;
+}
+.explorer .stages ul {
+  padding: 0;
+  list-style: none;
+}
+.explorer .skip-link {
+  position: absolute;
+  left: -10000px;
+}
+.explorer .skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  padding: 0.5rem;
+  background: white;
+}
+.explorer footer {
+  border-top: 1px solid #b9cdc7;
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--muted);
+}
+@media (max-width: 720px) {
+  .evidence-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+    padding-top: 1rem;
+  }
+  .evidence-layout nav {
+    display: flex;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #b9cdc7;
+    padding-bottom: 0.7rem;
+  }
+  .evidence-layout nav a {
+    padding: 0.48rem 0.55rem;
+  }
+  .hero-inner {
+    padding-bottom: 1.8rem;
+  }
+}

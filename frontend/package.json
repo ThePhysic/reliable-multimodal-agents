@@ -1,14 +1,16 @@
 {
   "name": "p8-research-workspace",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "build:explorer": "tsc --noEmit -p explorer/tsconfig.json && vite build explorer --base ./",
     "preview": "vite preview",
     "test": "playwright test",
-    "format:check": "prettier --check src workspace.spec.ts playwright.config.ts"
+    "test:explorer": "playwright test --config explorer/playwright.config.ts",
+    "format:check": "prettier --check src explorer/*.{tsx,ts,css,html} workspace.spec.ts explorer.spec.ts playwright.config.ts"
   },
   "dependencies": {
     "react": "19.2.0",

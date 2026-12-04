@@ -1,0 +1,63 @@
+name: reliable-agents-local
+services:
+  db:
+    image: postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+    environment:
+      POSTGRES_DB: agents
+      POSTGRES_PASSWORD: ${LOCAL_DB_ADMIN_PASSWORD:?Run scripts/local.py}
+      APP_PASSWORD: ${LOCAL_DB_PASSWORD:?Run scripts/local.py}
+    volumes:
+      - journal:/var/lib/postgresql/data
+      - ./local-init.sql:/docker-entrypoint-initdb.d/10-application-role.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "agents"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+    mem_limit: 512m
+  api:
+    build:
+      context: ..
+    image: reliable-agents:local
+    pull_policy: never
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      P8_DSN: postgresql://agents_app:${LOCAL_DB_PASSWORD:?Run scripts/local.py}@db/agents
+      P8_IDENTITIES: ${LOCAL_IDENTITIES:?Run scripts/local.py}
+      P8_ARTIFACTS: /tmp/exports
+    ports:
+      - "127.0.0.1:${LOCAL_PORT:-8088}:8080"
+    read_only: true
+    tmpfs: ["/tmp:size=128m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 768m
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/ready', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+  worker:
+    image: reliable-agents:local
+    pull_policy: never
+    depends_on:
+      api:
+        condition: service_healthy
+    command: ["python", "-m", "p8.service.worker"]
+    environment:
+      P8_DSN: postgresql://agents_app:${LOCAL_DB_PASSWORD:?Run scripts/local.py}@db/agents
+      P8_WORKER_READY_FILE: /tmp/worker-ready
+    read_only: true
+    tmpfs: ["/tmp:size=128m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 768m
+    healthcheck:
+      test: ["CMD", "test", "-f", "/tmp/worker-ready"]
+      interval: 3s
+      timeout: 2s
+      retries: 30
+volumes:
+  journal:

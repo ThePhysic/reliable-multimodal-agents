@@ -26,7 +26,7 @@ Token totals count the tokenized prompt and one scored label per accepted reques
 
 ## Reproduction and failure checks
 
-Start the pinned P8 model service and point the benchmark at its base URL. From the P8 root, with the project installed or `PYTHONPATH=.` set, run:
+Start the pinned Qwen model service and point the benchmark at its base URL. From the repository root, with the project installed or `PYTHONPATH=.` set, run:
 
 ```sh
 python benchmarks/inference/admission.py --endpoint http://127.0.0.1:18680 --gpu --output local-qwen.json

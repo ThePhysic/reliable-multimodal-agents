@@ -2,7 +2,7 @@
 
 A researcher can submit a question, compare study characteristics, trace a claim to a source passage, correct a study field and export a versioned dossier. The dossier can include a hypothetical trial simulation with its assumptions, synthetic rows and independently checked numerical results. A project groups related analyses. Researchers can attach expiring notes to completed tasks and opt into their use in later planning.
 
-![Actual browser capture of a source passage under human review](../frontend/evidence/workspace.png)
+![Actual browser capture of the completed study comparison](../docs/media/science-workspace.png)
 
 ## Execution and evidence
 
